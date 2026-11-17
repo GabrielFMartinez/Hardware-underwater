@@ -28,13 +28,14 @@ python3 parse_meas.py < tx_ac.out    # .meas table (one row per .step)
 | | `tx_tran_limited.cir` | Same sweep at about 45 Vpp, kept for reference only |
 | Supply | `tx_supply_load.cir`, `supply_droop.cir`, `supply_headroom.cir`, `supply2csv.py` | ±24 V rail currents at 70 Vpp; averaged converter models for packet start/end; bridge swing vs rail droop (`dV` in `tx_common.inc`). See [±24 V supply](#24-v-supply) |
 | Isolation | `rxsw.inc`, `tx_isolation.cir`, `tx_isolation_bv.cir`, `rx_isolation_ac.cir`, `rx_recovery.cir`, `iso2csv.py`, `recovery2csv.py` | RX switch Q1/Q2 with gate breakdown: TX at 70 Vpp, J108 breakdown sweep, RX gain, RX recovery after TX. See [TX/RX isolation](#txrx-isolation) |
-| | `tx_iso_grid.cir`, `tx_iso_clip.cir`, `tx_iso_ac.cir`, `trx_packet.cir` + `trx_packet_rx.cir`, `trx_packet_late*.cir`, `make_trx.py` → `trx_front.inc` / `rx_back.inc`, `isodetail2csv.py` | Q1/Q2 voltages over the TX grid and a fault case, TX gain and off-isolation, one full packet with the RX chain and the switch edges (two-step run; `isodetail2csv.py --pwl` writes the `pwl/` input of step 2). See [detail](#detail-with-the-2sk209-bl-fitted) |
+| | `tx_iso_grid.cir`, `tx_iso_clip.cir`, `tx_iso_ac.cir`, `trx_packet.cir` + `trx_packet_rx.cir`, `trx_packet_late*.cir`, `trx_packet_pot2_rx.cir`, `make_trx.py` → `trx_front.inc` / `rx_back.inc`, `isodetail2csv.py` | Q1/Q2 voltages over the TX grid and a fault case, TX gain and off-isolation, one full packet with the RX chain and the switch edges (two-step run; `isodetail2csv.py --pwl [trx_packet_late]` writes the `pwl/` input of step 2), POT2 switched during the packet (in `rx_back.inc` the POT2 A-W resistance is V(RAWCTL)). See [detail](#detail-with-the-2sk209-bl-fitted) |
 | Thermal | `thermal_burst.cir`, `thermal_sens.cir`, `thermal_sens_c.cir` | RC model of OP3 + OP4 under 50 % TDD bursts, plus sensitivity checks |
 | OFDM | `ofdm/` (MATLAB), `tx_ofdm_*.cir`, `rx_ofdm_*.cir`, `thermal_ofdm.cir` | OFDM signal checks with datasheet DAC/ADC models, see [OFDM signal check](#ofdm-signal-check). `ofdm/make_cases.m` regenerates the frame and all netlists |
+| | `ofdm/make_mon_cases.m` → `trx_ofdm_mon_*.cir` (+ `_rx.cir`), `raw2pwl.py`, `ofdm/ofdm_mon_analyze.m` | OFDM frame through the TX monitor path (two-step run: front `.raw` → `raw2pwl.py … 'V(bp1)' pwl/mon_<case>_bp1.txt` → `_rx.cir`), see [TX monitor](#tx-monitor-through-the-rx) |
 | Model checks | `modelcheck_*.cir` | Model validation against the datasheets |
 | Parked | `whatif_tx_tran_L.cir`, `whatif_rx_ac_L.cir` | Future-PCB idea only, see [Ideas for a future PCB](#ideas-for-a-future-pcb-parked) |
 | Tools | `run.sh`, `ltraw.py`, `parse_meas.py`, `raw2csv.py`, `heat2csv.py`, `thermal2csv.py` | Batch runner, .raw reader, .meas tables, CSV exports. The Tj columns in `tx_heat*.csv` use the single-device RθJA; use `tx_thermal*` for temperatures |
-| Results | `results/*.png` with their `*.csv` and `plot_*.m` | `tx_ac`, `rx_ac`, `tx_heat`, `tx_thermal`, `ofdm_tx`, `ofdm_rx`, `supply`, `isolation`, `isolation_detail`. White background and grid (`plot_style.m`). Bold solid = 8 nF, dashed = ±20 % (`plot_tol.m`) |
+| Results | `results/*.png` with their `*.csv` and `plot_*.m` | `tx_ac`, `rx_ac`, `tx_heat`, `tx_thermal`, `ofdm_tx`, `ofdm_rx`, `supply`, `isolation`, `isolation_detail`, `isolation_pot2`, `ofdm_mon`. White background and grid (`plot_style.m`). Bold solid = 8 nF, dashed = ±20 % (`plot_tol.m`) |
 
 ## Models
 | Part | Model source | Simulated | Datasheet |
@@ -99,7 +100,15 @@ Result: 453 kΩ from +12V_TX to RON, 22 nF from SS to −24V_TX. In KiCad (next 
 - Fit a small aluminium heatsink (about 10 × 10 mm or larger) on top of **both OP3 and OP4** with thermally conductive adhesive. Keep it clear of pins, pads and nearby parts; the pins are at ±24 V.
 - Put a small fan in the box, blowing across the board (about 1–2 m/s).
 - Packets ≤ 500 ms at ≤ 50 % TX. The ±24 V rails stay on during RX.
-- **TX/RX sequence (firmware):** RX_OFF_SW high → SW3 on → TX → **keep SW3 on ≥ 0.5 ms after the last DAC sample** → SW3 off → RX_OFF_SW low. Opening SW3 earlier leaves charge on the hydrophone that desensitises the RX for several ms ([detail](#detail-with-the-2sk209-bl-fitted)).
+- **TX/RX sequence (firmware)** ([detail](#detail-with-the-2sk209-bl-fitted)):
+  1. **POT2 → code 0** (minimum gain; one I2C write, 73 µs at 400 kHz).
+  2. RX_OFF_SW high (Q1/Q2 off), **≥ 1 ms before the first DAC sample** if the TX monitor must cover the start of the packet. 0.3 ms is enough otherwise.
+  3. SW3 on → TX.
+  4. **Keep SW3 on ≥ 0.5 ms after the last DAC sample**, then SW3 off. Opening it earlier leaves charge on the hydrophone that desensitises the RX for several ms.
+  5. RX_OFF_SW low (Q1/Q2 on), 0.1 ms after SW3 off.
+  6. **≥ 0.5 ms later: POT2 back to the RX setting.** Restoring it earlier clips the ADC on the switch transient.
+  7. Use RX samples from about 0.6 ms after Q1/Q2 on.
+- **TX monitor (intended):** with POT2 at code 0, the ADC records the TX leakage during TX without clipping: a sine gives about 0.67 V peak (1.79–3.15 V), an OFDM frame 1.91–3.03 V. Use it to check that each packet went out (presence, timing, frequency, amplitude against a reference taken on a good board) and that its OFDM EVM meets the target: the monitor reads a TX's EVM within 1 dB down to its own floor of −40 dB. See [TX monitor](#tx-monitor-through-the-rx).
 - **Never run a 70 Vpp sine without the heatsinks**, not even on the bench: the amplifiers go past thermal shutdown. Even with OFDM, as built they would sit at 120–127 °C.
 - On the first runs, measure the OP3/OP4 case temperature (thermocouple or IR) on the longest packet. Their thermal flag pins (pin 8) are not connected; probe them if possible.
 
@@ -161,7 +170,7 @@ Values are 8 nF, with (6.4 nF / 9.6 nF) in brackets.
   - With the pessimistic values it reaches 125 °C at about 47 °C box air and 138 °C at 60 °C, still below 150 °C.
   - Fan only (148 → 176 °C) depends too much on the estimates.
 - **Verdict:** OK with a small heatsink on each amplifier plus a fan, even with the rails on. Not OK without a heatsink. A medium heatsink adds only about 4 °C of margin.
-- **Rails off during RX** would save only about 3 °C with a heatsink. If it is ever used, sequence each packet as TX_EN on → ±24 V settled → RX_OFF_SW high → SW3 on → DAC, and the reverse at the end (SW3 off ≥ 0.5 ms after the last DAC sample). The Q1/Q2 off-drive and SW3 run from the ±24 V rails.
+- **Rails off during RX** would save only about 3 °C with a heatsink. If it is ever used, sequence each packet as TX_EN on → ±24 V settled → RX_OFF_SW high → SW3 on → DAC, and the reverse at the end, following the TX/RX sequence above. The Q1/Q2 off-drive and SW3 run from the ±24 V rails.
 
 ### OFDM signal check
 **Signal** (designer, 2026-11-16):
@@ -303,6 +312,61 @@ Plot: `results/isolation_detail.png`. 2SK209 corners: typ, worst VGS(off) (−1.
   - That charge biases the LSK170 toward cut-off. LSK170 gain after Q1/Q2 on: −28 dB at 0.3 ms, −2.0 dB at 1.3 ms, −1.0 dB at 3.3 ms.
   - ADCIN looks settled within 4 LSB after 0.4–1.5 ms, but the RX is not at full gain for several ms.
   - With SW3 held 0.5 ms (`trx_packet_late.cir`): the LSK170 gain is within 0.1 dB at once; ADCIN is within 4 LSB after 0.15–0.6 ms and within 1 % FS after 0.11–0.18 ms of Q1/Q2 on.
+- **POT2 (AD5245) turned down for TX** (`trx_packet_pot2_rx.cir`, `results/isolation_pot2.png`, with SW3 held 0.5 ms):
+
+  | POT2 during the packet | ADC during TX | ADC incl. switch edges | Full gain + within 4 LSB after Q1/Q2 on |
+  |---|---|---|---|
+  | max (as now) | 0.008–4.99 V (clipped) | 0.008–4.99 V | 0.59 ms |
+  | min throughout | 1.79–3.15 V | 0.77–3.80 V | (stays at low gain) |
+  | min for TX, max again at Q1/Q2 on | 1.79–3.15 V | clips again just after the restore | 0.59 ms |
+  | min for TX, max again 0.5 ms after Q1/Q2 on | 1.79–3.15 V | 0.77–3.80 V | 0.59 ms |
+
+  - **POT2 range:** code 255 gives OP7 a gain of 41 dB, code 0 gives 3.3 dB. The SD (shutdown) bit gives 0 dB (A open, W shorted to B, so OP7 becomes a follower) and keeps the stored code.
+  - **Switching time:** one I2C write is about 29 SCL periods, so **73 µs at 400 kHz** (290 µs at 100 kHz), plus 2 µs of wiper settling. The gain network is AC-coupled to +2V5_RX, so a change of code causes no DC step.
+  - **Sequence:** both writes fit in it. Write min before RX_OFF_SW goes high, and write max back no earlier than about 0.5 ms after Q1/Q2 on; restoring at Q1/Q2 on drives the ADC back to the rails.
+  - **Effect:** it only shrinks the swing at OP7/ADC. The RX still saturates upstream in OP6, and recovery is set by the front end, so the RX is ready no sooner. **Adopted** (2026-11-17) so the ADC does not clip during TX and can act as a TX monitor (below).
+
+#### TX monitor through the RX
+POT2 at code 0 during TX, as in the sequence above (`trx_packet_pot2_rx.cir`, 2SK209-BL typ, 9.6 nF @ 80 kHz, 70.5 Vpp; harmonics over 5.0–5.5 ms):
+
+| Node | 80 kHz amplitude | THD (mostly 2nd harmonic) |
+|---|---|---|
+| Hydrophone (what TX sends) | 35.2 V peak | 0.22 % |
+| HY_A_RX (leak through the off Q2) | 2.4 mV peak | 118 % |
+| AMP_1 (OP6 out, close to its rails) | 1.18 V peak | 135 % |
+| RX_FIL (after the band-pass) | 0.46 V peak | 5.7 % |
+| ADCIN, POT2 code 0 | **0.67 V peak**, 1.79–3.15 V | 5.5 % |
+
+- **What it can check:** that the packet went out, its start/stop timing, frequency, and its amplitude. A dead or collapsed TX, missing packets, or a large drop in swing show directly.
+- **What it cannot check:** sine THD, or TX errors smaller than the monitor's own floor (−40 dB EVM for OFDM, below). The leak passes through the junction capacitance of the off 2SK209, which changes strongly with the 6–42 V it sees. That makes a 2nd harmonic as large as the fundamental at the RX input, and the band-pass leaves 5.5 % at the ADC, which hides any sine distortion the TX has below that.
+- **Amplitude is relative:** it scales with the 2SK209 capacitances (part-to-part spread unknown), the LSK170 gain and the RX filter, which is not flat over 80–90 kHz. Record a reference on a known-good board and compare against it.
+- **Blind start:** after Q1/Q2 turn off, the gate step cuts the LSK170 off for about 0.8 ms. With RX_OFF_SW only 0.3 ms before TX, the monitor sees nothing in the first 0.25 ms of TX, 25 % of the amplitude by 0.5 ms and full amplitude by 0.75 ms. Turning Q1/Q2 off ≥ 1 ms before TX makes it cover the whole packet.
+
+**OFDM through the monitor** (`results/ofdm_mon.png`): the same test frame as the [OFDM signal check](#ofdm-signal-check), at 70 Vpp peak.
+- **Signal path:** DAC model → TX chain → off 2SK209-BL → RX chain → POT2 code 0 → ADC121S101 model → demodulation with a per-subcarrier preamble equaliser.
+- **Sequence:** the firmware sequence above, with Q1/Q2 off 1 ms before the first symbol and SW3 held 0.5 ms after the last.
+- **Cases:** a good TX (LTC2630 @ 1 MSPS) and a deliberately poor one (DAC8411 @ 500 kSPS).
+- **How it was run:** two-step LTspice run (`ofdm/make_mon_cases.m` → `trx_ofdm_mon_*.cir`), then `ofdm/ofdm_mon_analyze.m`.
+
+| EVM (dB): TX truth at the hydrophone / seen at the ADC | 4-QAM | 16-QAM | 64-QAM | OOK |
+|---|---|---|---|---|
+| LTC2630 @ 1 MSPS, 8 nF | −49.8 / **−39.0** | −51.2 / **−39.6** | −48.4 / **−38.8** | −46.8 / **−38.3** |
+| LTC2630 @ 1 MSPS, 9.6 nF | −49.8 / −39.2 | −51.2 / −39.7 | −48.4 / −38.9 | −46.8 / −38.3 |
+| DAC8411 @ 500 kSPS, 8 nF (poor TX) | −25.5 / **−24.6** | −26.9 / **−26.0** | −23.1 / **−22.3** | −21.0 / **−20.2** |
+| Path floor (ADC symbols vs hydrophone symbols), all cases | −40.0 | −40.5 | −40.1 | −40.0 |
+| Link target | −19.8 | −26.5 | −32.5 | −22.5 |
+
+- **It works as an OFDM TX check.**
+  - The monitor's own error floor is **−40 dB**, which is 7.5 dB better than the strictest target (64-QAM, −32.5 dB).
+  - A poor TX shows up within 1 dB of its true EVM; the per-symbol EVM tracks the TX symbol by symbol.
+  - So the firmware can tell from the ADC whether each packet met its EVM target. A good TX (−47 to −51 dB) reads −38 to −40 dB: the monitor floor, not the TX.
+- **ADC:** 1.91–3.03 V during the frame (1.1 Vpp, about 22 % of full scale). No clipping, and well above the ADC's noise.
+- **Path across the band:** −34.3 dB at 78.7 kHz to −36.7 dB at 87.7 kHz (2.4 dB tilt, removed by the equaliser); group delay 8.8–10.5 µs, against the 500 µs CP. The same with 8 and 9.6 nF.
+- **What sets the −40 dB floor:**
+  - OP6 touches its upper rail on the frame peaks (AMP_1 0.43–4.96 V).
+  - The switch capacitance is nonlinear.
+  - The 2nd-order products of both land outside the band (0–10 kHz and 157–175 kHz, about −35 dB, see the spectrum); what falls in band is about −40 dB.
+- **Calibration:** amplitude still needs the per-board reference (above). The equaliser also needs the preambles, as in the normal RX.
 - Method: LTspice cannot solve TX + the whole RX chain in one netlist (the operating point needs source stepping and the transient stalls). The packet therefore runs in two exact steps (`make_trx.py`):
   1. TX, the switches, the LSK170, OP6 and the first band-pass section, with `startup` and 3 ms of settling;
   2. V(BP1), an op-amp output, as a PWL source into the rest of the chain.
@@ -320,6 +384,7 @@ Plot: `results/isolation_detail.png`. 2SK209 corners: typ, worst VGS(off) (−1.
 | PCB file kept matching the fabricated board. It still has R76 = 100k, C72 = 68p and C55/R56 on their own net. Run "Update PCB from Schematic" at the start of the next revision | 2026-11-16 |
 | DAC1 changed from DAC8411 to LTC2630A-LZ12 on the current PCB (rework fix 4), run at 1 MSPS | 2026-11-16 |
 | Q1/Q2 changed from MMBFJ108 to 2SK209-BL on the current PCB (rework fix 6), accepting about +1–2 dB of RX noise | 2026-11-16 |
+| TX/RX sequence: SW3 held ≥ 0.5 ms after TX; POT2 at code 0 during TX (restored ≥ 0.5 ms after Q1/Q2 on), so the ADC does not clip and works as a TX monitor | 2026-11-17 |
 | Old simulations archived in `../old/` | 2026-11-16 |
 
 ## Open items
@@ -332,7 +397,8 @@ To be treated one by one, in this order. The RX filter (item 1) waits until the 
    - box air temperature in water;
    - ±24 V rails on the longest packet (dip at packet start, see [±24 V supply](#24-v-supply)) and the DC3 (LMR64010) case temperature;
    - −24V_TX after fix 5;
-   - after fix 6: the RX gain right after TX, with SW3 held ≥ 0.5 ms after the last DAC sample (a weak tone during the first ms of RX), and that the RX saturates cleanly during TX;
+   - after fix 6: the RX gain right after TX, with SW3 held ≥ 0.5 ms after the last DAC sample (a weak tone during the first ms of RX);
+   - the TX monitor: ADC level during TX with POT2 at code 0 (simulated 0.67 V peak at 80 kHz, 1.79–3.15 V), its spread between boards, a reference recording for later comparison, and the OFDM EVM it reads for a good TX (simulated about −39 dB, the monitor floor);
    - the J4 supply: ≤ 14 V and about 1 A;
    - ±24 V settling after `/TX_EN` (only if the rails are ever switched off);
    - the thermal flag pins;

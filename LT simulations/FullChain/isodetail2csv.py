@@ -5,7 +5,8 @@
   tx_iso_clip  -> isod_tx_clip.csv
   tx_iso_ac    -> isod_tx_ac.csv (TX gain and TX->RX isolation vs f)
   rx_isolation_ac -> isod_rx_ac.csv (RX gain vs f)
-  trx_packet + trx_packet_rx -> isod_packet.csv (meas + ADC settling), isod_packet_wave.csv (2 us min/max bins)"""
+  trx_packet + trx_packet_rx -> isod_packet.csv (meas + ADC settling), isod_packet_wave.csv (2 us min/max bins)
+  trx_packet_late (+_rx) -> isod_packet_late.csv;  trx_packet_pot2_rx -> isod_pot2.csv, isod_pot2_wave.csv"""
 import os, re, sys, math, cmath
 import ltraw
 here = os.path.dirname(os.path.abspath(__file__)); res = os.path.join(here, 'results')
@@ -120,4 +121,23 @@ def packet(base, T_ON, out, waves):
     if waves: write('isod_packet_wave.csv', ['swcase', 'raw', 'signal', 'time_ms', 'vmin', 'vmax'], wave)
 packet('trx_packet', 5.7e-3, 'isod_packet.csv', True)
 packet('trx_packet_late', 6.1e-3, 'isod_packet_late.csv', False)
+# ---- POT2 switched to min for TX (trx_packet_pot2_rx.cir, late timing: Q1/Q2 on at 6.1 ms)
+stp, order, val = meas('trx_packet_pot2_rx.out'); g, steps = raw('trx_packet_pot2_rx.raw'); t = [abs(x) for x in g('time')]
+v, rc = g('V(ADCIN)'), g('V(RAWCTL)'); rows, wave = [], []
+for i, (s, (a, b)) in enumerate(zip(stp, steps), 1):
+    st = []
+    for tol in (4 * lsb, 0.05):
+        last = 6.1e-3
+        for k in range(a, b):
+            if t[k] > 6.1e-3 and abs(v[k] - 2.5) > tol: last = t[k]
+        st.append('%.3f' % ((last - 6.1e-3) * 1e3))
+    rows.append([s['mode']] + [val[i][n] for n in order] + st)
+    gdb = [20 * math.log10((4700 + 10e3 + 50 + 82) / (x + 25 + 82)) for x in rc[a:b]]  # OP7 gain (R75 + RAB + RW + R74) / (RAW + R74)
+    acc = {}
+    for j, k in enumerate(range(a, b)):
+        if t[k] < 2.8e-3: continue
+        kb = int(t[k] / 2e-6); lo, hi, gg = acc.get(kb, (v[k], v[k], gdb[j])); acc[kb] = (min(lo, v[k]), max(hi, v[k]), gg)
+    for kb, (lo, hi, gg) in sorted(acc.items()): wave.append([s['mode'], '%.4f' % ((kb + 0.5) * 2e-3), lo, hi, '%.2f' % gg])
+write('isod_pot2.csv', ['mode'] + order + ['settle_ms_4lsb', 'settle_ms_1pctFS'], rows)
+write('isod_pot2_wave.csv', ['mode', 'time_ms', 'vmin', 'vmax', 'pot2_gain_db'], wave)
 print('ok')

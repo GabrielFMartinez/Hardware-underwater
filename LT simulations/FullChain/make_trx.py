@@ -8,7 +8,8 @@ source stepping and the transient stalls), so the packet is run in two exact ste
                  rxoff0 tRXoff tRXon (RX_OFF_SW: rxoff0 until tRXoff, 3.3 V until tRXon, then 0 V) and
                  sw3on0 tSW3on tSW3off (SW3 enable: sw3on0 until tSW3on, 1 until tSW3off, then 0).
   rx_back.inc:   rx_common.inc from BP1 to ADCIN; node BP1 (an op-amp output, so driving it is exact) is driven by the
-                 top-level .cir with V(BP1) from the front run."""
+                 top-level .cir with V(BP1) from the front run. POT2 A-W resistance (= Raw elsewhere) is V(RAWCTL) in ohms,
+                 so the top-level .cir must drive node RAWCTL (a constant {Raw}, or a time profile for gain switching)."""
 import os
 here = os.path.dirname(os.path.abspath(__file__))
 tx = open(os.path.join(here, 'tx_common.inc')).read().splitlines()
@@ -38,6 +39,10 @@ out = [hdr, '* RX chain from BP1 to ADCIN; node BP1 must be driven by the top-le
 out += [l for l in rx if l.startswith('.lib')]
 out += ['V5RX +5V_RX 0 5', 'V2V5 +2V5_RX 0 2.5']
 out += ['* --- 4x MFB band-pass from the second section (BP1 driven), OP7, ADC RC ---']
-out += [l for l in rx[i1 + 1:] if not l.startswith('.options')]
+for l in rx[i1 + 1:]:
+    if l.startswith('.options'): continue
+    if l.split()[:1] == ['RPAW']: l = 'RPAW POT2_A POT2_W R=V(RAWCTL)+25'
+    elif l.split()[:1] == ['RPWB']: l = 'RPWB POT2_W POT2_B R=10k-V(RAWCTL)+25'
+    out.append(l)
 open(os.path.join(here, 'rx_back.inc'), 'w').write('\n'.join(out) + '\n')
 print('trx_front.inc, rx_back.inc written')

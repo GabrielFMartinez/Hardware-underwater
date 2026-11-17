@@ -1,0 +1,25 @@
+* POT2 (AD5245) during a TX packet: can turning the RX gain down for TX reduce the ADC swing? (README "TX/RX isolation, detail").
+* Front end as trx_packet_late.cir (2SK209-BL typ, SW3 held 0.5 ms: SW3 off 6.0 ms, Q1/Q2 on 6.1 ms; TX 3.5-5.5 ms), pwl/late_bp1_sw3.txt.
+* POT2 is after BP1, so the front-end waveform is the same for every POT2 setting (exact).
+* POT2 A-W (V(RAWCTL), ohm): 25 = code 255 = max gain (x112, 41 dB), 10k = code 0 = min gain (x1.47, 3.3 dB).
+* AD5245 write: S + 3 bytes x 9 clocks + P = about 29 SCL periods = 73 us at 400 kHz (290 us at 100 kHz); wiper settling 2 us.
+*  mode 1: POT2 max throughout                        mode 2: POT2 min throughout
+*  mode 3: write to min starts 3.1 ms (before Q1/Q2 off) -> min at 3.173 ms; write to max starts 6.1 ms (Q1/Q2 on) -> max at 6.173 ms
+*  mode 4: as 3, but the write back to max starts 0.5 ms after Q1/Q2 on (6.6 ms) -> max at 6.673 ms
+.include rx_back.inc
+.param mode=1
+VW3 W3 0 PWL file=pwl/late_bp1_sw3.txt
+BBP1 BP1 0 V=V(W3)
+BRAW RAWCTL 0 V=if(mode==1, 25, if(mode==2, 10k, if(mode==3, table(time, 3.171m,25, 3.173m,10k, 6.171m,10k, 6.173m,25), table(time, 3.171m,25, 3.173m,10k, 6.671m,10k, 6.673m,25))))
+.step param mode list 1 2 3 4
+.save V(ADCIN) V(RX_AMP) V(RX_FIL) V(RAWCTL)
+.tran 0 12m 0 50n
+.meas TRAN adc_max   MAX V(ADCIN)  FROM 3.5m TO 6.0m
+.meas TRAN adc_min   MIN V(ADCIN)  FROM 3.5m TO 6.0m
+.meas TRAN adc_txmax MAX V(ADCIN)  FROM 4.5m TO 5.5m
+.meas TRAN adc_txmin MIN V(ADCIN)  FROM 4.5m TO 5.5m
+.meas TRAN adc_hi    MAX V(ADCIN)  FROM 3m TO 11.99m
+.meas TRAN adc_lo    MIN V(ADCIN)  FROM 3m TO 11.99m
+.meas TRAN adc_end   AVG V(ADCIN)  FROM 11.5m TO 11.99m
+.options plotwinsize=0
+.end

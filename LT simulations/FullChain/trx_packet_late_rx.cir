@@ -2,6 +2,7 @@
 * BP1 (OP5D output) is driven by V(BP1) from trx_packet.cir (pwl/bp1_sw<swcase>.txt, written by isodetail2csv.py --pwl).
 * Timing as in trx_packet.cir (TX 3.5-5.5 ms, Q1/Q2 on again at 5.7 ms). Raw: POT2 A-W, 25 = max RX gain, 5k = mid. ADC121S101 on +5V_RX: input abs max -0.3 V...VA+0.3 V, 10 mA.
 .include rx_back.inc
+VRAW RAWCTL 0 {Raw}
 .param Raw=25 sel=3
 VW3 W3 0 PWL file=pwl/late_bp1_sw3.txt
 VW4 W4 0 PWL file=pwl/late_bp1_sw4.txt
