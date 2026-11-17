@@ -1,0 +1,27 @@
+* J108 breakdown-voltage sensitivity of tx_isolation.cir. TX/RX isolation during TX at 70 Vpp (README open item "TX/RX isolation"): RX switch Q1/Q2 OFF (gates at -24 V).
+* swcase (rxsw.inc): 0 J108 no breakdown (old model), 1 J108 typ + 25 V breakdown, 2 J108 worst VGS(off) -10 V,
+* 3 2SK209-BL typ (50 V), 4 2SK209 worst VGS(off) -1.5 V. Worst swing: 9.6 nF at 80 kHz (70.5 Vpp).
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=9.6n Adac=1.4 fs=80k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param swcase list 1 2
+.step param swBVx list 30 35 40 43 45
+.save V(HY_A,HY_B) V(HY_A) V(HY_B) V(HY_A_RX) V(Q3S) V(Q1G) V(Q2G) V(PRE_A) I(R44) Id(JQ1) Id(JQ2) I(DQ1D) I(DQ1S) I(DQ2D) I(DQ2S) I(R33)
+.tran 0 400u 200u 20n
+.four 80k 9 1 V(HY_A,HY_B)
+.meas TRAN hy_pp    PP  V(HY_A,HY_B)
+.meas TRAN hya_max  MAX V(HY_A)
+.meas TRAN hya_min  MIN V(HY_A)
+.meas TRAN iop3_pk  MAX abs(I(R44))
+.meas TRAN iq1_pk   MAX abs(Id(JQ1))
+.meas TRAN iq2_pk   MAX abs(Id(JQ2))
+.meas TRAN ibv_pk   MAX max(max(-I(DQ1D),-I(DQ1S)),max(-I(DQ2D),-I(DQ2S)))
+.meas TRAN vg_max   MAX max(V(Q1G),V(Q2G))
+.meas TRAN vg_min   MIN min(V(Q1G),V(Q2G))
+.meas TRAN vrev_max MAX max(V(HY_A)-V(Q2G),V(HY_B)-V(Q1G))
+.meas TRAN rxin_max MAX V(HY_A_RX)
+.meas TRAN rxin_min MIN V(HY_A_RX)
+.meas TRAN pre_min  MIN V(PRE_A)
+.options plotwinsize=0
+.end

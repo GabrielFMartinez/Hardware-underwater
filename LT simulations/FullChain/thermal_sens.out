@@ -1,0 +1,136 @@
+LTspice 17.2.4 for MacOS
+Circuit: * SENSITIVITY of thermal_burst.cir (worst in-band power 2.38 W, 500 ms bursts). Thermal model of the TX bridge amplifiers OP3 + OP4 (OPA551U/552U, SOIC-8) under 50 % TDD bursts.
+Start Time: Mon Nov 16 14:20:15 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Direct Newton iteration for .op point succeeded.
+.step case=3 kb=1 khs=1
+
+
+
+.step case=5 kb=1 khs=1
+
+
+
+.step case=7 kb=1 khs=1
+
+
+
+.step case=9 kb=1 khs=1
+
+
+
+.step case=10 kb=1 khs=1
+
+
+
+.step case=3 kb=1.5 khs=1
+
+
+
+.step case=5 kb=1.5 khs=1
+
+
+
+.step case=7 kb=1.5 khs=1
+
+
+
+.step case=9 kb=1.5 khs=1
+
+
+
+.step case=10 kb=1.5 khs=1
+
+
+
+.step case=3 kb=1 khs=1.5
+
+
+
+.step case=5 kb=1 khs=1.5
+
+
+
+.step case=7 kb=1 khs=1.5
+
+
+
+.step case=9 kb=1 khs=1.5
+
+
+
+.step case=10 kb=1 khs=1.5
+
+
+
+.step case=3 kb=1.5 khs=1.5
+
+
+
+.step case=5 kb=1.5 khs=1.5
+
+
+
+.step case=7 kb=1.5 khs=1.5
+
+
+
+.step case=9 kb=1.5 khs=1.5
+tnom = 27
+temp = 27
+method = modified trap
+.step case=10 kb=1.5 khs=1.5
+
+
+Measurement: tj_pk
+  step	MAX(v(j3))	FROM	TO
+     1	148.362	20	24
+     2	90.1144	20	24
+     3	86.5759	20	24
+     4	93.3621	20	24
+     5	89.3018	20	24
+     6	175.979	20	24
+     7	94.4865	20	24
+     8	90.2364	20	24
+     9	98.3732	20	24
+    10	93.4973	20	24
+    11	150.043	20	24
+    12	93.6935	20	24
+    13	88.841	20	24
+    14	97.4635	20	24
+    15	91.8983	20	24
+    16	178.704	20	24
+    17	98.8505	20	24
+    18	92.9461	20	24
+    19	103.375	20	24
+    20	96.6037	20	24
+
+Measurement: tj_avg
+  step	AVG(v(j3))	FROM	TO
+     1	127.131	20	24
+     2	68.6314	20	24
+     3	65.0829	20	24
+     4	75.0392	20	24
+     5	70.9703	20	24
+     6	154.748	20	24
+     7	73.0029	20	24
+     8	68.743	20	24
+     9	80.0494	20	24
+    10	75.1648	20	24
+    11	128.813	20	24
+    12	72.21	20	24
+    13	67.3482	20	24
+    14	79.14	20	24
+    15	73.5671	20	24
+    16	157.473	20	24
+    17	77.3664	20	24
+    18	71.4528	20	24
+    19	85.0509	20	24
+    20	78.2715	20	24
+
+Total elapsed time: 1.248 seconds.
+

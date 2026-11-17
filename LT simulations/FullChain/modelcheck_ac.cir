@@ -1,0 +1,49 @@
+* Op-amp model check: non-inverting G=10 (9k/1k), -3 dB point -> GBW ~= 10 * f(-3dB)
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/sub/LTC4.lib"
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/sub/ADA4807.lib"
+.lib models/OPA365.lib
+.lib models/OPA551.lib
+.lib models/OPA552.lib
+V5 VCC 0 5
+Vm VM 0 2.5
+Vp VP 0 24
+Vn VN 0 -24
+* LT6222 (LT6220 subckt: IN+ IN- V+ V- OUT)
+VI1 I1 VM AC 1
+X1 I1 F1 VCC 0 O1 LT6220
+R1a O1 F1 9k
+R1b F1 VM 1k
+* ADA4807 (+IN -IN V+ V- OUT DIS)
+VI2 I2 VM AC 1
+X2 I2 F2 VCC 0 O2 VCC ADA4807
+R2a O2 F2 9k
+R2b F2 VM 1k
+* OPA365 (+IN -IN +V -V OUT)
+VI3 I3 VM AC 1
+X3 I3 F3 VCC 0 O3 OPA365
+R3a O3 F3 9k
+R3b F3 VM 1k
+* OPA551.lib (+IN -IN +V -V OUT FLG)
+VI4 I4 0 AC 1
+X4 I4 F4 VP VN O4 FL4 OPA551
+R4a O4 F4 9k
+R4b F4 0 1k
+R4f FL4 0 1Meg
+* OPA552.lib
+VI5 I5 0 AC 1
+X5 I5 F5 VP VN O5 FL5 OPA552
+R5a O5 F5 9k
+R5b F5 0 1k
+R5f FL5 0 1Meg
+.ac dec 200 100 1G
+.meas AC LT6222_f3db  WHEN mag(V(O1))=10*0.7071 FALL=1
+.meas AC ADA4807_f3db WHEN mag(V(O2))=10*0.7071 FALL=1
+.meas AC OPA365_f3db  WHEN mag(V(O3))=10*0.7071 FALL=1
+.meas AC OPA551_f3db  WHEN mag(V(O4))=10*0.7071 FALL=1
+.meas AC OPA552_f3db  WHEN mag(V(O5))=10*0.7071 FALL=1
+.meas AC LT6222_pk  MAX mag(V(O1))
+.meas AC ADA4807_pk MAX mag(V(O2))
+.meas AC OPA365_pk  MAX mag(V(O3))
+.meas AC OPA551_pk  MAX mag(V(O4))
+.meas AC OPA552_pk  MAX mag(V(O5))
+.end

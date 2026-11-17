@@ -1,0 +1,19 @@
+* RX overload recovery after a TX packet (README open item "TX/RX isolation").
+* During TX the RX switch is OFF, but the TX swing still leaks to HY_A_RX through the switch capacitances
+* (tx_isolation.cir, 9.6 nF @ 80 kHz, 70 Vpp): about 50 mV peak with the MMBFJ108 (typ, no breakdown), 6 mV with the 2SK209.
+* Here that leakage is applied as an 80 kHz EMF for 2 ms (end of a TX packet), then 0; the RX chain then has to settle.
+* The switch is ON in this netlist (rx_common.inc), so the leak reaches HY_A_RX almost 1:1 (-0.3 dB).
+.include rx_common.inc
+.param Cpz=9.6n Raw=25 Aleak=6m
+VHYD HYS HY_B SINE(0 {Aleak} 80k 0 0 0 160)
+CPZ HYS HPZ {Cpz}
+RPZ HPZ HY_A 160
+.step param Raw list 25 5k
+.step param Aleak list 6m 50m
+.save V(ADCIN) V(HY_A_RX) V(AMP_1) V(RX_FIL) V(RX_AMP)
+.tran 0 30m 0 0.5u
+.meas TRAN adc_max MAX V(ADCIN) FROM 0.5m TO 2m
+.meas TRAN adc_min MIN V(ADCIN) FROM 0.5m TO 2m
+.meas TRAN adc_end AVG V(ADCIN) FROM 28m TO 30m
+.options plotwinsize=0
+.end

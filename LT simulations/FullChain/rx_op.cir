@@ -1,0 +1,6 @@
+* RX DC operating point
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=5k
+.op
+.end

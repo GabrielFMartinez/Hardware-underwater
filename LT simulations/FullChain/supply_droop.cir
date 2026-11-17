@@ -1,0 +1,77 @@
+* +/-24 V rails during a TX packet at 70 Vpp sine (README "±24 V supply"): averaged (cycle-free) converter models.
+* Power path from KiCad: J4 +12V -> SW1 TPS22810 -> +12V_TX -> DC3 LMR64010 boost (L3 12u, D1) -> +24V_TX
+*                                                  -> DC4 LMZ14201H inverting      -> -24V_TX
+* (DC4 modelled with RON/SS wired as the datasheet says; on the current schematic/PCB they are swapped, see README.)
+*
+* Each converter = power balance (Pout = eta*Pin) + inner current loop (100 kHz) + PI voltage loop with crossover fc,
+* and the commanded current clamped at the datasheet limit. Neither TI part has a published LTspice model and
+* their loop compensation is internal, so fc is unknown: it is swept (3 / 10 / 30 kHz).
+* Output capacitance is the ceramic value left at 24 V DC bias (ESTIMATE, about 30-35 % of nominal for 0805 X5R):
+*   +24V_TX: C19 4.7u, C43 10u, C48 10u, 100n x4 -> about 7 uF; -24V_TX: C24/C80/C81 22u, C41/C50 10u -> about 30 uF.
+* Rail load (from tx_supply_load.cir, both rails identical): RX idle 15 mA (OP3/OP4 quiescent, rails on);
+* TX = a + b*|sin(2*pi*fs*t)|, fitted to the simulated average/peak/RMS (fits all three within 0.5 %).
+*   load=1: in band worst, 9.6 nF @ 80 kHz:  a=11.3 mA, b=165.6 mA (avg 117 mA, pk 177 mA)
+*   load=2: 9.6 nF @ 100 kHz (out of band): a=11.0 mA, b=195.4 mA (avg 136 mA, pk 206 mA)
+.param load=1 fc=10k
+.param fs = if(load==1, 80k, 100k)
+.param a  = if(load==1, 11.3m, 11.0m)
+.param b  = if(load==1, 165.6m, 195.4m)
+.param Iidle=15m Ton=2m Toff=22m
+* ---- 12 V input: J4 supply + cable (ESTIMATE 0.1 ohm), SW1 RON 79 mohm typ (x1.5 hot), C17 + C20 at 12 V bias
+V12 IN 0 12
+RSRC IN J4 0.1
+RSW1 J4 P12 0.12
+CP12 P12 0 10u Rser=5m
+* ---- DC3 LMR64010 boost to +24.26 V (VFB 1.23 V, R17 249k / R18 13.3k), eta 0.85 (ESTIMATE)
+* inductor (= input) current limit: Isw(min) 1.0 A minus half the ripple (0.25 A at 1.15 MHz) = 0.75 A
+.param Cp=7u Cn=30u
+.param Vp=24.26 etap=0.85 ILp=0.75 Kp1={2*pi*fc*Cp/0.44} Ki1={Kp1*2*pi*fc/4}
+BEP EP 0 V=Vp-V(P24)
+GIP 0 INTP EP 0 {Ki1}
+CIP INTP 0 1 Rpar=1G
+BCP CMDP 0 V=limit({Kp1}*V(EP)+V(INTP), 0, {ILp})
+* inner current loop: iL follows the command with a 100 kHz pole (state = voltage on ILP)
+RLP CMDP ILP 1
+CLP ILP 0 {1/(2*pi*100k)}
+* input current = iL; output current from power balance
+BINP P12 0 I=V(ILP)
+BOUTP 0 P24 I={etap}*V(ILP)*V(P12)/max(V(P24),1)
+CP24 P24 0 {Cp} Rser=5m
+* ---- DC4 LMZ14201H inverting to -23.9 V (VFB 0.8 V, R22 30.9k / R23 1.07k), eta 0.85 (ESTIMATE)
+* inductor current limit ICL(min) 1.5 A DC; output current = (1-D)*iL, D = |Vo|/(Vin+|Vo|); rated 1 A -> 0.33 A out
+.param Vn=23.9 etan=0.85 ILn=1.5 Kp2={2*pi*fc*Cn/0.33} Ki2={Kp2*2*pi*fc/4}
+BEN EN 0 V=Vn+V(N24)
+GIN 0 INTN EN 0 {Ki2}
+CIN INTN 0 1 Rpar=1G
+BCN CMDN 0 V=limit({Kp2}*V(EN)+V(INTN), 0, {ILn})
+RLN CMDN ILN 1
+CLN ILN 0 {1/(2*pi*100k)}
+* output current pulled out of -24V_TX (makes it more negative); input current from +12V_TX by power balance
+BOUTN N24 0 I=V(ILN)*V(P12)/(V(P12)-V(N24))
+BINN P12 0 I=V(ILN)*V(P12)/(V(P12)-V(N24))*(-V(N24))/({etan}*V(P12))
+CN24 N24 0 {Cn} Rser=5m
+* ---- loads: one packet from Ton to Toff (20 ms shown, 2-22 ms; in between the rails just regulate)
+BLP P24 0 I=if(time>Ton & time<Toff, a+b*abs(sin(2*pi*fs*time)), Iidle)
+BLN 0 N24 I=if(time>Ton & time<Toff, a+b*abs(sin(2*pi*fs*time)), Iidle)
+.ic V(P24)=24.26 V(N24)=-23.9 V(P12)=11.9 V(INTP)=0.036 V(ILP)=0.036 V(INTN)=0.046 V(ILN)=0.046
+.step param load list 1 2
+.step param fc list 3k 10k 30k
+.save V(P24) V(N24) V(P12) V(ILP) V(ILN) I(V12)
+.tran 0 30m 0 0.2u uic
+.meas TRAN vp_idle AVG V(P24) FROM 1.5m TO 2m
+.meas TRAN vp_min  MIN V(P24) FROM 2m TO 22m
+.meas TRAN vp_tx   AVG V(P24) FROM 16m TO 21m
+.meas TRAN vp_rip  PP  V(P24) FROM 16m TO 21m
+.meas TRAN vp_max  MAX V(P24) FROM 22m TO 30m
+.meas TRAN vn_idle AVG V(N24) FROM 1.5m TO 2m
+.meas TRAN vn_min  MAX V(N24) FROM 2m TO 22m
+.meas TRAN vn_tx   AVG V(N24) FROM 16m TO 21m
+.meas TRAN vn_rip  PP  V(N24) FROM 16m TO 21m
+.meas TRAN vn_max  MIN V(N24) FROM 22m TO 30m
+.meas TRAN ilp_tx  AVG V(ILP) FROM 16m TO 21m
+.meas TRAN iln_tx  AVG V(ILN) FROM 16m TO 21m
+.meas TRAN i12_tx  AVG -I(V12) FROM 16m TO 21m
+.meas TRAN i12_idle AVG -I(V12) FROM 1.5m TO 2m
+.meas TRAN v12_tx  AVG V(P12) FROM 16m TO 21m
+.options plotwinsize=0
+.end

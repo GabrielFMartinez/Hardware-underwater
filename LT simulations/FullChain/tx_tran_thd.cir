@@ -1,0 +1,10 @@
+* TX large signal THD at 85 kHz (nominal 8 nF + R(85k)), POT1 max. Separate file because .four needs a fixed frequency.
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=8n Adac=1.4 fs=85k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param Cpz list 6.4n 8n 9.6n
+.tran 0 400u 200u 20n
+.four 85k 9 1 V(HY_A,HY_B)
+.meas TRAN hy_pp PP V(HY_A,HY_B)
+.end

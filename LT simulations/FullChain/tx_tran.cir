@@ -1,0 +1,19 @@
+* TX large signal: DAC 1.5 V +/- {Adac} sine at fs, POT1 max -> full bridge swing. Hydrophone = Cpz + R(fs).
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=8n Adac=1.4 fs=85k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param Cpz list 6.4n 8n 9.6n
+.step param fs list 80k 85k 89k 95k 100k
+.tran 0 400u 200u 20n
+.meas TRAN hy_pp    PP V(HY_A,HY_B)
+.meas TRAN ipz_pk   MAX abs(I(CPZ))
+.meas TRAN iop3_pk  MAX abs(I(R44))
+.meas TRAN rxin_max MAX V(HY_A_RX)
+.meas TRAN rxin_min MIN V(HY_A_RX)
+.meas TRAN iq1_pk   MAX abs(Id(JQ1))
+* power from the +/-24 V rails, power into the hydrophone (its resistive part), and the difference = heat in OP3 + OP4
+.meas TRAN p24_tot  AVG -24*I(VP24)+24*I(VN24)
+.meas TRAN p_hyd    AVG V(HY_A,HY_B)*I(CPZ)
+.meas TRAN p_amps   PARAM p24_tot-p_hyd
+.end

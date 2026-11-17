@@ -1,0 +1,26 @@
+* SW3 off 6.0 ms, Q1/Q2 on 6.1 ms (trx_packet_late.cir). One full TX packet, RX chain BP1 -> ADCIN (README "TX/RX isolation, detail"). Step 2 of 2 (see make_trx.py):
+* BP1 (OP5D output) is driven by V(BP1) from trx_packet.cir (pwl/bp1_sw<swcase>.txt, written by isodetail2csv.py --pwl).
+* Timing as in trx_packet.cir (TX 3.5-5.5 ms, Q1/Q2 on again at 5.7 ms). Raw: POT2 A-W, 25 = max RX gain, 5k = mid. ADC121S101 on +5V_RX: input abs max -0.3 V...VA+0.3 V, 10 mA.
+.include rx_back.inc
+.param Raw=25 sel=3
+VW3 W3 0 PWL file=pwl/late_bp1_sw3.txt
+VW4 W4 0 PWL file=pwl/late_bp1_sw4.txt
+BBP1 BP1 0 V=if(sel==3, V(W3), V(W4))
+.step param sel list 3 4
+.step param Raw list 25 5k
+.save V(ADCIN) V(RX_AMP) V(RX_FIL) V(BP1) V(OP7+) I(R76)
+.tran 0 12m 0 50n
+.meas TRAN adc_max   MAX V(ADCIN)  FROM 3.5m TO 6.0m
+.meas TRAN adc_min   MIN V(ADCIN)  FROM 3.5m TO 6.0m
+.meas TRAN adc_pp    PP  V(ADCIN)  FROM 4.5m TO 5.5m
+.meas TRAN adc_hi    MAX V(ADCIN) FROM 3m TO 11.99m
+.meas TRAN adc_lo    MIN V(ADCIN) FROM 3m TO 11.99m
+.meas TRAN iadc_pk   MAX abs(I(R76)) FROM 3m TO 11.99m
+.meas TRAN fil_min   MIN V(RX_FIL) FROM 3m TO 11.99m
+.meas TRAN fil_max   MAX V(RX_FIL) FROM 3m TO 11.99m
+.meas TRAN op7p_min  MIN V(OP7+) FROM 3m TO 11.99m
+.meas TRAN op7p_max  MAX V(OP7+) FROM 3m TO 11.99m
+.meas TRAN adc_idle  AVG V(ADCIN) FROM 2.9m TO 3.1m
+.meas TRAN adc_end   AVG V(ADCIN) FROM 11.5m TO 11.99m
+.options plotwinsize=0
+.end

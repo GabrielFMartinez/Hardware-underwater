@@ -1,0 +1,42 @@
+* Same as trx_packet.cir but SW3 stays on 0.5 ms after TX (6.0 ms) and Q1/Q2 turn on at 6.1 ms. One full TX packet, TX side + RX switch + LSK170 + OP6 + first band-pass, including the RX switch edges (README "TX/RX isolation, detail").
+* Step 1 of 2 (see make_trx.py): gives V(BP1), which trx_packet_rx.cir feeds into the rest of the RX chain (BP1 to ADCIN).
+* Sequence (MCU): RX on -> 3.2 ms RX_OFF_SW high (Q1/Q2 off) -> 3.3 ms SW3 on -> 3.5-5.5 ms TX 70.5 Vpp @ 80 kHz
+*                 -> 5.6 ms SW3 off -> 5.7 ms RX_OFF_SW low (Q1/Q2 on) -> RX listens. Worst swing (9.6 nF @ 80 kHz).
+* The operating point needs 'startup' (supplies ramp from 0 at t = 0; without it LTspice fails at the first time point);
+* the first 3 ms let the RX bias settle and are not part of the packet.
+* swcase (rxsw.inc): 1 MMBFJ108 as built (25 V breakdown), 3 2SK209-BL typ, 4 2SK209 worst VGS(off), 5 2SK209-BL low IDSS.
+.include trx_front.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=9.6n Adac=1.4 fs=80k
+.param rxoff0=0 tRXoff=3.2m tRXon=6.1m sw3on0=0 tSW3on=3.3m tSW3off=6.0m
+VDAC DAC 0 SINE(1.5 {Adac} {fs} 3.5m 0 0 160)
+.step param swcase list 3 4
+.save V(BP1) V(AMP_1) V(OP6+) V(OP6-) I(C54) I(R56) V(HY_A_RX) V(HY_A) V(HY_B) V(Q1G) V(Q2G) V(PRE_A) V(Q4S) Ig(JQ4) Id(JQ1) Id(JQ2)
+.tran 0 12m 0 50n startup
+.meas TRAN hy_pp     PP  V(HY_A)-V(HY_B) FROM 4.5m TO 5.5m
+.meas TRAN rxin_pp   PP  V(HY_A_RX) FROM 4.5m TO 5.5m
+.meas TRAN rxin_off  MIN V(HY_A_RX) FROM 3.15m TO 3.5m
+.meas TRAN rxin_on   MAX V(HY_A_RX) FROM 6.05m TO 6.9m
+.meas TRAN rxin_lo   MIN V(HY_A_RX) FROM 3m TO 12m
+.meas TRAN rxin_hi   MAX V(HY_A_RX) FROM 3m TO 12m
+.meas TRAN vgs4_max  MAX V(HY_A_RX)-V(Q4S) FROM 3m TO 12m
+.meas TRAN vgs4_min  MIN V(HY_A_RX)-V(Q4S) FROM 3m TO 12m
+.meas TRAN vgd4_min  MIN V(HY_A_RX)-V(PRE_A) FROM 3m TO 12m
+.meas TRAN ig4_pk    MAX abs(Ig(JQ4)) FROM 3m TO 12m
+.meas TRAN pre_min   MIN V(PRE_A) FROM 3m TO 12m
+.meas TRAN pre_max   MAX V(PRE_A) FROM 3m TO 12m
+.meas TRAN op6p_min  MIN V(OP6+) FROM 3m TO 12m
+.meas TRAN op6p_max  MAX V(OP6+) FROM 3m TO 12m
+.meas TRAN iop6in_pk MAX abs(I(C54)+I(R56)) FROM 3m TO 12m
+.meas TRAN op6d_max  MAX abs(V(OP6+)-V(OP6-)) FROM 3m TO 12m
+.meas TRAN amp1_min  MIN V(AMP_1) FROM 3m TO 12m
+.meas TRAN amp1_max  MAX V(AMP_1) FROM 3m TO 12m
+.meas TRAN bp1_min   MIN V(BP1) FROM 3m TO 12m
+.meas TRAN bp1_max   MAX V(BP1) FROM 3m TO 12m
+.meas TRAN pre_idle  AVG V(PRE_A) FROM 2.9m TO 3.1m
+.meas TRAN pre_end   AVG V(PRE_A) FROM 11.5m TO 12m
+.meas TRAN amp1_idle AVG V(AMP_1) FROM 2.9m TO 3.1m
+.meas TRAN amp1_end  AVG V(AMP_1) FROM 11.5m TO 12m
+.meas TRAN iq_pk     MAX max(abs(Id(JQ1)),abs(Id(JQ2))) FROM 3.25m TO 6.05m
+.options plotwinsize=0
+.end

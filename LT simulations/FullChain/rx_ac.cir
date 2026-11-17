@@ -1,0 +1,21 @@
+* RX stage AC analysis. Raw: POT2 A-W (25 = max gain, 5k = mid)
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=5k
+.step param Raw list 25 5k
+.step param Cpz list 6.4n 8n 9.6n
+.ac dec 200 100 10Meg
+.meas AC in_85k   FIND V(HY_A_RX) AT 85k
+.meas AC pre_85k  FIND V(PRE_A) AT 85k
+.meas AC amp1_85k FIND V(AMP_1) AT 85k
+.meas AC fil_40k  FIND V(RX_FIL) AT 40k
+.meas AC fil_85k  FIND V(RX_FIL) AT 85k
+.meas AC fil_pk   MAX mag(V(RX_FIL))
+.meas AC fil_pkf  WHEN mag(V(RX_FIL))=fil_pk
+.meas AC adc_40k  FIND V(ADCIN) AT 40k
+.meas AC adc_85k  FIND V(ADCIN) AT 85k
+.meas AC adc_pk   MAX mag(V(ADCIN))
+.meas AC adc_pkf  WHEN mag(V(ADCIN))=adc_pk
+.meas AC adc_lo   WHEN mag(V(ADCIN))=0.7071*adc_pk RISE=1
+.meas AC adc_hi   WHEN mag(V(ADCIN))=0.7071*adc_pk FALL=last
+.end

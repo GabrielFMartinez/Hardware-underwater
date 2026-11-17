@@ -1,0 +1,19 @@
+* TX load on the +/-24 V rails at 70 Vpp sine (POT1 max), for the supply-capacity check (README "±24 V supply").
+* Same circuit as tx_tran.cir; measures the current each rail delivers: average, peak, and RMS of the ripple.
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=8n Adac=1.4 fs=85k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param Cpz list 6.4n 8n 9.6n
+.step param fs list 80k 85k 89k 95k 100k
+.save I(VP24) I(VN24) V(HY_A,HY_B)
+.tran 0 400u 200u 20n
+.meas TRAN hy_pp   PP V(HY_A,HY_B)
+.meas TRAN ip_avg  AVG -I(VP24)
+.meas TRAN ip_pk   MAX -I(VP24)
+.meas TRAN ip_rms  RMS -I(VP24)
+.meas TRAN in_avg  AVG I(VN24)
+.meas TRAN in_pk   MAX I(VN24)
+.meas TRAN in_rms  RMS I(VN24)
+.options plotwinsize=0
+.end

@@ -1,0 +1,355 @@
+# FullChain — TX and RX simulated from the KiCad schematic
+
+The netlists are transcribed 1:1 from `Kicad/FullDesign` (KiCad SPICE export, 2026-11-12) and run with native LTspice 17.2.4 in batch mode. Plots are made with MATLAB.
+The earlier simulations in `../old/` are superseded and contain known errors (`../old/README.md`).
+
+**Current focus:** test the board as built against these simulations, then work through the [open items](#open-items) one by one.
+
+## How to run
+```bash
+./run.sh tx_ac.cir                   # writes tx_ac.log / tx_ac.raw, prints the log
+python3 parse_meas.py < tx_ac.out    # .meas table (one row per .step)
+```
+- Batch mode runs only the `.cir` netlists. On macOS, `LTspice -b` reads an `.asc` file as a plain netlist and fails ("Multiple instances of Flag").
+- To check the schematics in the GUI:
+  - Open `TX_full.asc`, press Run, then open View → SPICE Error Log. `hy_85k` for step 5 (8 nF, POT1 max) should read **27.99 dB**.
+  - Open `RX_full.asc`, press Run. `adc_85k` for step 3 (8 nF, POT2 max) should read **83.69 dB**.
+
+## Files
+| Group | Files | What they do |
+|---|---|---|
+| Schematics | **`TX_full.asc`, `RX_full.asc`** | LTspice schematics for review and GUI runs. Every pin has a net label with its KiCad net name. Generated from `tx_ac.cir` / `rx_ac.cir` by `net2asc.py` and checked back 1:1 by `check_asc.py`. The hydrophone R(f) source `EPZ` is a directive line that connects by net name. `OPAMP5.asy`, `OPAMP6.asy`, `SW2.asy` and `models/` must sit next to them |
+| Circuits | `tx_common.inc`, `rx_common.inc` | All TX / RX parts, with nets named as in KiCad (`tx_common_j108wc.inc`: same TX with a worst-case J108) |
+| Hydrophone | `hyd_model.py` → `tx_hyd_ac.inc`, `rx_hyd_ac.inc`, `tx_hyd_tran.inc`, `results/hyd_model.csv` | C in series with R(f). Edit the fit in `hyd_model.py` and re-run it; do not edit the generated `.inc` files |
+| Frequency response | `tx_ac.cir`, `rx_ac.cir` | AC sweeps, stepped over hydrophone 6.4 / 8 / 9.6 nF and the POT setting |
+| DC | `tx_op.cir`, `rx_op.cir` | Operating points |
+| Full swing | `tx_tran.cir` | 70 Vpp at 80 / 85 / 89 / 95 / 100 kHz × 6.4 / 8 / 9.6 nF: currents, ±24 V power, hydrophone power, amplifier heat |
+| | `tx_tran_thd.cir`, `tx_tran_j108wc.cir` | THD at 85 kHz; worst-case J108 (RX-switch leakage) |
+| | `tx_tran_limited.cir` | Same sweep at about 45 Vpp, kept for reference only |
+| Supply | `tx_supply_load.cir`, `supply_droop.cir`, `supply_headroom.cir`, `supply2csv.py` | ±24 V rail currents at 70 Vpp; averaged converter models for packet start/end; bridge swing vs rail droop (`dV` in `tx_common.inc`). See [±24 V supply](#24-v-supply) |
+| Isolation | `rxsw.inc`, `tx_isolation.cir`, `tx_isolation_bv.cir`, `rx_isolation_ac.cir`, `rx_recovery.cir`, `iso2csv.py`, `recovery2csv.py` | RX switch Q1/Q2 with gate breakdown: TX at 70 Vpp, J108 breakdown sweep, RX gain, RX recovery after TX. See [TX/RX isolation](#txrx-isolation) |
+| | `tx_iso_grid.cir`, `tx_iso_clip.cir`, `tx_iso_ac.cir`, `trx_packet.cir` + `trx_packet_rx.cir`, `trx_packet_late*.cir`, `make_trx.py` → `trx_front.inc` / `rx_back.inc`, `isodetail2csv.py` | Q1/Q2 voltages over the TX grid and a fault case, TX gain and off-isolation, one full packet with the RX chain and the switch edges (two-step run; `isodetail2csv.py --pwl` writes the `pwl/` input of step 2). See [detail](#detail-with-the-2sk209-bl-fitted) |
+| Thermal | `thermal_burst.cir`, `thermal_sens.cir`, `thermal_sens_c.cir` | RC model of OP3 + OP4 under 50 % TDD bursts, plus sensitivity checks |
+| OFDM | `ofdm/` (MATLAB), `tx_ofdm_*.cir`, `rx_ofdm_*.cir`, `thermal_ofdm.cir` | OFDM signal checks with datasheet DAC/ADC models, see [OFDM signal check](#ofdm-signal-check). `ofdm/make_cases.m` regenerates the frame and all netlists |
+| Model checks | `modelcheck_*.cir` | Model validation against the datasheets |
+| Parked | `whatif_tx_tran_L.cir`, `whatif_rx_ac_L.cir` | Future-PCB idea only, see [Ideas for a future PCB](#ideas-for-a-future-pcb-parked) |
+| Tools | `run.sh`, `ltraw.py`, `parse_meas.py`, `raw2csv.py`, `heat2csv.py`, `thermal2csv.py` | Batch runner, .raw reader, .meas tables, CSV exports. The Tj columns in `tx_heat*.csv` use the single-device RθJA; use `tx_thermal*` for temperatures |
+| Results | `results/*.png` with their `*.csv` and `plot_*.m` | `tx_ac`, `rx_ac`, `tx_heat`, `tx_thermal`, `ofdm_tx`, `ofdm_rx`, `supply`, `isolation`, `isolation_detail`. White background and grid (`plot_style.m`). Bold solid = 8 nF, dashed = ±20 % (`plot_tol.m`) |
+
+## Models
+| Part | Model source | Simulated | Datasheet |
+|---|---|---|---|
+| LT6222 | LTspice built-in (LTC4.lib, LT6220) | GBW ≈ 62 MHz, SR 20.6 V/µs | 60 MHz, 20 V/µs |
+| ADA4807-1 | LTspice built-in (ADA4807.lib) | SR 200 V/µs | ~225 V/µs |
+| OPA365 | TI PSpice SBOC133 (`models/OPA365.lib`) | SR 25.9 V/µs | 50 MHz, 25 V/µs |
+| OPA551 | TI (`models/OPA551.lib`) | f(0 dB) 3.16 MHz, SR 15.1 V/µs | 3 MHz, 15 V/µs |
+| OPA552 | TI TINA SBOM290 (`models/OPA552.lib`) | f(0 dB) 11.3 MHz, SR 24.3 V/µs | 12 MHz, 24 V/µs |
+| MMBFJ108 | Fairchild-style J108, Beta raised to 20m. Q1/Q2 now use `rxsw.inc`: `swcase` 0 (default) = this model without gate breakdown; 1–2 add the 25 V breakdown | rDS(on) 7.6 Ω | ≤ 8 Ω, VGS(off) −3…−10 V, gate rated 25 V |
+| 2SK209-BL | Built from the Toshiba datasheet (`rxsw.inc`, `swcase` 3–5), with 50 V gate breakdown | rDS(on) 33–68 Ω, Ciss ≈ 12 pF | IDSS 6–14 mA, VGS(off) −0.2…−1.5 V, VGDS −50 V |
+| MMBFJ270 | Fairchild-style J270 | IDSS 5.5 mA | 2–15 mA |
+| LSK170B | LTspice standard.jft (Linear Systems) | IDSS 8.8 mA | 6–12 mA |
+| MAX14757 | Estimated (`models/MAX14757.sub`) | — | RON 5 Ω, CON 40 pF, COFF 35 pF |
+
+TI's OPA552 PSpice download (SBOC034) and `../old/OPA55x.LIB` are the OPA551 model renamed. Use `models/OPA552.lib`.
+
+**Hydrophone** (measured by the designer in water, 2026-11-16):
+- **Measured:** C = **8 nF ±20 %**, in series with a resistive part of **60–160 Ω from 80 to 100 kHz** (largest at 86–92 kHz) and under 50 Ω elsewhere from 10 to 200 kHz.
+- **Fit:** R(f) = 160 / (1 + (5.8·(f/89k − 89k/f))²) Ω. That is 63 / 125 / 160 / 56 Ω at 80 / 85 / 89 / 100 kHz, and about 0 Ω far from the band, which is conservative for heating.
+- **AC sweeps:** R(f) is a frequency-table source `EPZ` in series with `CPZ`.
+- **Single-tone transients:** R is a fixed `RPZ` = R(fs). A table source is inaccurate in transient.
+- **Where it sits:** in the TX across HY_A–HY_B; in the RX in series with the AC source `VHYD`.
+
+**Not modelled as circuits:** the DAC and ADC (behavioural datasheet models only, in the [OFDM check](#ofdm-signal-check)) and the supplies (ideal). The POTs are fixed resistors plus a 50 Ω wiper.
+
+## Current board: rework and operating conditions
+The fabricated PCB (`Kicad/FullDesign/FullDesign.kicad_pcb`, Gerbers in `Kicad/FullDesign/Gerbers/`) predates these fixes. Fixes 1–3 are in the KiCad schematic. Fixes 4–6 are not yet: the schematic and the BOM still list DAC1 as DAC8411 and Q1/Q2 as MMBFJ108, and R21/C22 are still on the wrong DC4 pins, so change them there when convenient. Apply all six by hand when populating the board:
+
+| # | Fix | Where | Why |
+|---|---|---|---|
+| 1 | **Short the R56/C55 node to +2V5_RX:** a wire from **C55 pad 1** to **C61 pad 1** (+2V5_RX), about 9 mm (R61's +2V5_RX pad, about 11.5 mm, also works). Keep C55. | OP6 area (ADA4807) | Without it OP6 has no input bias, sits at a rail, and the RX gives no signal (simulated: about −125 dB). |
+| 2 | **R76 = 100 Ω** (not 100 kΩ) | ADC input RC, next to C77 | 100 kΩ with C77 = 3.3 nF cuts off at 482 Hz; 100 Ω moves it to 482 kHz. |
+| 3 | **C72 = 27 pF** (not 68 pF) | POT2 / OP7 feedback | −0.65 dB at 85 kHz at max gain, instead of −1.8 dB. |
+| 4 | **DAC1: fit an LTC2630A-LZ12 instead of the DAC8411** (same SC70-6 footprint and pin order, no wiring change) | DAC1 | The DAC8411 is slew-limited (0.7 V/µs) and fails 64-QAM; the LTC2630 meets every modulation at 1 MSPS ([OFDM check](#ofdm-signal-check)). Firmware changes below. |
+| 5 | **DC4 (LMZ14201H, −24 V): RON and SS are swapped.** Two track cuts and two jumpers, see [Fix 5 step by step](#fix-5-step-by-step) below. **Do it before the first power-up.** | R21, C22, just below DC4 | As built, RON (pin 2) has only the 22 nF and no resistor, so the on-time is undefined. SS (pin 5, 7 V abs max) is pulled through 453 kΩ toward VIN, which is 36 V above the module's ground. The −24 V rail would not work and DC4 could be damaged. |
+| 6 | **Q1, Q2: fit Toshiba 2SK209-BL instead of the MMBFJ108** (same SOT-23 footprint, no wiring change; DigiKey 2SK209-GR/BL(TE85L,F)) | RX switch, hydrophone side | The J108 gate is rated 25 V but sees 42 V reverse during TX at 70 Vpp: Q1 conducts, the TX swing collapses and the RX input is pulled to −17.6 V. The 2SK209-BL (50 V) stays off; cost about +1–2 dB of RX noise ([TX/RX isolation](#txrx-isolation)). |
+
+**Check after assembly:**
+- TP5 (AMP_1) should read about **2.44 V DC**. A reading near 0 V or 5 V means fix 1 is missing.
+- With `/TX_EN` high: **+24V_TX ≈ +24.26 V** and **−24V_TX ≈ −23.9 V** (fix 5 first).
+
+#### Fix 5 step by step
+R21 (453 kΩ) and C22 (22 nF) are fitted on their own footprints as usual; only two tracks are changed (top side, below DC4).
+1. Cut the track from **DC4 pin 2 (RON)** to **C22 pad 1**.
+2. Cut the track from **DC4 pin 5 (SS)** to **R21 pad 2**.
+3. Jumper **C22 pad 1 → DC4 pin 5** (about 6.5 mm).
+4. Jumper **DC4 pin 2 → R21 pad 2** (about 4 mm). The two jumpers cross: use insulated wire. Pins are 1.27 mm apart: solder to the pin side of the cut track rather than the pin if easier.
+5. Check before power: pin 1 ↔ pin 2 ≈ 453 kΩ, pin 2 ↔ pin 5 open, pin 5 ↔ pin 4 not shorted.
+6. First power-up current-limited (12 V, about 0.5 A): −24V_TX ≈ −23.9 V, +24V_TX ≈ +24.26 V.
+
+Result: 453 kΩ from +12V_TX to RON, 22 nF from SS to −24V_TX. In KiCad (next revision): R21 to DC4 pin 2, C22 to DC4 pin 5.
+
+**LTC2630A-LZ12 firmware** (fix 4). Pins: 1 CS/LD (= SYNC), 2 SCK, 3 SDI (= DIN), 4 VCC (= AVDD/VREF), 5 GND, 6 VOUT.
+- **Update rate:** 1 MSPS (750 kSPS minimum). With 24 bits per update that needs SCK ≥ 30 MHz (50 MHz max).
+- **Clock edge:** data is clocked on the **rising** SCK edge (the DAC8411 used the falling edge).
+- **Word:** 4-bit command + 4 don't-care + 12 data + 4 don't-care. Write and update with command `0011`.
+- **Reference:** after every power-up send `0111` once (supply as reference, full scale = 3.3 V). Until then it uses its internal 2.5 V reference.
+- **Code range:** keep the output below about 2.9 V. The reference is +3V3, but OP2 runs from +3V0_TX.
+
+**TX at 70 Vpp** (basis: [TX heating](#tx-heating-at-70-vpp)):
+- Fit a small aluminium heatsink (about 10 × 10 mm or larger) on top of **both OP3 and OP4** with thermally conductive adhesive. Keep it clear of pins, pads and nearby parts; the pins are at ±24 V.
+- Put a small fan in the box, blowing across the board (about 1–2 m/s).
+- Packets ≤ 500 ms at ≤ 50 % TX. The ±24 V rails stay on during RX.
+- **TX/RX sequence (firmware):** RX_OFF_SW high → SW3 on → TX → **keep SW3 on ≥ 0.5 ms after the last DAC sample** → SW3 off → RX_OFF_SW low. Opening SW3 earlier leaves charge on the hydrophone that desensitises the RX for several ms ([detail](#detail-with-the-2sk209-bl-fitted)).
+- **Never run a 70 Vpp sine without the heatsinks**, not even on the bench: the amplifiers go past thermal shutdown. Even with OFDM, as built they would sit at 120–127 °C.
+- On the first runs, measure the OP3/OP4 case temperature (thermocouple or IR) on the longest packet. Their thermal flag pins (pin 8) are not connected; probe them if possible.
+
+## Results
+Values are 8 nF, with (6.4 nF / 9.6 nF) in brackets.
+
+**TX** (`results/tx_ac.png`, `results/tx_heat.png`)
+- **Reconstruction filter:** −3 dB at 157 kHz, −0.8 dB at 85 kHz.
+- **Gain DAC → hydrophone, POT1 max:** **27.99 dB at 85 kHz** (28.01 / 27.97), 22.02 dB at POT1 mid. −3 dB at 262 kHz. The ±20 % tolerance changes the in-band gain by less than 0.05 dB.
+- **Hydrophone impedance at 85 kHz:** 265 Ω ∠−62° (318 Ω ∠−67° / 231 Ω ∠−57°).
+- **Bridge balance:** common mode is −18.8 dB below differential at 85 kHz.
+- **Full swing** (DAC ±1.4 V, POT1 max, ideal DAC): 69.6 Vpp at 85 kHz (67.4–70.8 Vpp over 80–100 kHz), THD 0.225 %.
+- **Hydrophone current at 85 kHz, full swing:** 132 mA peak (110 / 150 mA), delivering 1.07 W into the hydrophone (0.75 / 1.40 W).
+- **SW3 (MAX14757) at 70 Vpp:** 56–82 mA per channel in band, against its 50 mA operating spec (100 mA absolute max).
+- **RX switch J108 during TX:** fails once its 25 V gate rating is modelled, see [TX/RX isolation](#txrx-isolation). (The older no-breakdown worst case, VGS(off) −10 V: Q1 158 mA, RX input −17.4 V.)
+
+**RX** (`results/rx_ac.png`), with rework fix 1
+- **Hydrophone → HY_A_RX:** −0.31 dB in band (−0.38 / −0.26 dB), a capacitive divider against the switch and JFET input capacitance. R(f) adds less than 0.02 dB. −1.2 dB at 100 Hz.
+- **Gains at 85 kHz:** switch −0.3 dB, LSK170 +18.8 dB, OP6 +35.2 dB, POT2 stage +9 dB (mid) to +41 dB (max).
+- **4×MFB band-pass:** peaks at 38 kHz (overall −3 dB from 25.9 to 57.4 kHz). It is −10.4 dB at 85 kHz and −12.6 dB at 90 kHz relative to its peak.
+- **Total hydrophone → ADC, POT2 max:** **83.69 dB at 85 kHz** (83.62 / 83.74) and 97.86 dB peak at 38 kHz. POT2 mid gives 52.34 dB at 85 kHz.
+- **Bias:** OP6 + input 2.51 V, AMP_1 2.44 V. With the ±24 V rails off during RX the RX is unchanged (within 0.02 dB).
+
+### TX heating at 70 Vpp
+**Conditions** (designer, 2026-11-16):
+- 70 Vpp required, 50 % TDD, packets 250–500 ms;
+- heatsink and fan allowed;
+- ±24 V rails on during RX;
+- hydrophone always in water;
+- box air expected well below 60 °C.
+
+**Heat per amplifier while transmitting** (`tx_tran.cir`, including 0.35 W quiescent). Hand calc: P = (2/π)·Vs·I_peak − P_hyd/2 + 0.35 W, which matches the simulation within 0.1 W.
+
+| Tone | 6.4 nF | 8 nF | 9.6 nF |
+|---|---|---|---|
+| 80 kHz | 1.82 W | 2.12 W | **2.38 W** (worst in band) |
+| 85 kHz | 1.62 W | **1.79 W** (nominal) | 1.91 W |
+| 89 kHz | 1.49 W | 1.60 W | 1.67 W |
+
+**Thermal model** (`thermal_burst.cir`, `results/tx_thermal.png`): an RC analogue of OP3 + OP4.
+- **From the TI SOIC-8 datasheet:** RθJC(top) 38.7, RθJB 38.2, RθJA 96.7 °C/W.
+- **Estimated (all values in the netlist header):** heat capacities, board-to-air, heatsink and adhesive. OP3 and OP4 sit about 15 mm apart and share the board, so they heat each other. That is why the as-built case is hotter than the datasheet RθJA suggests.
+- **Calibration:** one device in still air gives 99.7 °C/W.
+
+**Peak junction temperature, 500 ms packets, 50 % TDD, 25 °C box air** (8 nF at 85 kHz / 9.6 nF at 80 kHz). Limits: 125 °C specified range, 150 °C absolute max, about 160 °C thermal shutdown.
+
+| Configuration | Rails on during RX | Rails off during RX |
+|---|---|---|
+| As built | 189 / 236 °C | 167 / 214 °C |
+| Fan only | 130 / 160 °C | 118 / 148 °C |
+| Small heatsink, no fan | — | 91 / 112 °C |
+| **Small heatsink + fan** | **77 / 93 °C (chosen)** | 74 / 90 °C |
+| Medium heatsink, no fan | — | 84 / 104 °C |
+| Medium heatsink + fan | 74 / 89 °C | 71 / 87 °C |
+
+- **Packet length:** 250 ms packets are about 4–6 °C cooler. The board and heatsink see the average; within a packet the junction peaks 15–22 °C above it.
+- **Box air:** the temperatures shift 1:1 with box air. For the chosen mode that is 92 / 108 °C at 40 °C and 112 / 128 °C at 60 °C.
+- **Sensitivity** (chosen mode, 9.6 nF at 80 kHz): 93 °C nominal, 103 °C with board-to-air and heatsink-to-air both 50 % worse, and 88–95 °C for double or half the junction heat capacity.
+  - With the pessimistic values it reaches 125 °C at about 47 °C box air and 138 °C at 60 °C, still below 150 °C.
+  - Fan only (148 → 176 °C) depends too much on the estimates.
+- **Verdict:** OK with a small heatsink on each amplifier plus a fan, even with the rails on. Not OK without a heatsink. A medium heatsink adds only about 4 °C of margin.
+- **Rails off during RX** would save only about 3 °C with a heatsink. If it is ever used, sequence each packet as TX_EN on → ±24 V settled → RX_OFF_SW high → SW3 on → DAC, and the reverse at the end (SW3 off ≥ 0.5 ms after the last DAC sample). The Q1/Q2 off-drive and SW3 run from the ±24 V rails.
+
+### OFDM signal check
+**Signal** (designer, 2026-11-16):
+- OFDM with 4/16/64-QAM or OOK;
+- 10 subcarriers 1 kHz apart at 78.7–87.7 kHz (band 78.2–88.2 kHz);
+- 1 ms useful + 0.5 ms CP.
+
+**Test frame:** 2 QPSK preambles, then 6 symbols of each modulation, with its peak scaled to 70 Vpp at the hydrophone (POT1 max). PAPR is about 10 dB, and the slew needed at the DAC inside a symbol is up to 0.74 V/µs.
+
+**Pass mark:** hardware EVM 10 dB better than the SNR needed for BER 10⁻³ uncoded, i.e. −19.8 / −26.5 / −32.5 / −22.5 dB for 4-QAM / 16-QAM / 64-QAM / OOK.
+
+**Models** (`ofdm/`):
+- **DAC:** quantisation, zero-order hold, then a slew-limited first-order output amplifier fitted to the datasheet slew rate and settling time.
+  - LTC2630A-LZ12: 12-bit, 1.0 V/µs, τ 0.54 µs.
+  - DAC8411: 16-bit, 0.7 V/µs, τ 0.34 µs.
+- **ADC121S101:** 500 kSPS, 12-bit over 0–5 V (bias 2.5 V = mid-scale), SNR 72.5 dB typ (70.8 dB min), THD −80 dB, aperture jitter 30 ps.
+- **Demodulation:** a 1 ms window from mid-CP, with a per-subcarrier channel estimate from the preambles.
+
+**TX, 64-QAM EVM at the DAC pin vs update rate** (`results/ofdm_dac_only.csv`). Slewing through the zero-order-hold steps dominates, so a faster update rate helps most.
+
+| DAC model | 250 k | 500 k | 750 k | 1 M | 1.5 MSPS |
+|---|---|---|---|---|---|
+| DAC8411 typ / −20 % slew | −17.0 / −14.9 | −23.0 / −20.2 | −27.5 / −23.6 | −31.4 / −26.3 | −38.6 / −30.5 |
+| LTC2630 typ / pessimistic (−20 % slew, +30 % τ) | −22.2 / −20.7 | −33.4 / −31.6 | −45.5 / −42.1 | **−56.7 / −51.0** | −79.3 / −68.9 |
+
+**TX, full chain in LTspice, EVM at the hydrophone (dB)** (`results/ofdm_tx.png`):
+
+| Source | 4-QAM | 16-QAM | 64-QAM | OOK |
+|---|---|---|---|---|
+| Ideal source (analog chain only) | −49.7 | −50.9 | −48.9 | −48.2 |
+| **LTC2630 @ 1 MSPS** (same for 6.4 / 8 / 9.6 nF) | **−49.8** | **−51.2** | **−48.4** | **−46.8** |
+| LTC2630 pessimistic @ 1 MSPS | −49.8 | −50.7 | −47.1 | −43.8 |
+| DAC8411 @ 1 MSPS / 500 kSPS | −35.5 / −25.5 | −36.1 / −26.9 | −31.8 / −23.1 | −29.0 / −21.0 |
+| Target | −19.8 | −26.5 | −32.5 | −22.5 |
+
+- **Heat:** the hydrophone takes 0.12 W on average (a 70 Vpp sine: 1.07 W), and each amplifier dissipates 0.92–1.01 W while transmitting. Peak Tj (`thermal_ofdm.cir`, 50 % TDD, 500 ms, rails on, 25 °C box air) is 54–56 °C with heatsink + fan, and 120–127 °C as built.
+- **SW3:** 64–75 mA per channel (accepted risk).
+- **Spectrum:** abrupt symbol switching spreads energy to about −40 dB at ±10 kHz from the band. Tapering the symbol edges inside the CP would fix it in firmware.
+
+**RX with the ADC model** (`results/ofdm_rx.png`). This is ADC-limited; the analog noise is the open item "RX noise analysis".
+- **Band response:** a 4.2 dB gain tilt across the band, absorbed by per-subcarrier equalisation. Group delay is 8–11 µs (CP 500 µs).
+- **EVM near full scale:** about −71 dB for all modulations and both POT2 settings; ±20 % C makes no difference.
+- **How the level sweep is done:** it uses the frame filtered by the LTspice AC response. At POT2 max (85 µV EMF) the transient carries LTspice numerical noise (−50 dB), while the POT2 mid transient agrees with the AC method (−71.9 dB).
+
+| POT2 | Clips at (EMF peak, ADC) | 64-QAM OK from | 4-QAM / OOK OK from |
+|---|---|---|---|
+| Mid | 4.6 mV | 38 µV (41 dB range) | 10–12 µV (51–53 dB) |
+| Max | 0.12 mV | 0.85 µV (43 dB range) | 0.3–0.4 µV (50–52 dB) |
+
+**Verdict:**
+- **LTC2630 at 1 MSPS:** every modulation passes with about 15 dB margin or more; the TX is then limited by the analog chain (about −48 dB).
+- **ADC121S101 at 500 kSPS:** fine, and not the limit.
+- **DAC8411:** fails 64-QAM at any practical rate.
+- **Not covered:** the acoustic channel, the analog RX noise, MCU timing, and 3.3 V rail noise. With the LTC2630 in supply-as-reference mode, rail noise appears directly at the output.
+
+### ±24 V supply
+Power path (KiCad): J4 +12 V → SW1 TPS22810 (on `/TX_EN`) → +12V_TX → **DC3 LMR64010** boost (L3 12 µH, D1 B130LAW) → +24V_TX, and **DC4 LMZ14201H** inverting module → −24V_TX. SW2 and VR3, also on `/TX_EN`, are on the 3.3 V side. Result plot: `results/supply.png`. DC4 is assumed reworked (fix 5).
+
+**Load per rail at 70 Vpp sine** (`tx_supply_load.cir`; both rails are equal):
+
+| | Average | Peak |
+|---|---|---|
+| In band, worst (9.6 nF, 80 kHz) | 117 mA | 177 mA |
+| 100 kHz, 9.6 nF | 136 mA | 206 mA |
+| OFDM (`tx_ofdm_ltc2630_1M_8n`) | about 41 mA | — |
+| RX, rails on | about 15 mA | — |
+
+**Capability, from the datasheets:**
+
+| Part | Available | Worst need | Margin |
+|---|---|---|---|
+| DC3 LMR64010, 12 → 24.26 V, D ≈ 0.58 | 0.32 A at the 1.0 A min switch limit (spec'd for D ≤ 50 %), 0.55 A typical | 0.136 A | 2.3× (min) |
+| DC4 LMZ14201H inverting, module input 36 V (≤ 42 V) | 0.33 A at the 1 A module rating, 0.5 A at the 1.5 A min current limit | 0.136 A | 2.4× (rated) |
+| SW1 TPS22810 | 2 A continuous | 0.65 A (TX converters only) | 3× |
+| J4 +12 V supply | — | 0.65 A in TX for the ±24 V alone, 0.07 A in RX, plus the 3.3 V / 5 V side | — |
+
+**Packet start and end** (`supply_droop.cir`, averaged models). Neither TI part has an LTspice model, and both loops are internally compensated, so the loop crossover is swept from 3 to 30 kHz. Output capacitance is the estimated value left at 24 V DC bias: about 7 µF on +24 V and 30 µF on −24 V.
+- **+24 V:** dips by 0.08–0.70 V at the packet start and recovers in under 1 ms. It overshoots by up to +0.7 V at the packet end.
+- **−24 V:** moves by 0.16 V at most.
+- **During the packet:** the rails regulate (ripple about 20 mV), so a 500 ms packet adds no further droop.
+- **Bridge headroom** (`supply_headroom.cir`): the 70 Vpp swing does not change until both rails have dropped by about **3 V**. That is about 4× the worst dip.
+
+**Verdict:** the ±24 V supply can deliver 70 Vpp with margin, once fix 5 is done. What is left:
+- **DC3 temperature.** DC3 is a SOT-23 with θJA 265 °C/W. Its loss during TX is estimated at 0.15–0.3 W (not modelled), so the junction could sit 40–80 °C above the local board in steady state, about half that on average at 50 % TDD. Measure it; thermal shutdown would collapse the +24 V rail.
+- **D1 B130LAW** is a 30 V part on a 24.3 V rail (24.7 V at the VFB tolerance, about 25 V in the packet-end overshoot). This is a small margin; watch for leakage when hot.
+- **J4 supply:** must stay ≤ 14 V (LMR64010 VIN max; 14.5 V abs max) and deliver about 1 A.
+
+### TX/RX isolation
+During TX the RX switch Q1/Q2 is held off with its gates at −24 V (via Q3 MMBFJ270, R31–R33), while each hydrophone wire swings ±17.7 V. Plot: `results/isolation.png`. Worst swing used: 9.6 nF at 80 kHz.
+
+**MMBFJ108 (as built) cannot do it.**
+- At the positive peak the gate is reverse-biased by **42 V**; the J108 is rated **25 V** (VDG, VGS, V(BR)GSS). The SPICE JFET has no breakdown, so earlier runs missed this; `rxsw.inc` adds it.
+- At the negative peak only 6.4 V of gate drive is left, while VGS(off) can be up to −10 V.
+- Simulated at the 25 V rating: the gate bus rises from −24 V to −7.4 V, Q1 turns on (**0.39 A**), the swing drops to **57–61 Vpp** with **11–16 % THD**, OP3 hits current limit and the RX input is pulled to −17.6 V.
+- It only works if the real breakdown of every Q1/Q2 is ≥ about 40 V and VGS(off) is not near −10 V. The datasheet guarantees neither, and no gate voltage fixes both limits at once.
+
+**Toshiba 2SK209-BL fits the same footprint and does it.**
+- Ratings: VGDS −50 V, VGS(off) −0.2…−1.5 V, IDSS 6–14 mA (BL), Ciss 13 pF. SC-59 = SOT-23 land pattern. Status: NRND, in stock (DigiKey 2SK209-GR/BL(TE85L,F)).
+- Pins: 2SK209 is 1 S / 2 D / 3 G, the J108 is 1 D / 2 S / 3 G. On the existing footprint the 2SK209 drain lands on pin 2, the hydrophone side, which is where the 42 V appears; the RX side sees 24 V (IGSS is specified at 30 V). A JFET channel is symmetric, so the D/S swap is harmless.
+- During TX: off with margin (6.4 V of drive against 1.5 V max VGS(off); 42 V against 50 V). Leakage < 1 µA, RX input ±6 mV (J108 at best: ±50 mV), TX swing and THD unchanged (70.5 Vpp, 0.23 %).
+- RX gain (switch on): +0.05 dB at 85 kHz (lower capacitance than the J108).
+- RX recovery after TX (`rx_recovery.cir`, linear RX chain): ADCIN back within 4 LSB **0.2 ms** after the TX leak stops (J108 at best: 0.7 ms). This ignores the switch edges; the full packet with the edges is in the detail below.
+- Cost: rDS(on) 33–68 Ω per device, two in the hydrophone loop. Their thermal noise (1.0–1.5 nV/√Hz) adds about **+1 to +2 dB** to the input noise against the hydrophone R (about 1.4 nV/√Hz at 85 kHz) and the LSK170B (0.9 typ, 1.9 max nV/√Hz). The full RX noise analysis (open item) will refine this.
+- Q3 (MMBFJ270) is fine: VGS 27.3 V in TX against 30 V.
+
+**Decision:** Q1 and Q2 become 2SK209-BL (no wiring change), [rework fix 6](#current-board-rework-and-operating-conditions). The simulations keep `swcase` 0 (J108, no breakdown) as default so earlier results stay comparable; use `swcase` 3 for the fitted 2SK209-BL.
+
+#### Detail with the 2SK209-BL fitted
+Plot: `results/isolation_detail.png`. 2SK209 corners: typ, worst VGS(off) (−1.5 V), low IDSS. While off, the three behave identically (they differ only in VGS(off)/IDSS, which matter when on). Q1/Q2 drain = hydrophone side.
+
+**Q1/Q2 voltages during TX** (`tx_iso_grid.cir`: POT1 max, 6.4 / 8 / 9.6 nF × 80 / 85 / 90 kHz, 68.5–70.7 Vpp):
+
+| | Simulated | Rating / limit |
+|---|---|---|
+| VDG max (Q1 slightly above Q2) | **41.6–42.0 V** | VGDS 50 V |
+| VDG, fault: DAC past the 2.9 V firmware limit, OP2 clipping, 80 Vpp (`tx_iso_clip.cir`) | 44.5 V | 50 V |
+| VGS (RX side) | −24.3 V, steady | IGSS specified at 30 V |
+| Off margin: gate minus the lower of D/S | ≤ −6.0 V (fault: −3.7 V) | must stay below VGS(off), ≥ −1.5 V: 4.5 V margin (fault 2.2 V) |
+| Channel current / gate current | < 1 µA / 65 µA peak, capacitive (Cgd) | — |
+
+**TX gain** (`tx_iso_ac.cir`, `tx_iso_grid.cir`):
+- Small signal: identical to the J108 within 0.01 dB (28.12 / 27.99 / 27.87 dB at 80 / 85 / 90 kHz, 8 nF).
+- 70 Vpp, all nine corners: 2SK209 **68.5–70.7 Vpp, THD 0.22 %**, OP3 0.11–0.16 A peak. J108 as built: 59.6–60.9 Vpp, THD 11 %, 0.39 A.
+
+**RX gain, switch on** (`rx_isolation_ac.cir`, POT2 max): 2SK209 minus J108 = **+0.05 dB** from 1 to 150 kHz, −0.15 to −0.36 dB at 1 MHz. In band (8 nF): 86.09 / 83.74 / 81.42 dB at 80 / 85 / 90 kHz, against 86.03 / 83.69 / 81.36 dB.
+
+**RX path during a 70 Vpp packet** (`trx_packet.cir` + `trx_packet_rx.cir`, 9.6 nF @ 80 kHz, full MCU sequence: Q1/Q2 off → SW3 on → 2 ms TX → SW3 off → Q1/Q2 on):
+- TX → RX input coupling with the switch off: **−83 dB** at 85 kHz (J108 small-signal −65 dB; in reality it breaks down). At the RX input: 2.4 mV peak at 80 kHz, ±34 mV peaks including harmonics.
+- **Not negligible for the RX, but harmless.** The LSK170 + OP6 bring it close to rail-to-rail at OP6 (0.41–4.97 V), so the RX is saturated during TX whatever POT2 is. ADC input: 0.008–4.992 V at POT2 max (same as the J108), 1.10–3.87 V at POT2 mid.
+- No part exceeds its rating:
+  - ADC121S101 runs on +5V_RX, the same rail as OP7, so ADCIN stays inside 0…5 V (abs max −0.3…5.3 V). The 28 mA peak in R76 charges C77; it does not enter the ADC pin. This holds as long as +5V_RX is on whenever TX runs.
+  - LSK170 (Q4): VGS −2.8…+0.27 V, VGD ≥ −7.3 V (BVGSS 40 V), gate current ≤ 1.1 mA peak, mostly capacitive (IG(F) 10 mA).
+  - OP6 (ADA4807) +IN dips to **−0.95 V for < 1 µs** when Q1/Q2 turn back on: the gate step kicks the LSK170 gate (+0.67 V), PRE_A drops, and C54 passes it on. That exceeds the −0.2 V input voltage rating, but the clamp current is only 0.1 mA (datasheet: keep it below 10 mA). The differential input reaches 2.7 V at the same current. The J108 does the same, worse (−2.3 V, 0.3 mA).
+  - The band-pass stages do not saturate (RX_FIL 1.36–3.33 V).
+- **Q1/Q2 turn-off edge:** HY_A_RX steps to −2.4 V and the LSK170 is cut off for about 0.7 ms. This is harmless because it happens before TX.
+- **New finding: hold SW3 on 0.5 ms after the last TX sample.**
+  - When the DAC stops, the TX coupling C36/R41 (τ = 0.1 ms, × 28 bridge gain) leaves a −0.8 V tail on the hydrophone.
+  - With SW3 opened 0.1 ms after TX, the hydrophone keeps −0.33 V, which drains through R28 with τ ≈ 3.7 ms.
+  - That charge biases the LSK170 toward cut-off. LSK170 gain after Q1/Q2 on: −28 dB at 0.3 ms, −2.0 dB at 1.3 ms, −1.0 dB at 3.3 ms.
+  - ADCIN looks settled within 4 LSB after 0.4–1.5 ms, but the RX is not at full gain for several ms.
+  - With SW3 held 0.5 ms (`trx_packet_late.cir`): the LSK170 gain is within 0.1 dB at once; ADCIN is within 4 LSB after 0.15–0.6 ms and within 1 % FS after 0.11–0.18 ms of Q1/Q2 on.
+- Method: LTspice cannot solve TX + the whole RX chain in one netlist (the operating point needs source stepping and the transient stalls). The packet therefore runs in two exact steps (`make_trx.py`):
+  1. TX, the switches, the LSK170, OP6 and the first band-pass section, with `startup` and 3 ms of settling;
+  2. V(BP1), an op-amp output, as a PWL source into the rest of the chain.
+  
+  Settling to 1 LSB at POT2 max is not quotable: a few LSB of ripple differ between near-identical cases.
+
+## Settled decisions
+| Decision | Date |
+|---|---|
+| OP6 bias, R76 = 100 Ω, C72 = 27 pF: fixed in KiCad and in these simulations; rework on the current board (above) | 2026-11-12 |
+| Hydrophone model from measurement: 8 nF ±20 % + R(f), in water | 2026-11-16 |
+| OP4 stays OPA551: its noise gain is 2, and the OPA552 needs ≥ 5 to be stable | 2026-11-12 |
+| TX at 70 Vpp, 50 % TDD, ≤ 500 ms packets, small heatsinks on OP3/OP4 plus a fan, ±24 V rails on during RX | 2026-11-16 |
+| SW3 above its 50 mA operating spec at 70 Vpp: accepted risk on this board; watch for SW3 failures in tests | 2026-11-16 |
+| PCB file kept matching the fabricated board. It still has R76 = 100k, C72 = 68p and C55/R56 on their own net. Run "Update PCB from Schematic" at the start of the next revision | 2026-11-16 |
+| DAC1 changed from DAC8411 to LTC2630A-LZ12 on the current PCB (rework fix 4), run at 1 MSPS | 2026-11-16 |
+| Q1/Q2 changed from MMBFJ108 to 2SK209-BL on the current PCB (rework fix 6), accepting about +1–2 dB of RX noise | 2026-11-16 |
+| Old simulations archived in `../old/` | 2026-11-16 |
+
+## Open items
+To be treated one by one, in this order. The RX filter (item 1) waits until the board has been tested as built.
+
+1. **RX band-pass redesign for 80–90 kHz, plus the RX gain budget.** About 98 dB maximum gain, with 54 dB fixed before the filter. Do not start until asked.
+2. **RX noise analysis.** The hydrophone's resistive part (up to 160 Ω, about 1.6 nV/√Hz) is comparable to the LSK170 input noise, and the 2SK209-BL switches (fix 6) add 1.0–1.5 nV/√Hz. Work out the input-referred noise and the smallest detectable signal, and compare it with the ADC-limited range in the OFDM check. This feeds item 1.
+3. **Lab and designer checks:**
+   - OP3/OP4 case temperature on the longest packet;
+   - box air temperature in water;
+   - ±24 V rails on the longest packet (dip at packet start, see [±24 V supply](#24-v-supply)) and the DC3 (LMR64010) case temperature;
+   - −24V_TX after fix 5;
+   - after fix 6: the RX gain right after TX, with SW3 held ≥ 0.5 ms after the last DAC sample (a weak tone during the first ms of RX), and that the RX saturates cleanly during TX;
+   - the J4 supply: ≤ 14 V and about 1 A;
+   - ±24 V settling after `/TX_EN` (only if the rails are ever switched off);
+   - the thermal flag pins;
+   - the LTC2630 firmware (above) and the MCU's SPI rate (≥ 30 MHz at 1 MSPS);
+   - whether the hydrophone spread is unit-to-unit and whether it includes the cable (raw points would replace the fit in `hyd_model.py`);
+   - the GUI check of `TX_full.asc` / `RX_full.asc` (see "How to run").
+
+## Ideas for a future PCB (parked)
+These are only for a new board revision and are not pursued for the current one.
+- **Parallel tuning inductor across the hydrophone** (J1 side of SW3), about **560 µH**: low-loss ferrite, ≥ 0.25 A, self-resonance well above 200 kHz. It cancels the hydrophone's reactive current.
+  - **TX** (`whatif_tx_tran_L.cir`, 70 Vpp, 80–90 kHz, ±20 %):
+    - 0.54–0.94 W per amplifier even continuously, against 1.49–2.38 W without it;
+    - SW3 ≤ 47 mA per channel;
+    - inductor loss 40–60 mW;
+    - 438 µH is nearly as good, and better at 95–100 kHz.
+  - **RX** (`whatif_rx_ac_L.cir`): +5 to +7.5 dB at 85 kHz, +3 to +12 dB over 80–90 kHz, −71 dB at 1 kHz, and up to +21 dB at 72–78 kHz with 9.6 nF. Design it together with the RX filter and the TX/RX isolation.
+- **A faster TX DAC with its own reference matched to the OP2 rail.** The LTC2630 still has the +3V3 reference vs +3V0 rail mismatch and only 1.0 V/µs.
+- **A proper TX/RX switch for the RX path:** a high-voltage analog switch with a guaranteed off-state (e.g. a second MAX14757-class part), instead of discrete JFETs.
+- **DDPAK (KTW) package for OP3/OP4** (RθJA 22.7 °C/W), with a new footprint.
+- **Connect the OP3/OP4 thermal flag pins** (pin 8) to the MCU.

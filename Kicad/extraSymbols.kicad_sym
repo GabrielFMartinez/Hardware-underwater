@@ -21372,6 +21372,25 @@
 			)
 		)
 		(symbol "AD8031_1_1"
+			(pin no_connect line
+				(at 5.08 -5.08 270)
+				(length 2.54)
+				(hide yes)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin input line
 				(at -2.54 -8.89 0)
 				(length 2.54)
@@ -21426,6 +21445,25 @@
 					)
 				)
 			)
+			(pin no_connect line
+				(at 7.62 -5.08 270)
+				(length 2.54)
+				(hide yes)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin input line
 				(at 17.78 -6.35 180)
 				(length 2.54)
@@ -21455,6 +21493,25 @@
 					)
 				)
 				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 -5.08 270)
+				(length 2.54)
+				(hide yes)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -28395,7 +28452,7 @@
 						)
 					)
 				)
-				(number ""
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -28413,7 +28470,7 @@
 						)
 					)
 				)
-				(number ""
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -28431,43 +28488,7 @@
 						)
 					)
 				)
-				(number ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 16.51 -2.54 180)
-				(length 2.54)
-				(name "CS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 16.51 -5.08 180)
-				(length 2.54)
-				(name "SDATA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number ""
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -28485,7 +28506,43 @@
 						)
 					)
 				)
-				(number ""
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 16.51 -5.08 180)
+				(length 2.54)
+				(name "SDATA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 16.51 -2.54 180)
+				(length 2.54)
+				(name "CS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -47120,7 +47177,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 4.318 -2.54 0)
+			(at 0.762 8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -47131,7 +47188,7 @@
 			)
 		)
 		(property "Datasheet" "kicad-embed://B130LAW.pdf"
-			(at 4.318 -2.54 0)
+			(at 3.302 9.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -47142,7 +47199,7 @@
 			)
 		)
 		(property "Description" "1.0A SURFACE-MOUNT SCHOTTKY BARRIER RECTIFIER"
-			(at 4.318 -2.54 0)
+			(at 3.302 9.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -47204,24 +47261,6 @@
 		)
 		(symbol "B130LAW-7-F_1_1"
 			(pin input line
-				(at 0 -2.54 0)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
 				(at 7.62 -2.54 180)
 				(length 2.54)
 				(name ""
@@ -47231,7 +47270,25 @@
 						)
 					)
 				)
-				(number ""
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 0 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -74819,24 +74876,6 @@
 		)
 		(symbol "LMZ14201HTZNOPB_1_1"
 			(pin input line
-				(at 15.24 -10.16 180)
-				(length 2.54)
-				(name "EP"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
 				(at -2.54 -2.54 0)
 				(length 2.54)
 				(name "VIN"
@@ -74894,6 +74933,24 @@
 				(at 15.24 -7.62 180)
 				(length 2.54)
 				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 -10.16 180)
+				(length 2.54)
+				(name "EP"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -95867,6 +95924,44 @@
 					)
 				)
 				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 -6.35 90)
+				(length 2.54)
+				(hide yes)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 7.62 -6.35 90)
+				(length 2.54)
+				(hide yes)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -131249,7 +131344,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 15.24 -2.54 180)
 				(length 2.54)
 				(name "SDGN"
@@ -131321,7 +131416,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin power_out line
 				(at 15.24 -7.62 180)
 				(length 2.54)
 				(name "VOUT"

@@ -1,0 +1,194 @@
+LTspice 17.2.4 for MacOS
+Circuit: * WHAT-IF (not in KiCad): RX with the tuning inductor Lt (Q = 50) across the hydrophone. POT2 max. Hydrophone = Cpz + R(f).
+Start Time: Mon Nov 16 12:23:24 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op7:61": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:62": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:63": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:68": Length shorter than recommended for a level 1 MOSFET.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+vernier = 0.5
+vernier = 0.25
+Gmin = 5.12851e-08
+vernier = 0.333333
+vernier = 0.444444
+Gmin = 2.38053e-08
+vernier = 0.222222
+vernier = 0.111111
+vernier = 0.0555555
+vernier = 0.0277778
+Gmin = 2.57294e-08
+vernier = 0.0138889
+vernier = 0.0185185
+Gmin = 2.48248e-08
+vernier = 0.00925925
+vernier = 0.0123457
+Gmin = 2.43511e-08
+vernier = 0.0164609
+vernier = 0.0219478
+Gmin = 2.33554e-08
+vernier = 0.0292638
+Gmin = 2.18719e-08
+vernier = 0.0390184
+vernier = 0.0520245
+Gmin = 1.95949e-08
+vernier = 0.0693659
+vernier = 0.0924879
+Gmin = 1.64537e-08
+vernier = 0.123317
+Gmin = 1.25151e-08
+vernier = 0.164423
+vernier = 0.0822114
+vernier = 0.109615
+Gmin = 1.0424e-08
+vernier = 0.146154
+vernier = 0.194871
+Gmin = 7.38991e-09
+vernier = 0.259828
+Gmin = 4.2529e-09
+vernier = 0.346438
+vernier = 0.461917
+Gmin = 1.74794e-09
+vernier = 0.615889
+vernier = 0.821185
+Gmin = 4.42463e-10
+vernier = 1
+Gmin = 5.69977e-11
+Gmin = 6.12008e-12
+Gmin = 6.57139e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+.step lt=0.000438 cpz=6.4e-09
+
+
+
+.step lt=0.00056 cpz=6.4e-09
+
+
+
+.step lt=0.000438 cpz=8e-09
+
+
+
+.step lt=0.00056 cpz=8e-09
+
+
+
+.step lt=0.000438 cpz=9.6e-09
+tnom = 27
+temp = 27
+method = modified trap
+.step lt=0.00056 cpz=9.6e-09
+
+
+Measurement: in_1k
+  step	v(hy_a_rx)	at
+     1	(-73.2195dB,120.453°)	1000
+     2	(-71.0849dB,120.45°)	1000
+     3	(-71.281dB,120.45°)	1000
+     4	(-69.1464dB,120.446°)	1000
+     5	(-69.6972dB,120.447°)	1000
+     6	(-67.5625dB,120.443°)	1000
+
+Measurement: in_10k
+  step	v(hy_a_rx)	at
+     1	(-38.8953dB,170.22°)	10000
+     2	(-36.7328dB,170.187°)	10000
+     3	(-36.9328dB,170.192°)	10000
+     4	(-34.7633dB,170.151°)	10000
+     5	(-35.3248dB,170.164°)	10000
+     6	(-33.1484dB,170.115°)	10000
+
+Measurement: in_38k
+  step	v(hy_a_rx)	at
+     1	(-14.3352dB,176.72°)	38000
+     2	(-11.7029dB,176.523°)	38000
+     3	(-11.9706dB,176.521°)	38000
+     4	(-9.18232dB,176.246°)	38000
+     5	(-9.93866dB,176.302°)	38000
+     6	(-6.9747dB,175.929°)	38000
+
+Measurement: in_80k
+  step	v(hy_a_rx)	at
+     1	(6.43437dB,139.243°)	80000
+     2	(12.1292dB,102.992°)	80000
+     3	(9.99628dB,106.209°)	80000
+     4	(10.984dB,56.2493°)	80000
+     5	(10.0907dB,72.4483°)	80000
+     6	(8.45648dB,37.7468°)	80000
+
+Measurement: in_85k
+  step	v(hy_a_rx)	at
+     1	(4.82699dB,109.835°)	85000
+     2	(7.44518dB,79.7654°)	85000
+     3	(5.42452dB,84.9888°)	85000
+     4	(6.20822dB,57.5586°)	85000
+     5	(4.89983dB,68.5658°)	85000
+     6	(4.97639dB,46.6389°)	85000
+
+Measurement: in_90k
+  step	v(hy_a_rx)	at
+     1	(3.97139dB,95.1646°)	90000
+     2	(5.66574dB,69.4271°)	90000
+     3	(3.809dB,75.8907°)	90000
+     4	(4.49166dB,54.2146°)	90000
+     5	(3.21316dB,64.2563°)	90000
+     6	(3.54442dB,46.3377°)	90000
+
+Measurement: in_pk
+  step	MAX(mag(v(hy_a_rx)))	FROM	TO
+     1	(12.1574dB,0°)	100	1e+07
+     2	(12.9723dB,0°)	100	1e+07
+     3	(10.9814dB,0°)	100	1e+07
+     4	(18.2353dB,0°)	100	1e+07
+     5	(15.1179dB,0°)	100	1e+07
+     6	(21.5023dB,0°)	100	1e+07
+
+Measurement: in_pkf
+  step	mag(v(hy_a_rx))=in_pk
+     1	0
+     2	77624.7
+     3	77624.7
+     4	72443.6
+     5	74131
+     6	0
+
+Measurement: adc_85k
+  step	v(adcin)	at
+     1	(88.819dB,33.9666°)	85000
+     2	(91.4414dB,3.89904°)	85000
+     3	(89.4208dB,9.12102°)	85000
+     4	(90.2067dB,-18.3293°)	85000
+     5	(88.8981dB,-7.31519°)	85000
+     6	(88.9748dB,-29.2618°)	85000
+
+Measurement: adc_38k
+  step	v(adcin)	at
+     1	(83.8248dB,-0.753816°)	38000
+     2	(86.4572dB,-0.950794°)	38000
+     3	(86.1894dB,-0.952457°)	38000
+     4	(88.9777dB,-1.22751°)	38000
+     5	(88.2214dB,-1.17215°)	38000
+     6	(91.1854dB,-1.54546°)	38000
+
+Total elapsed time: 0.706 seconds.
+

@@ -1,0 +1,297 @@
+LTspice 17.2.4 for MacOS
+Circuit: * TX large signal THD at 85 kHz (nominal 8 nF + R(85k)), POT1 max. Separate file because .four needs a fixed frequency.
+Start Time: Mon Nov 16 12:21:50 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op3:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Width narrower than recommended for a level 1 MOSFET.
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+Gmin = 4.96485
+vernier = 0.0625
+vernier = 0.03125
+vernier = 0.015625
+vernier = 0.0078125
+Gmin = 5.01183
+vernier = 0.00390625
+vernier = 0.00195312
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 5.0106
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 14.3939%
+Source Step = 16.0985%
+Source Step = 17.9924%
+Source Step = 19.8864%
+Source Step = 20.8807%
+Source Step = 21.3542%
+Source Step = 21.8277%
+Source Step = 22.3011%
+Source Step = 22.7746%
+vernier = 0.0234375
+Source Step = 23.3428%
+Source Step = 24.053%
+Source Step = 24.7633%
+Source Step = 25.4735%
+Source Step = 26.1837%
+vernier = 0.0351562
+Source Step = 26.7341%
+Source Step = 27.0005%
+Source Step = 27.2668%
+Source Step = 27.5331%
+Source Step = 27.7995%
+vernier = 0.0131836
+Source Step = 28.0791%
+Source Step = 28.4786%
+Source Step = 28.8781%
+Source Step = 29.2776%
+Source Step = 29.6771%
+Source Step = 30.0766%
+vernier = 0.0197754
+Source Step = 30.1066%
+Source Step = 30.1441%
+Source Step = 30.1815%
+Source Step = 30.219%
+Source Step = 30.2564%
+vernier = 0.00185394
+Source Step = 30.3051%
+Source Step = 30.3613%
+Source Step = 30.4175%
+Source Step = 30.4737%
+Source Step = 30.5298%
+vernier = 0.00278091
+Source Step = 30.6001%
+Source Step = 30.6843%
+Source Step = 30.7686%
+Source Step = 30.8529%
+Source Step = 30.9371%
+vernier = 0.00417137
+Source Step = 31.0383%
+Source Step = 31.1647%
+Source Step = 31.2911%
+Source Step = 31.4175%
+Source Step = 31.5439%
+vernier = 0.00625706
+Source Step = 31.6892%
+Source Step = 31.8789%
+Source Step = 32.0685%
+Source Step = 32.2581%
+Source Step = 32.4477%
+vernier = 0.00938559
+Source Step = 32.6562%
+Source Step = 32.9407%
+Source Step = 33.2251%
+Source Step = 33.5095%
+Source Step = 33.7939%
+vernier = 0.0140784
+Source Step = 34.0925%
+Source Step = 34.5191%
+Source Step = 34.9458%
+Source Step = 35.3724%
+Source Step = 35.799%
+Source Step = 36.2256%
+vernier = 0.0211176
+Source Step = 36.8655%
+Source Step = 37.5055%
+Source Step = 38.1454%
+Source Step = 38.7853%
+Source Step = 39.4252%
+vernier = 0.0316764
+Source Step = 40.3531%
+Source Step = 41.313%
+Source Step = 42.2729%
+Source Step = 43.2328%
+Source Step = 44.1927%
+vernier = 0.0475145
+Source Step = 45.5365%
+Source Step = 46.9764%
+Source Step = 48.4162%
+Source Step = 49.856%
+Source Step = 51.2959%
+vernier = 0.0712718
+Source Step = 53.2397%
+Source Step = 55.3994%
+Source Step = 57.5592%
+Source Step = 59.7189%
+Source Step = 61.8787%
+vernier = 0.106908
+Source Step = 64.6863%
+Source Step = 67.926%
+Source Step = 71.1656%
+Source Step = 74.4052%
+Source Step = 77.6448%
+vernier = 0.160362
+Source Step = 81.6944%
+Source Step = 86.5538%
+Source Step = 91.4133%
+Source Step = 91.4664%
+Source Step = 91.5423%
+Source Step = 91.6183%
+Source Step = 91.6942%
+Source Step = 91.7701%
+vernier = 0.00375847
+Source Step = 91.8574%
+Source Step = 91.9713%
+Source Step = 92.0852%
+Source Step = 92.1991%
+Source Step = 92.313%
+vernier = 0.00563771
+Source Step = 92.4383%
+Source Step = 92.6091%
+Source Step = 92.78%
+Source Step = 92.9508%
+Source Step = 93.1217%
+vernier = 0.00845657
+Source Step = 93.301%
+Source Step = 93.5573%
+Source Step = 93.8136%
+Source Step = 94.0698%
+Source Step = 94.3261%
+Source Step = 94.5823%
+vernier = 0.0126848
+Source Step = 94.9667%
+Source Step = 95.3511%
+Source Step = 95.7355%
+Source Step = 96.1199%
+Source Step = 96.5043%
+vernier = 0.0190273
+Source Step = 97.0616%
+Source Step = 97.6382%
+Source Step = 98.2148%
+Source Step = 98.7914%
+Source Step = 99.368%
+vernier = 0.0285409
+Source stepping succeeded in finding the operating point.
+
+.step cpz=6.4e-09
+N-Period=1
+Fourier components of V(hy_a,hy_b)
+DC component:0.0151096
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 8.500e+4	 3.486e+1	 1.000e+0	  -11.30°	    0.00°
+    2   	 1.700e+5	 7.040e-2	 2.019e-3	   24.31°	   35.61°
+    3   	 2.550e+5	 1.816e-2	 5.210e-4	   60.41°	   71.71°
+    4   	 3.400e+5	 1.963e-2	 5.631e-4	 -139.62°	 -128.31°
+    5   	 4.250e+5	 1.634e-2	 4.686e-4	   72.70°	   84.00°
+    6   	 5.100e+5	 1.972e-3	 5.656e-5	   36.98°	   48.29°
+    7   	 5.950e+5	 8.967e-3	 2.572e-4	  147.98°	  159.29°
+    8   	 6.800e+5	 8.742e-4	 2.508e-5	   10.28°	   21.58°
+    9   	 7.650e+5	 4.918e-3	 1.411e-4	  152.37°	  163.67°
+Partial Harmonic Distortion: 0.223056%
+Total Harmonic Distortion:   0.224588%
+
+
+
+
+
+.step cpz=8e-09
+N-Period=1
+Fourier components of V(hy_a,hy_b)
+DC component:0.015111
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 8.500e+4	 3.478e+1	 1.000e+0	  -11.15°	    0.00°
+    2   	 1.700e+5	 7.007e-2	 2.015e-3	   24.39°	   35.54°
+    3   	 2.550e+5	 1.921e-2	 5.522e-4	   72.74°	   83.89°
+    4   	 3.400e+5	 1.957e-2	 5.626e-4	 -139.64°	 -128.49°
+    5   	 4.250e+5	 1.476e-2	 4.243e-4	   90.29°	  101.45°
+    6   	 5.100e+5	 1.963e-3	 5.643e-5	   35.81°	   46.97°
+    7   	 5.950e+5	 1.068e-2	 3.071e-4	  174.01°	  185.16°
+    8   	 6.800e+5	 9.089e-4	 2.613e-5	    8.63°	   19.78°
+    9   	 7.650e+5	 5.339e-3	 1.535e-4	 -158.21°	 -147.06°
+Partial Harmonic Distortion: 0.223200%
+Total Harmonic Distortion:   0.225168%
+
+tnom = 27
+temp = 27
+method = modified trap
+.step cpz=9.6e-09
+N-Period=1
+Fourier components of V(hy_a,hy_b)
+DC component:0.0151125
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 8.500e+4	 3.469e+1	 1.000e+0	  -11.04°	    0.00°
+    2   	 1.700e+5	 6.978e-2	 2.011e-3	   24.42°	   35.46°
+    3   	 2.550e+5	 1.988e-2	 5.732e-4	   84.06°	   95.10°
+    4   	 3.400e+5	 1.952e-2	 5.627e-4	 -139.64°	 -128.60°
+    5   	 4.250e+5	 1.264e-2	 3.643e-4	  108.55°	  119.59°
+    6   	 5.100e+5	 1.976e-3	 5.696e-5	   34.85°	   45.89°
+    7   	 5.950e+5	 1.155e-2	 3.330e-4	 -162.45°	 -151.41°
+    8   	 6.800e+5	 9.481e-4	 2.733e-5	    8.92°	   19.97°
+    9   	 7.650e+5	 5.942e-3	 1.713e-4	 -114.39°	 -103.34°
+Partial Harmonic Distortion: 0.222896%
+Total Harmonic Distortion:   0.225280%
+
+
+
+Measurement: hy_pp
+  step	PP(v(hy_a,hy_b))	FROM	TO
+     1	69.7895	0	0.0002
+     2	69.6171	0	0.0002
+     3	69.4355	0	0.0002
+
+Total elapsed time: 6.954 seconds.
+

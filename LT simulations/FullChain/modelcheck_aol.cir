@@ -1,0 +1,27 @@
+* Open-loop gain: DC feedback through 1kH, AC-grounded inverting input (1kF) -> Aol = V(out)/V(+)
+.lib models/OPA551.lib
+.lib models/OPA552.lib
+Vp VP 0 24
+Vn VN 0 -24
+VI4 I4 0 AC 1
+X4 I4 N4 VP VN O4 FL4 OPA551
+L4 O4 N4 1k
+C4 N4 0 1k
+R4f FL4 0 1Meg
+RL4 O4 0 2k
+VI5 I5 0 AC 1
+X5 I5 N5 VP VN O5 FL5 OPA552
+L5 O5 N5 1k
+C5 N5 0 1k
+R5f FL5 0 1Meg
+RL5 O5 0 2k
+.ac dec 100 10 100Meg
+.meas AC OPA551_fu WHEN mag(V(O4))=1 FALL=1
+.meas AC OPA552_fu WHEN mag(V(O5))=1 FALL=1
+.meas AC OPA551_ph FIND V(O4) WHEN mag(V(O4))=1 FALL=1
+.meas AC OPA552_ph FIND V(O5) WHEN mag(V(O5))=1 FALL=1
+.meas AC OPA551_a100k FIND V(O4) AT 100k
+.meas AC OPA552_a100k FIND V(O5) AT 100k
+.meas AC OPA551_a85k FIND V(O4) AT 85k
+.meas AC OPA552_a85k FIND V(O5) AT 85k
+.end

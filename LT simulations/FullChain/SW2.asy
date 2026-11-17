@@ -1,0 +1,17 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -16 16 16 80
+LINE Normal 0 0 0 16
+LINE Normal 0 80 0 96
+LINE Normal -8 64 8 32
+WINDOW 0 24 24 Left 2
+WINDOW 3 24 72 Left 2
+SYMATTR Prefix X
+SYMATTR Value MAX14757_ON
+SYMATTR Description MAX14757 switch channel (models/MAX14757.sub)
+PIN 0 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 96 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

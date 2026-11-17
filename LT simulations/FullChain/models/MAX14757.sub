@@ -1,0 +1,22 @@
+* MAX14757 single switch channel - ESTIMATED from datasheet (no vendor model available)
+* RON = 5 ohm typ (10 max), CON = 40 pF, COFF = 35 pF (f = 1 MHz), off-isolation 65 dB
+* Usage: X<name> A B MAX14757_ON   or   MAX14757_OFF
+.subckt MAX14757_ON A B
+R1 A B 5
+C1 A 0 20p
+C2 B 0 20p
+.ends
+.subckt MAX14757_OFF A B
+* Coff split to ground on each terminal; small A-B feedthrough cap for ~65 dB isolation into 50 ohm at 1 MHz
+C1 A 0 35p
+C2 B 0 35p
+CAB A B 0.2p
+.ends
+* Switchable channel for TX/RX sequence runs (trx_common.inc): ON when V(EN) > 0.5 V. Caps: mean of ON/OFF values.
+.subckt MAX14757_SW A B EN
+S1 A B EN 0 SW3MOD
+C1 A 0 30p
+C2 B 0 30p
+CAB A B 0.2p
+.model SW3MOD SW(Ron=5 Roff=1T Vt=0.5 Vh=-0.3)
+.ends

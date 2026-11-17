@@ -1,0 +1,161 @@
+LTspice 17.2.4 for MacOS
+Circuit: * RX overload recovery after a TX packet (README open item "TX/RX isolation").
+Start Time: Mon Nov 16 19:48:52 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op7:61": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:62": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:63": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:68": Length shorter than recommended for a level 1 MOSFET.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+vernier = 0.5
+vernier = 0.25
+Gmin = 5.12851e-08
+vernier = 0.333333
+vernier = 0.444444
+Gmin = 2.38053e-08
+vernier = 0.222222
+vernier = 0.111111
+vernier = 0.0555555
+vernier = 0.0277778
+Gmin = 2.57294e-08
+vernier = 0.0138889
+vernier = 0.0185185
+Gmin = 2.48248e-08
+vernier = 0.00925925
+vernier = 0.0123457
+Gmin = 2.43511e-08
+vernier = 0.0164609
+vernier = 0.0219478
+Gmin = 2.33554e-08
+vernier = 0.0292638
+Gmin = 2.18719e-08
+vernier = 0.0390184
+vernier = 0.0520245
+Gmin = 1.95949e-08
+vernier = 0.0693659
+vernier = 0.0924879
+Gmin = 1.64537e-08
+vernier = 0.123317
+Gmin = 1.25151e-08
+vernier = 0.164423
+vernier = 0.0822114
+vernier = 0.109615
+Gmin = 1.0424e-08
+vernier = 0.146154
+vernier = 0.194871
+Gmin = 7.38991e-09
+vernier = 0.259828
+Gmin = 4.2529e-09
+vernier = 0.346438
+vernier = 0.461917
+Gmin = 1.74794e-09
+vernier = 0.615889
+vernier = 0.821185
+Gmin = 4.42463e-10
+vernier = 1
+Gmin = 5.69977e-11
+Gmin = 6.12008e-12
+Gmin = 6.57139e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+.step raw=25 aleak=0.006
+Heightened Def Con from 5.98703e-06 to 5.98803e-06
+Heightened Def Con from 2.39873e-05 to 2.39874e-05
+Heightened Def Con from 6.14411e-05 to 6.14421e-05
+Heightened Def Con from 8.16474e-05 to 8.16484e-05
+Heightened Def Con from 0.000123938 to 0.00012394
+Heightened Def Con from 0.000236398 to 0.0002364
+Heightened Def Con from 0.000269072 to 0.000269073
+Heightened Def Con from 0.000294113 to 0.000294114
+Heightened Def Con from 0.000305336 to 0.000305337
+Heightened Def Con from 0.000348841 to 0.000348844
+Heightened Def Con from 0.000373893 to 0.000373894
+Heightened Def Con from 0.000386379 to 0.00038638
+Heightened Def Con from 0.000423879 to 0.000423881
+Heightened Def Con from 0.000475233 to 0.000475236
+Heightened Def Con from 0.000481646 to 0.000481649
+Heightened Def Con from 0.000492838 to 0.000492839
+Heightened Def Con from 0.000505316 to 0.000505317
+Heightened Def Con from 0.000555339 to 0.000555342
+Heightened Def Con from 0.000573882 to 0.000573884
+Heightened Def Con from 0.000581616 to 0.000581617
+Heightened Def Con from 0.00071133 to 0.000711332
+Heightened Def Con from 0.000719148 to 0.000719151
+Heightened Def Con from 0.000750307 to 0.000750309
+Heightened Def Con from 0.000800267 to 0.000800269
+Heightened Def Con from 0.000844105 to 0.000844107
+Heightened Def Con from 0.000861333 to 0.000861334
+Heightened Def Con from 0.000886367 to 0.000886368
+Heightened Def Con from 0.000955313 to 0.000955314
+Heightened Def Con from 0.000986323 to 0.000986324
+Heightened Def Con from 0.00102387 to 0.00102387
+Heightened Def Con from 0.00104888 to 0.00104888
+Heightened Def Con from 0.00105533 to 0.00105533
+Heightened Def Con from 0.00115027 to 0.00115027
+Heightened Def Con from 0.00115532 to 0.00115532
+Heightened Def Con from 0.00130041 to 0.00130041
+Heightened Def Con from 0.00131134 to 0.00131134
+Heightened Def Con from 0.00136914 to 0.00136914
+Heightened Def Con from 0.00137388 to 0.00137388
+Heightened Def Con from 0.00143167 to 0.00143167
+Heightened Def Con from 0.00154284 to 0.00154284
+Heightened Def Con from 0.00164883 to 0.00164883
+Heightened Def Con from 0.00168034 to 0.00168034
+Heightened Def Con from 0.00169888 to 0.00169888
+Heightened Def Con from 0.00184415 to 0.00184415
+
+
+
+.step raw=5000 aleak=0.006
+
+
+
+.step raw=25 aleak=0.05
+tnom = 27
+temp = 27
+method = modified trap
+.step raw=5000 aleak=0.05
+
+
+Measurement: adc_max
+  step	MAX(v(adcin))	FROM	TO
+     1	4.99203	0.0005	0.002
+     2	4.98998	0.0005	0.002
+     3	4.99204	0.0005	0.002
+     4	4.99088	0.0005	0.002
+
+Measurement: adc_min
+  step	MIN(v(adcin))	FROM	TO
+     1	0.00796868	0.0005	0.002
+     2	0.0100494	0.0005	0.002
+     3	0.00795625	0.0005	0.002
+     4	0.00910076	0.0005	0.002
+
+Measurement: adc_end
+  step	AVG(v(adcin))	FROM	TO
+     1	2.50008	0.028	0.03
+     2	2.5	0.028	0.03
+     3	2.50008	0.028	0.03
+     4	2.5	0.028	0.03
+
+Total elapsed time: 36.178 seconds.
+

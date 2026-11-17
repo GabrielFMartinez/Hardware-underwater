@@ -1,0 +1,36 @@
+cfg,description,kB,kHS,kC,tj_pk_C,tj_avg_C
+3,"Fan only",1,1,1,148.4,127.1
+5,"Small heatsink + fan",1,1,1,90.11,68.63
+7,"Medium heatsink + fan",1,1,1,86.58,65.08
+9,"Small heatsink + fan, rails on",1,1,1,93.36,75.04
+10,"Medium heatsink + fan, rails on",1,1,1,89.3,70.97
+3,"Fan only",1.5,1,1,176,154.7
+5,"Small heatsink + fan",1.5,1,1,94.49,73
+7,"Medium heatsink + fan",1.5,1,1,90.24,68.74
+9,"Small heatsink + fan, rails on",1.5,1,1,98.37,80.05
+10,"Medium heatsink + fan, rails on",1.5,1,1,93.5,75.16
+3,"Fan only",1,1.5,1,150,128.8
+5,"Small heatsink + fan",1,1.5,1,93.69,72.21
+7,"Medium heatsink + fan",1,1.5,1,88.84,67.35
+9,"Small heatsink + fan, rails on",1,1.5,1,97.46,79.14
+10,"Medium heatsink + fan, rails on",1,1.5,1,91.9,73.57
+3,"Fan only",1.5,1.5,1,178.7,157.5
+5,"Small heatsink + fan",1.5,1.5,1,98.85,77.37
+7,"Medium heatsink + fan",1.5,1.5,1,92.95,71.45
+9,"Small heatsink + fan, rails on",1.5,1.5,1,103.4,85.05
+10,"Medium heatsink + fan, rails on",1.5,1.5,1,96.6,78.27
+3,"Fan only",1,1,0.5,150.6,127.1
+5,"Small heatsink + fan",1,1,0.5,92.26,68.63
+7,"Medium heatsink + fan",1,1,0.5,88.73,65.08
+9,"Small heatsink + fan, rails on",1,1,0.5,95.19,75.04
+10,"Medium heatsink + fan, rails on",1,1,0.5,91.14,70.97
+3,"Fan only",1,1,1,148.4,127.1
+5,"Small heatsink + fan",1,1,1,90.11,68.63
+7,"Medium heatsink + fan",1,1,1,86.58,65.08
+9,"Small heatsink + fan, rails on",1,1,1,93.36,75.04
+10,"Medium heatsink + fan, rails on",1,1,1,89.3,70.97
+3,"Fan only",1,1,2,142.3,127.1
+5,"Small heatsink + fan",1,1,2,83.98,68.63
+7,"Medium heatsink + fan",1,1,2,80.43,65.08
+9,"Small heatsink + fan, rails on",1,1,2,88.13,75.04
+10,"Medium heatsink + fan, rails on",1,1,2,84.06,70.97

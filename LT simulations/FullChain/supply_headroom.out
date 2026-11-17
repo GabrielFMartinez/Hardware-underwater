@@ -1,0 +1,317 @@
+LTspice 17.2.4 for MacOS
+Circuit: * Headroom of the TX bridge (OP3/OP4) against rail droop, 70 Vpp sine, POT1 max (open item 1).
+Start Time: Mon Nov 16 16:41:50 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op3:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Width narrower than recommended for a level 1 MOSFET.
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+vernier = 0.25
+vernier = 0.125
+Gmin = 4.96485
+vernier = 0.0625
+vernier = 0.03125
+vernier = 0.015625
+vernier = 0.0078125
+Gmin = 5.01183
+vernier = 0.00390625
+vernier = 0.00195312
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 5.0106
+Gmin = 0
+Gmin stepping failed
+
+Starting source stepping with srcstepmethod=0
+Source Step = 3.0303%
+Source Step = 14.3939%
+Source Step = 16.0985%
+Source Step = 17.9924%
+Source Step = 19.8864%
+Source Step = 20.8807%
+Source Step = 21.3542%
+Source Step = 21.8277%
+Source Step = 22.3011%
+Source Step = 22.7746%
+vernier = 0.0234375
+Source Step = 23.3428%
+Source Step = 24.053%
+Source Step = 24.7633%
+Source Step = 25.4735%
+Source Step = 26.1837%
+vernier = 0.0351562
+Source Step = 26.7341%
+Source Step = 27.0005%
+Source Step = 27.2668%
+Source Step = 27.5331%
+Source Step = 27.7995%
+vernier = 0.0131836
+Source Step = 28.0791%
+Source Step = 28.4786%
+Source Step = 28.8781%
+Source Step = 29.2776%
+Source Step = 29.6771%
+Source Step = 30.0766%
+vernier = 0.0197754
+Source Step = 30.1066%
+Source Step = 30.1441%
+Source Step = 30.1815%
+Source Step = 30.219%
+Source Step = 30.2564%
+vernier = 0.00185394
+Source Step = 30.3051%
+Source Step = 30.3613%
+Source Step = 30.4175%
+Source Step = 30.4737%
+Source Step = 30.5298%
+vernier = 0.00278091
+Source Step = 30.6001%
+Source Step = 30.6843%
+Source Step = 30.7686%
+Source Step = 30.8529%
+Source Step = 30.9371%
+vernier = 0.00417137
+Source Step = 31.0383%
+Source Step = 31.1647%
+Source Step = 31.2911%
+Source Step = 31.4175%
+Source Step = 31.5439%
+vernier = 0.00625706
+Source Step = 31.6892%
+Source Step = 31.8789%
+Source Step = 32.0685%
+Source Step = 32.2581%
+Source Step = 32.4477%
+vernier = 0.00938559
+Source Step = 32.6562%
+Source Step = 32.9407%
+Source Step = 33.2251%
+Source Step = 33.5095%
+Source Step = 33.7939%
+vernier = 0.0140784
+Source Step = 34.0925%
+Source Step = 34.5191%
+Source Step = 34.9458%
+Source Step = 35.3724%
+Source Step = 35.799%
+Source Step = 36.2256%
+vernier = 0.0211176
+Source Step = 36.8655%
+Source Step = 37.5055%
+Source Step = 38.1454%
+Source Step = 38.7853%
+Source Step = 39.4252%
+vernier = 0.0316764
+Source Step = 40.3531%
+Source Step = 41.313%
+Source Step = 42.2729%
+Source Step = 43.2328%
+Source Step = 44.1927%
+vernier = 0.0475145
+Source Step = 45.5365%
+Source Step = 46.9764%
+Source Step = 48.4162%
+Source Step = 49.856%
+Source Step = 51.2959%
+vernier = 0.0712718
+Source Step = 53.2397%
+Source Step = 55.3994%
+Source Step = 57.5592%
+Source Step = 59.7189%
+Source Step = 61.8787%
+vernier = 0.106908
+Source Step = 64.6863%
+Source Step = 67.926%
+Source Step = 71.1656%
+Source Step = 74.4052%
+Source Step = 77.6448%
+vernier = 0.160362
+Source Step = 81.6944%
+Source Step = 86.5538%
+Source Step = 91.4133%
+Source Step = 91.4664%
+Source Step = 91.5423%
+Source Step = 91.6183%
+Source Step = 91.6942%
+Source Step = 91.7701%
+vernier = 0.00375847
+Source Step = 91.8536%
+Source Step = 91.9675%
+Source Step = 92.0814%
+Source Step = 92.1953%
+Source Step = 92.3092%
+vernier = 0.00563771
+Source Step = 92.4288%
+Source Step = 92.5996%
+Source Step = 92.7705%
+Source Step = 92.9413%
+Source Step = 93.1122%
+Source Step = 93.283%
+vernier = 0.00845657
+Source Step = 93.5393%
+Source Step = 93.7955%
+Source Step = 94.0518%
+Source Step = 94.308%
+Source Step = 94.5643%
+vernier = 0.0126848
+Source Step = 94.9359%
+Source Step = 95.3203%
+Source Step = 95.7047%
+Source Step = 96.089%
+Source Step = 96.4734%
+vernier = 0.0190273
+Source Step = 97.0116%
+Source Step = 97.5882%
+Source Step = 98.1647%
+Source Step = 98.7413%
+Source Step = 99.3179%
+vernier = 0.0285409
+Source stepping succeeded in finding the operating point.
+
+.step fs=80000 dv=0
+
+
+
+.step fs=100000 dv=0
+
+
+
+.step fs=80000 dv=0.7
+
+
+
+.step fs=100000 dv=0.7
+
+
+
+.step fs=80000 dv=2
+
+
+
+.step fs=100000 dv=2
+
+
+
+.step fs=80000 dv=3
+
+
+
+.step fs=100000 dv=3
+
+
+
+.step fs=80000 dv=4
+
+
+
+.step fs=100000 dv=4
+
+
+
+.step fs=80000 dv=5
+tnom = 27
+temp = 27
+method = modified trap
+.step fs=100000 dv=5
+
+
+Measurement: hy_pp
+  step	PP(v(hy_a,hy_b))	FROM	TO
+     1	70.5416	0	0.0002
+     2	67.2885	0	0.0002
+     3	70.5416	0	0.0002
+     4	67.2885	0	0.0002
+     5	70.5308	0	0.0002
+     6	67.2885	0	0.0002
+     7	70.3684	0	0.0002
+     8	67.2515	0	0.0002
+     9	69.9946	0	0.0002
+    10	67.0532	0	0.0002
+    11	67.3842	0	0.0002
+    12	65.9745	0	0.0002
+
+Measurement: o3_max
+  step	MAX(v(c45p1))	FROM	TO
+     1	17.9042	0	0.0002
+     2	17.2356	0	0.0002
+     3	17.9043	0	0.0002
+     4	17.2357	0	0.0002
+     5	17.9044	0	0.0002
+     6	17.2358	0	0.0002
+     7	17.9045	0	0.0002
+     8	17.2359	0	0.0002
+     9	17.9038	0	0.0002
+    10	17.236	0	0.0002
+    11	17.198	0	0.0002
+    12	16.9598	0	0.0002
+
+Measurement: o3_min
+  step	MIN(v(c45p1))	FROM	TO
+     1	-18.0177	0	0.0002
+     2	-17.3294	0	0.0002
+     3	-18.0176	0	0.0002
+     4	-17.3293	0	0.0002
+     5	-18.0128	0	0.0002
+     6	-17.3292	0	0.0002
+     7	-17.9625	0	0.0002
+     8	-17.3133	0	0.0002
+     9	-17.8014	0	0.0002
+    10	-17.2506	0	0.0002
+    11	-16.8891	0	0.0002
+    12	-16.7765	0	0.0002
+
+Total elapsed time: 26.659 seconds.
+

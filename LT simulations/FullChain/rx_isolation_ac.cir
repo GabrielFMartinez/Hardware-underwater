@@ -1,0 +1,16 @@
+* RX gain with the RX switch ON for each Q1/Q2 option (README open item "TX/RX isolation").
+* swcase (rxsw.inc): 0 MMBFJ108 (as built), 3 2SK209-BL typ (rDS ~49 ohm), 4 2SK209 worst VGS(off) (rDS ~33 ohm), 5 2SK209-BL low IDSS (rDS ~68 ohm).
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25
+.step param swcase list 0 3 4 5
+.step param Cpz list 6.4n 8n 9.6n
+.ac dec 200 1k 1Meg
+.meas AC in_85k   FIND V(HY_A_RX) AT 85k
+.meas AC in_80k   FIND V(HY_A_RX) AT 80k
+.meas AC in_90k   FIND V(HY_A_RX) AT 90k
+.meas AC adc_80k  FIND V(ADCIN) AT 80k
+.meas AC adc_85k  FIND V(ADCIN) AT 85k
+.meas AC adc_90k  FIND V(ADCIN) AT 90k
+.options plotwinsize=0
+.end

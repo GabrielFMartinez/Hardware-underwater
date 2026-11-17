@@ -1,0 +1,26 @@
+* TX stage AC analysis (small signal). DAC = 1.5 V DC + 1 V AC.
+.include tx_common.inc
+.include tx_hyd_ac.inc
+VDAC DAC 0 DC 1.5 AC 1
+.param Rpot=10k Cpz=8n
+.step param Cpz list 6.4n 8n 9.6n
+.step param Rpot list 5k 10k
+.ac dec 200 100 10Meg
+* filter (DAC_F/DAC), POT stage (S_TX/DAC), bridge output at hydrophone (HY_A-HY_B)/DAC, bridge balance
+.meas AC filt_1k  FIND V(DAC_F) AT 1k
+.meas AC filt_85k FIND V(DAC_F) AT 85k
+.meas AC filt_3db WHEN mag(V(DAC_F))=0.7071 FALL=1
+.meas AC stx_85k  FIND V(S_TX) AT 85k
+.meas AC hy_1k    FIND V(HY_A,HY_B) AT 1k
+.meas AC hy_40k   FIND V(HY_A,HY_B) AT 40k
+.meas AC hy_80k   FIND V(HY_A,HY_B) AT 80k
+.meas AC hy_85k   FIND V(HY_A,HY_B) AT 85k
+.meas AC hy_90k   FIND V(HY_A,HY_B) AT 90k
+.meas AC hy_pk    MAX mag(V(HY_A,HY_B)) FROM 1k TO 10Meg
+.meas AC hy_pkf   WHEN mag(V(HY_A,HY_B))=hy_pk
+.meas AC hy_3db   WHEN mag(V(HY_A,HY_B))=0.7071*mag(hy_1k) FALL=last
+.meas AC bal_85k  FIND (V(AMP_A_TX)+V(AMP_B_TX))/V(HY_A,HY_B) AT 85k
+.meas AC ipz_85k  FIND I(CPZ) AT 85k
+.meas AC zpz_85k  FIND V(HY_A,HY_B)/I(CPZ) AT 85k
+.meas AC zpz_89k  FIND V(HY_A,HY_B)/I(CPZ) AT 89k
+.end

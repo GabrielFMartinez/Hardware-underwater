@@ -1,0 +1,19 @@
+* WHAT-IF (not in KiCad): RX with the tuning inductor Lt (Q = 50) across the hydrophone. POT2 max. Hydrophone = Cpz + R(f).
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25 Lt=438u
+LTUNE HY_A HY_B {Lt} Rser={2*pi*85k*Lt/50}
+.step param Lt list 438u 560u
+.step param Cpz list 6.4n 8n 9.6n
+.ac dec 200 100 10Meg
+.meas AC in_1k  FIND V(HY_A_RX) AT 1k
+.meas AC in_10k FIND V(HY_A_RX) AT 10k
+.meas AC in_38k FIND V(HY_A_RX) AT 38k
+.meas AC in_80k FIND V(HY_A_RX) AT 80k
+.meas AC in_85k FIND V(HY_A_RX) AT 85k
+.meas AC in_90k FIND V(HY_A_RX) AT 90k
+.meas AC in_pk  MAX mag(V(HY_A_RX))
+.meas AC in_pkf WHEN mag(V(HY_A_RX))=in_pk
+.meas AC adc_85k FIND V(ADCIN) AT 85k
+.meas AC adc_38k FIND V(ADCIN) AT 38k
+.end

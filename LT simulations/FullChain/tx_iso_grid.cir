@@ -1,0 +1,33 @@
+* Q1/Q2 voltage stress and TX output during TX, over the hydrophone/frequency grid (README "TX/RX isolation, detail").
+* RX switch OFF (gates at -24 V). POT1 max, DAC 1.5 +/- 1.4 V (70.5 Vpp at 9.6 nF / 80 kHz, the design maximum).
+* swcase (rxsw.inc): 1 MMBFJ108 as built (25 V gate breakdown), 3 2SK209-BL typ, 4 2SK209 worst VGS(off), 5 2SK209-BL low IDSS.
+* 2SK209 pin convention on this footprint: drain = hydrophone side (HY_A / HY_B), source = RX side (HY_A_RX / HY_B_RX).
+*   VDG = V(HY_x) - V(Qg)  (rating VGDS -50 V);  VGS = V(Qg) - V(HY_x_RX).
+*   von = gate minus the lower of drain/source: the channel is off while von < VGS(off) (-0.2...-1.5 V for the 2SK209).
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=9.6n Adac=1.4 fs=80k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param swcase list 1 3 4 5
+.step param Cpz list 6.4n 8n 9.6n
+.step param fs list 80k 85k 90k
+.save V(HY_A) V(HY_B) V(HY_A_RX) V(HY_B_RX) V(Q1G) V(Q2G) V(Q3S) V(PRE_A) I(R44) Id(JQ1) Id(JQ2) Ig(JQ1) Ig(JQ2) I(DQ1D) I(DQ1S) I(DQ2D) I(DQ2S)
+.tran 0 400u 200u 20n
+.meas TRAN hy_pp    PP  V(HY_A)-V(HY_B)
+.meas TRAN hya_max  MAX V(HY_A)
+.meas TRAN hyb_max  MAX V(HY_B)
+.meas TRAN vdg2_max MAX V(HY_A)-V(Q2G)
+.meas TRAN vdg1_max MAX V(HY_B)-V(Q1G)
+.meas TRAN vgs2_min MIN V(Q2G)-V(HY_A_RX)
+.meas TRAN vgs1_min MIN V(Q1G)-V(HY_B_RX)
+.meas TRAN von2     MAX V(Q2G)-min(V(HY_A),V(HY_A_RX))
+.meas TRAN von1     MAX V(Q1G)-min(V(HY_B),V(HY_B_RX))
+.meas TRAN vg_max   MAX max(V(Q1G),V(Q2G))
+.meas TRAN vg_pp    PP  V(Q2G)
+.meas TRAN id_pk    MAX max(abs(Id(JQ1)),abs(Id(JQ2)))
+.meas TRAN ig_pk    MAX max(abs(Ig(JQ1)-I(DQ1D)-I(DQ1S)),abs(Ig(JQ2)-I(DQ2D)-I(DQ2S)))
+.meas TRAN rxin_pp  PP  V(HY_A_RX)
+.meas TRAN pre_pp   PP  V(PRE_A)
+.meas TRAN iop3_pk  MAX abs(I(R44))
+.options plotwinsize=0
+.end

@@ -1,0 +1,16 @@
+* TX small-signal gain and TX->RX off-isolation for each Q1/Q2 option (README "TX/RX isolation, detail").
+* DAC = 1.5 V DC + 1 V AC, POT1 max. swcase 0 MMBFJ108 (AC: same as as-built, breakdown is large-signal only), 3/4/5 2SK209.
+.include tx_common.inc
+.include tx_hyd_ac.inc
+VDAC DAC 0 DC 1.5 AC 1
+.param Rpot=10k Cpz=8n
+.step param swcase list 0 3 4 5
+.step param Cpz list 6.4n 8n 9.6n
+.ac dec 200 1k 1Meg
+.meas AC hy_80k  FIND V(HY_A,HY_B) AT 80k
+.meas AC hy_85k  FIND V(HY_A,HY_B) AT 85k
+.meas AC hy_90k  FIND V(HY_A,HY_B) AT 90k
+.meas AC iso_85k FIND V(HY_A_RX)/V(HY_A,HY_B) AT 85k
+.meas AC pre_85k FIND V(PRE_A)/V(HY_A,HY_B) AT 85k
+.options plotwinsize=0
+.end

@@ -1,0 +1,19 @@
+* WORST-CASE J108 (Vgs(off)=-10V): TX large signal at 85 kHz: DAC 1.5 V +/- {Adac}, POT1 max -> full bridge swing
+.include tx_common_j108wc.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=8n Adac=1.4 fs=85k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+
+.tran 0 400u 200u 20n
+.four 85k 9 1 V(HY_A,HY_B)
+.meas TRAN hy_pp   PP V(HY_A,HY_B)
+.meas TRAN ampa_max MAX V(AMP_A_TX)
+.meas TRAN ampa_min MIN V(AMP_A_TX)
+.meas TRAN ipz_pk  MAX abs(I(CPZ))
+.meas TRAN iop3_pk MAX abs(I(R44))
+.meas TRAN rxin_max MAX V(HY_A_RX)
+.meas TRAN rxin_min MIN V(HY_A_RX)
+.meas TRAN iq2_pk  MAX abs(Id(JQ2))
+.meas TRAN iq1_pk  MAX abs(Id(JQ1))
+.meas TRAN pre_min MIN V(PRE_A)
+.end

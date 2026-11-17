@@ -1,0 +1,62 @@
+* SENSITIVITY of thermal_burst.cir (worst in-band power 2.38 W, 500 ms bursts). Thermal model of the TX bridge amplifiers OP3 + OP4 (OPA551U/552U, SOIC-8) under 50 % TDD bursts.
+* Electrical analogue: V = temperature (degC), I = power (W), R = degC/W, C = J/K.
+* Datasheet (TI SBOS100, D package): RthJC(top) 38.7, RthJB 38.2, RthJA 96.7 degC/W (JEDEC 4-layer board).
+* Everything else (capacitances, board/heatsink/fan values) is an ESTIMATE, see README section "TX heating at 70 Vpp".
+*
+*  P(t) -> J --RJT 38.7-- T(mold top) --Rtim-- H(heatsink) --Rhs-- ambient
+*          |                                               (no heatsink: Rhs = bare top to air)
+*          +--RJB 38.2-- B(local board) --Rloc-- G(whole board, shared by OP3 and OP4) --Rglob-- ambient
+*
+* Power per amplifier: Ptx while transmitting (includes 0.35 W quiescent, from tx_tran.cir), Prx while receiving
+* (0.35 W if the +/-24 V rails stay on, 0 if /TX_EN switches them off). Square wave, 50 % duty, period 2*Ton.
+* The DC operating point uses the average power, so the slow nodes start at their long-run average.
+*
+* Cases: hs = heatsink (0 none, 1 small ~10x10x6 mm, 2 medium ~14x14x10 mm), fan (0/1), rails on during RX (0/1)
+*  1: as built, rails on   2: as built, TX_EN off   3: fan only   4: small HS   5: small HS + fan
+*  6: medium HS   7: medium HS + fan          (cases 2-7: TX_EN off during RX)
+.param hsv  = table(case, 1,0, 2,0, 3,0, 4,1, 5,1, 6,2, 7,2, 8,0, 9,1, 10,2)
+.param fanv = table(case, 1,0, 2,0, 3,1, 4,0, 5,1, 6,0, 7,1, 8,1, 9,1, 10,1)
+.param railv= table(case, 1,1, 2,0, 3,0, 4,0, 5,0, 6,0, 7,0, 8,1, 9,1, 10,1)
+.param Ta=25 Cj=8m Cmold=45m Cloc=0.7 Cglob=25
+* sensitivity multipliers (1 = nominal estimate): board-to-air, heatsink-to-air, junction heat capacity
+.param kB=1 kHS=1 kC=1
+.param Rtim = if(hsv==0, 1m, 5)
+.param Chs  = if(hsv==0, 1m, if(hsv==1, 0.55, 1.8))
+.param Rhs  = kHS*if(hsv==0, if(fanv,1700,4000), if(hsv==1, if(fanv,18,45), if(fanv,10,28)))
+.param Rloc = kB*if(fanv, 14, 20)
+.param Rglob= kB*if(fanv, 19, 44)
+.param Prx  = 0.35*railv
+.param case=7 Ton=0.5 Ptx=2.38
+VAMB A 0 {Ta}
+* --- OP3 ---
+B3 0 J3 I=(Ptx+Prx)/2 + (Ptx-Prx)/2*sgn(sin(pi*time/Ton))
+CJ3 J3 A {Cj*kC}
+RJT3 J3 T3 38.7
+CT3 T3 A {Cmold}
+RTIM3 T3 H3 {Rtim}
+CH3 H3 A {Chs}
+RHS3 H3 A {Rhs}
+RJB3 J3 B3n 38.2
+CB3 B3n A {Cloc}
+RLOC3 B3n G {Rloc}
+* --- OP4 (same power: both amplifiers carry the hydrophone current) ---
+B4 0 J4 I=(Ptx+Prx)/2 + (Ptx-Prx)/2*sgn(sin(pi*time/Ton))
+CJ4 J4 A {Cj*kC}
+RJT4 J4 T4 38.7
+CT4 T4 A {Cmold}
+RTIM4 T4 H4 {Rtim}
+CH4 H4 A {Chs}
+RHS4 H4 A {Rhs}
+RJB4 J4 B4n 38.2
+CB4 B4n A {Cloc}
+RLOC4 B4n G {Rloc}
+* --- whole board ---
+CG G A {Cglob}
+RG G A {Rglob}
+.step param case list 3 5 7 9 10
+.step param kB list 1 1.5
+.step param kHS list 1 1.5
+.tran 0 24 0 1m
+.meas TRAN tj_pk  MAX V(J3) FROM 20 TO 24
+.meas TRAN tj_avg AVG V(J3) FROM 20 TO 24
+.end

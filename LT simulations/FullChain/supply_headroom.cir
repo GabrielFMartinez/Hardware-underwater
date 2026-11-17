@@ -1,0 +1,16 @@
+* Headroom of the TX bridge (OP3/OP4) against rail droop, 70 Vpp sine, POT1 max (README "±24 V supply").
+* Both rails stepped down symmetrically by dV from +/-24 V (regulators: +24.26 / -23.9 V) to find where the swing clips.
+* Worst load cases from tx_supply_load.cir: 9.6 nF at 80 kHz (in band) and 100 kHz.
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=9.6n Adac=1.4 fs=80k
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param fs list 80k 100k
+.step param dV list 0 0.7 2 3 4 5
+.save V(HY_A,HY_B) V(C45P1) V(C51P1)
+.tran 0 400u 200u 20n
+.meas TRAN hy_pp  PP  V(HY_A,HY_B)
+.meas TRAN o3_max MAX V(C45P1)
+.meas TRAN o3_min MIN V(C45P1)
+.options plotwinsize=0
+.end

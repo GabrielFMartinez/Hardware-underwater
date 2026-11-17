@@ -1,0 +1,13 @@
+* JFET models for the RX/TX switch (Q1,Q2 = MMBFJ108; Q3 = MMBFJ270)
+* Source: Fairchild-style models from github.com/hanhha/SPICELIB (jfet.lib), checked vs onsemi datasheets in /Datasheets
+* J108: original Beta=7.646m gives rDS(on)=16.5 ohm, above the datasheet max of 8 ohm.
+*       Beta raised to 20m -> rDS(on)~7.6 ohm, IDSS~405 mA (datasheet: IDSS>=80 mA, VGS(off) -3..-10 V, rDS<=8 ohm)
+* J270: unchanged. VGS(off)=1.03 V (ds 0.5-2), IDSS=4.4 mA (ds 2-15), gfs=8.6 mS (ds 6-15 mS)
+.model MMBFJ108 NJF(Beta=20m Betatce=-.5 Rd=1 Rs=1 Lambda=50m Vto=-4.499
++  Vtotc=-2.5m Is=533.7f Isr=5.174p N=1 Nr=2 Xti=3 Alpha=152.8u
++  Vk=111.9 Cgd=47.7p M=.4283 Pb=1 Fc=.5 Cgs=47.7p Kf=104.1E-18
++  Af=1)
+.model MMBFJ270 PJF(Beta=4.187m Betatce=-.5 Rd=1 Rs=1 Lambda=16.36m Vto=-1.03
++  Vtotc=-2.5m Is=461.5f Isr=4.402p N=1 Nr=2 Xti=3 Alpha=32.54u
++  Vk=393.2 Cgd=10.83p M=.2789 Pb=1 Fc=.5 Cgs=15p Kf=1.624f
++  Af=1)

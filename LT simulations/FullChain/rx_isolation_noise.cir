@@ -1,0 +1,10 @@
+* RX input-referred noise at 85 kHz with the RX switch ON (README open item "TX/RX isolation").
+* LTspice gives the electronics noise (LSK170, R53, OP6 onwards). Not included here and added in the README by hand:
+* the hydrophone R(f) (behavioural source, noiseless) and the switch channels (SPICE JFET noise is ~0 at VDS = 0).
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25
+.step param Raw list 25 5k
+.noise V(ADCIN) VHYD lin 3 80k 90k
+.options plotwinsize=0
+.end

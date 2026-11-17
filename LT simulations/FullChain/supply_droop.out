@@ -1,0 +1,172 @@
+LTspice 17.2.4 for MacOS
+Circuit: * +/-24 V rails during a TX packet at 70 Vpp sine (open item 1): averaged (cycle-free) converter models.
+Start Time: Mon Nov 16 16:41:16 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+WARNING: Node P24 is floating and connected to current source BOUTP.  It's .op solution is defined solely by a .ic statement.
+WARNING: Node N24 is floating and connected to current source BOUTN.  It's .op solution is defined solely by a .ic statement.
+
+Per .tran options, skipping operating point for transient analysis.
+.step load=1 fc=3000
+
+
+
+.step load=2 fc=3000
+
+
+
+.step load=1 fc=10000
+
+
+
+.step load=2 fc=10000
+
+
+
+.step load=1 fc=30000
+tnom = 27
+temp = 27
+method = modified trap
+.step load=2 fc=30000
+
+
+Measurement: vp_idle
+  step	AVG(v(p24))	FROM	TO
+     1	24.26	0.0015	0.002
+     2	24.26	0.0015	0.002
+     3	24.26	0.0015	0.002
+     4	24.26	0.0015	0.002
+     5	24.26	0.0015	0.002
+     6	24.26	0.0015	0.002
+
+Measurement: vp_min
+  step	MIN(v(p24))	FROM	TO
+     1	23.6633	0.002	0.022
+     2	23.5578	0.002	0.022
+     3	24.0666	0.002	0.022
+     4	24.034	0.002	0.022
+     5	24.1822	0.002	0.022
+     6	24.17	0.002	0.022
+
+Measurement: vp_tx
+  step	AVG(v(p24))	FROM	TO
+     1	24.26	0.016	0.021
+     2	24.26	0.016	0.021
+     3	24.26	0.016	0.021
+     4	24.26	0.016	0.021
+     5	24.26	0.016	0.021
+     6	24.26	0.016	0.021
+
+Measurement: vp_rip
+  step	PP(v(p24))	FROM	TO
+     1	0.0197849	0.016	0.021
+     2	0.0184441	0.016	0.021
+     3	0.0201397	0.016	0.021
+     4	0.0186844	0.016	0.021
+     5	0.0212593	0.016	0.021
+     6	0.0194054	0.016	0.021
+
+Measurement: vp_max
+  step	MAX(v(p24))	FROM	TO
+     1	24.8574	0.022	0.03
+     2	24.968	0.022	0.03
+     3	24.4448	0.022	0.03
+     4	24.4791	0.022	0.03
+     5	24.3285	0.022	0.03
+     6	24.341	0.022	0.03
+
+Measurement: vn_idle
+  step	AVG(v(n24))	FROM	TO
+     1	-23.9	0.0015	0.002
+     2	-23.9	0.0015	0.002
+     3	-23.9	0.0015	0.002
+     4	-23.9	0.0015	0.002
+     5	-23.9	0.0015	0.002
+     6	-23.9	0.0015	0.002
+
+Measurement: vn_min
+  step	MAX(v(n24))	FROM	TO
+     1	-23.7652	0.002	0.022
+     2	-23.7409	0.002	0.022
+     3	-23.8568	0.002	0.022
+     4	-23.8495	0.002	0.022
+     5	-23.8828	0.002	0.022
+     6	-23.8799	0.002	0.022
+
+Measurement: vn_tx
+  step	AVG(v(n24))	FROM	TO
+     1	-23.9	0.016	0.021
+     2	-23.9	0.016	0.021
+     3	-23.9	0.016	0.021
+     4	-23.9	0.016	0.021
+     5	-23.9	0.016	0.021
+     6	-23.9	0.016	0.021
+
+Measurement: vn_rip
+  step	PP(v(n24))	FROM	TO
+     1	0.00465775	0.016	0.021
+     2	0.00434685	0.016	0.021
+     3	0.00474548	0.016	0.021
+     4	0.00440788	0.016	0.021
+     5	0.0050106	0.016	0.021
+     6	0.00458908	0.016	0.021
+
+Measurement: vn_max
+  step	MIN(v(n24))	FROM	TO
+     1	-24.033	0.022	0.03
+     2	-24.0576	0.022	0.03
+     3	-23.941	0.022	0.03
+     4	-23.9485	0.022	0.03
+     5	-23.9151	0.022	0.03
+     6	-23.9179	0.022	0.03
+
+Measurement: ilp_tx
+  step	AVG(v(ilp))	FROM	TO
+     1	0.280485	0.016	0.021
+     2	0.326008	0.016	0.021
+     3	0.280485	0.016	0.021
+     4	0.326008	0.016	0.021
+     5	0.280484	0.016	0.021
+     6	0.326007	0.016	0.021
+
+Measurement: iln_tx
+  step	AVG(v(iln))	FROM	TO
+     1	0.351599	0.016	0.021
+     2	0.408437	0.016	0.021
+     3	0.351599	0.016	0.021
+     4	0.408437	0.016	0.021
+     5	0.3516	0.016	0.021
+     6	0.408437	0.016	0.021
+
+Measurement: i12_tx
+  step	AVG(-i(v12))	FROM	TO
+     1	0.556808	0.016	0.021
+     2	0.647178	0.016	0.021
+     3	0.556808	0.016	0.021
+     4	0.647178	0.016	0.021
+     5	0.556808	0.016	0.021
+     6	0.647178	0.016	0.021
+
+Measurement: i12_idle
+  step	AVG(-i(v12))	FROM	TO
+     1	0.0709157	0.0015	0.002
+     2	0.0709157	0.0015	0.002
+     3	0.0709157	0.0015	0.002
+     4	0.0709157	0.0015	0.002
+     5	0.0709157	0.0015	0.002
+     6	0.0709157	0.0015	0.002
+
+Measurement: v12_tx
+  step	AVG(v(p12))	FROM	TO
+     1	11.8775	0.016	0.021
+     2	11.8576	0.016	0.021
+     3	11.8775	0.016	0.021
+     4	11.8576	0.016	0.021
+     5	11.8775	0.016	0.021
+     6	11.8576	0.016	0.021
+
+Total elapsed time: 2.885 seconds.
+

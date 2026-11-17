@@ -1,0 +1,43 @@
+* Slew rate (G=+1 for unity-stable parts, G=+10 for OPA55x) and JFET DC checks
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/sub/LTC4.lib"
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/sub/ADA4807.lib"
+.lib models/OPA365.lib
+.lib models/OPA551.lib
+.lib models/OPA552.lib
+.lib models/JFET_switches.lib
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/cmp/standard.jft"
+V5 VCC 0 5
+Vp VP 0 24
+Vn VN 0 -24
+VS1 S1 0 PULSE(1 4 1u 1n 1n 5u 10u)
+X1 S1 O1 VCC 0 O1 LT6220
+X2 S1 O2 VCC 0 O2 VCC ADA4807
+X3 S1 O3 VCC 0 O3 OPA365
+VS4 S4 0 PULSE(-10 10 1u 1n 1n 5u 10u)
+X4 S4 O4 VP VN O4 FL4 OPA551
+R4f FL4 0 1Meg
+VS5 S5 0 PULSE(-1 1 1u 1n 1n 5u 10u)
+X5 S5 F5 VP VN O5 FL5 OPA552
+R5a O5 F5 9k
+R5b F5 0 1k
+R5f FL5 0 1Meg
+* JFETs
+VD1 D1 0 0.1
+J1 D1 0 0 MMBFJ108
+VD2 D2 0 15
+J2 D2 0 0 MMBFJ108
+VD3 D3 0 -15
+J3 D3 0 0 MMBFJ270
+VD4 D4 0 10
+J4 D4 0 0 LSK170B
+.tran 0 8u 0 1n
+.meas TRAN LT6222_SR  DERIV V(O1) WHEN V(O1)=2.5 RISE=1
+.meas TRAN ADA4807_SR DERIV V(O2) WHEN V(O2)=2.5 RISE=1
+.meas TRAN OPA365_SR  DERIV V(O3) WHEN V(O3)=2.5 RISE=1
+.meas TRAN OPA551_SR  DERIV V(O4) WHEN V(O4)=0 RISE=1
+.meas TRAN OPA552_SR  DERIV V(O5) WHEN V(O5)=0 RISE=1
+.meas TRAN J108_Ron   FIND 0.1/(-I(VD1)) AT 0.5u
+.meas TRAN J108_IDSS  FIND -I(VD2) AT 0.5u
+.meas TRAN J270_IDSS  FIND I(VD3) AT 0.5u
+.meas TRAN LSK170B_IDSS FIND -I(VD4) AT 0.5u
+.end

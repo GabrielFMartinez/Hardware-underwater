@@ -1,0 +1,19 @@
+* WHAT-IF (not in KiCad): tuning inductor Lt (Q = 50 at 85 kHz) across the hydrophone, J1 side of SW3. Full swing. Hydrophone = Cpz + R(fs).
+.include tx_common.inc
+.include tx_hyd_tran.inc
+.param Rpot=10k Cpz=8n Adac=1.4 fs=85k Lt=438u
+LTUNE HY_A HY_B {Lt} Rser={2*pi*85k*Lt/50}
+VDAC DAC 0 SINE(1.5 {Adac} {fs})
+.step param Lt list 438u 560u
+.step param Cpz list 6.4n 8n 9.6n
+.step param fs list 80k 85k 89k 95k 100k
+.tran 0 800u 0 20n
+.meas TRAN hy_pp   PP V(HY_A,HY_B) FROM 500u TO 800u
+.meas TRAN ipz_pk  MAX abs(I(CPZ)) FROM 500u TO 800u
+.meas TRAN iamp_pk MAX abs(I(R44)) FROM 500u TO 800u
+.meas TRAN il_pk   MAX abs(I(LTUNE)) FROM 500u TO 800u
+.meas TRAN p24_tot AVG -24*I(VP24)+24*I(VN24) FROM 500u TO 800u
+.meas TRAN p_hyd   AVG V(HY_A,HY_B)*I(CPZ) FROM 500u TO 800u
+.meas TRAN p_l     AVG V(HY_A,HY_B)*I(LTUNE) FROM 500u TO 800u
+.meas TRAN p_amps  PARAM p24_tot-p_hyd-p_l
+.end

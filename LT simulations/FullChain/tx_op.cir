@@ -1,0 +1,7 @@
+* TX DC operating point check
+.include tx_common.inc
+.include tx_hyd_ac.inc
+VDAC DAC 0 DC 1.5
+.param Rpot=10k Cpz=8n
+.op
+.end
