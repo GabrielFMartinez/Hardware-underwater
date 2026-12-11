@@ -1,0 +1,11 @@
+* Check of the hand-added hydrophone noise: hydrophone as a REAL resistor R(85 kHz) = 124.5 ohm (noisy) at 85 kHz.
+* Expect inoise^2 = inoise^2(rx_noise.cir, 85 kHz) + 4kT*124.5 (T = 300.15 K in LTspice: 27 C).
+.include rx_common.inc
+.param Cpz=8n Raw=25 Rh=124.5
+.step param Raw list 25 5k
+VHYD HYS HY_B AC 1
+CPZ HYS HPZ {Cpz}
+RPZ HPZ HY_A {Rh}
+.noise V(ADCIN) VHYD lin 3 84k 86k
+.options plotwinsize=0
+.end

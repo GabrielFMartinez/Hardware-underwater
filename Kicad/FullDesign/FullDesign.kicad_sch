@@ -152547,6 +152547,18 @@
 		(uuid "9a020d77-6bbb-4801-b568-4bfaa288a57a")
 	)
 	(rectangle
+		(start 287.02 91.44)
+		(end 295.91 97.79)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cf0feef1-988f-4cfd-ba4c-1ddd89b5a7e2")
+	)
+	(rectangle
 		(start 242.57 127)
 		(end 577.85 208.28)
 		(stroke
@@ -152701,6 +152713,16 @@
 			(justify left)
 		)
 		(uuid "4b196478-19e3-415c-87b4-0aee606f5748")
+	)
+	(text "I made a fucked up here,\nbut it is relly not that\nbad"
+		(exclude_from_sim no)
+		(at 299.212 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4e1dcce5-0d36-4d44-a032-ec436a5a0698")
 	)
 	(text "Power managment for all RX stages"
 		(exclude_from_sim no)
@@ -163624,7 +163646,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "9.1k"
+		(property "Value" "0"
 			(at 119.38 262.8899 0)
 			(show_name no)
 			(do_not_autoplace no)

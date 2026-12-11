@@ -1,6 +1,6 @@
 LTspice 17.2.4 for MacOS
 Circuit: * RX DC operating point
-Start Time: Mon Nov 16 12:21:50 2026
+Start Time: Tue Nov 17 14:44:51 2026
 solver = Normal
 Maximum thread count: 1
 tnom = 27
@@ -29,188 +29,414 @@ vernier = 0.5
 vernier = 0.25
 Gmin = 5.12851e-08
 vernier = 0.333333
-vernier = 0.444444
-Gmin = 2.38053e-08
-vernier = 0.222222
-vernier = 0.111111
-vernier = 0.0555555
+vernier = 0.166667
+Gmin = 2.98007e-08
+vernier = 0.0833333
+vernier = 0.0416667
+vernier = 0.0208333
+Gmin = 2.88878e-08
 vernier = 0.0277778
-Gmin = 2.57294e-08
 vernier = 0.0138889
+Gmin = 2.79524e-08
 vernier = 0.0185185
-Gmin = 2.48248e-08
 vernier = 0.00925925
 vernier = 0.0123457
-Gmin = 2.43511e-08
-vernier = 0.0164609
-vernier = 0.0219478
-Gmin = 2.33554e-08
-vernier = 0.0292638
-Gmin = 2.18719e-08
-vernier = 0.0390184
-vernier = 0.0520245
-Gmin = 1.95949e-08
-vernier = 0.0693659
-vernier = 0.0924879
-Gmin = 1.64537e-08
-vernier = 0.123317
-Gmin = 1.25151e-08
-vernier = 0.164423
-vernier = 0.0822114
-vernier = 0.109615
-Gmin = 1.0424e-08
-vernier = 0.146154
-vernier = 0.194871
-Gmin = 7.38991e-09
-vernier = 0.259828
-Gmin = 4.2529e-09
-vernier = 0.346438
-vernier = 0.461917
-Gmin = 1.74794e-09
-vernier = 0.615889
-vernier = 0.821185
-Gmin = 4.42463e-10
+vernier = 0.00617283
+Gmin = 2.75885e-08
+vernier = 0.00823044
+Gmin = 2.70828e-08
+vernier = 0.0109739
+vernier = 0.00548696
+vernier = 0.00731595
+Gmin = 2.67508e-08
+vernier = 0.00975459
+vernier = 0.0048773
+Gmin = 2.64429e-08
+vernier = 0.00650306
+vernier = 0.00867074
+vernier = 0.00433537
+Gmin = 2.61298e-08
+vernier = 0.00578049
+vernier = 0.00770732
+Gmin = 2.57706e-08
+vernier = 0.00385366
+vernier = 0.00513821
+Gmin = 2.55647e-08
+vernier = 0.00685095
+vernier = 0.00342548
+vernier = 0.0045673
+Gmin = 2.53612e-08
+vernier = 0.00608973
+vernier = 0.00304487
+Gmin = 2.51595e-08
+vernier = 0.00405982
+vernier = 0.00541309
+vernier = 0.00270655
+Gmin = 2.49688e-08
+vernier = 0.00360873
+Gmin = 2.47725e-08
+vernier = 0.00481163
+vernier = 0.00240582
+vernier = 0.00320776
+Gmin = 2.46363e-08
+vernier = 0.00427701
+Gmin = 2.44005e-08
+vernier = 0.0021385
+vernier = 0.00285134
+Gmin = 2.42921e-08
+vernier = 0.00380178
+vernier = 0.00506904
+vernier = 0.00253452
+Gmin = 2.41196e-08
+vernier = 0.00337936
+Gmin = 2.3942e-08
+vernier = 0.00450581
+vernier = 0.00225291
+vernier = 0.00300387
+Gmin = 2.38188e-08
+vernier = 0.00400516
+vernier = 0.00200258
+Gmin = 2.36999e-08
+vernier = 0.00267011
+vernier = 0.00356014
+Gmin = 2.35305e-08
+vernier = 0.00178007
+vernier = 0.00237343
+Gmin = 2.34364e-08
+vernier = 0.00316457
+vernier = 0.00421943
+Gmin = 2.32595e-08
+vernier = 0.00210971
+vernier = 0.00281295
+Gmin = 2.31575e-08
+vernier = 0.0037506
+vernier = 0.0018753
+vernier = 0.0025004
+Gmin = 2.30564e-08
+vernier = 0.00333386
+vernier = 0.00166693
+Gmin = 2.29558e-08
+vernier = 0.00222258
+vernier = 0.00296343
+Gmin = 2.28265e-08
+vernier = 0.00395124
+vernier = 0.00197562
+Gmin = 2.27141e-08
+vernier = 0.00263416
+vernier = 0.00351222
+vernier = 0.00175611
+Gmin = 2.26035e-08
+vernier = 0.00234148
+Gmin = 2.24847e-08
+vernier = 0.00312197
+vernier = 0.00156098
+vernier = 0.00208131
+Gmin = 2.24059e-08
+vernier = 0.00277508
+vernier = 0.00138754
+Gmin = 2.23167e-08
+vernier = 0.00185005
+vernier = 0.00246674
+Gmin = 2.22121e-08
+vernier = 0.00328898
+vernier = 0.00164449
+Gmin = 2.21209e-08
+vernier = 0.00219265
+vernier = 0.00292354
+vernier = 0.00146177
+Gmin = 2.20312e-08
+vernier = 0.00194903
+Gmin = 2.19348e-08
+vernier = 0.0025987
+vernier = 0.00129935
+vernier = 0.00173247
+Gmin = 2.18661e-08
+vernier = 0.00230995
+Gmin = 2.17528e-08
+vernier = 0.00307994
+vernier = 0.00153997
+vernier = 0.00205329
+Gmin = 2.16775e-08
+vernier = 0.00273772
+vernier = 0.00136886
+Gmin = 2.16072e-08
+vernier = 0.00182515
+vernier = 0.00243353
+vernier = 0.00121676
+Gmin = 2.1535e-08
+vernier = 0.00162235
+vernier = 0.00216314
+Gmin = 2.14515e-08
+vernier = 0.00288418
+vernier = 0.00144209
+Gmin = 2.13705e-08
+vernier = 0.00192279
+vernier = 0.00256371
+vernier = 0.00128186
+Gmin = 2.12936e-08
+vernier = 0.00170914
+Gmin = 2.12141e-08
+vernier = 0.00227886
+vernier = 0.00113943
+vernier = 0.00151924
+Gmin = 2.11588e-08
+vernier = 0.00202565
+Gmin = 2.10626e-08
+vernier = 0.00270086
+vernier = 0.00135043
+vernier = 0.00180058
+Gmin = 2.09987e-08
+vernier = 0.00240077
+vernier = 0.00120038
+Gmin = 2.0939e-08
+vernier = 0.00160051
+vernier = 0.00213401
+vernier = 0.00106701
+Gmin = 2.08776e-08
+vernier = 0.00142268
+vernier = 0.0018969
+Gmin = 2.08066e-08
+vernier = 0.0025292
+vernier = 0.0012646
+Gmin = 2.07377e-08
+vernier = 0.00168613
+vernier = 0.00224818
+vernier = 0.00112409
+Gmin = 2.06722e-08
+vernier = 0.00149878
+Gmin = 2.06046e-08
+vernier = 0.00199838
+vernier = 0.0026645
+vernier = 0.00133225
+Gmin = 2.05284e-08
+vernier = 0.00177634
+Gmin = 2.04465e-08
+vernier = 0.00236845
+vernier = 0.00118422
+vernier = 0.00157896
+Gmin = 2.03921e-08
+vernier = 0.00210528
+vernier = 0.00105264
+Gmin = 2.03412e-08
+vernier = 0.00140352
+vernier = 0.00187136
+Gmin = 2.02605e-08
+vernier = 0.00249515
+vernier = 0.00124758
+vernier = 0.00166343
+Gmin = 2.02016e-08
+vernier = 0.00221791
+vernier = 0.00110896
+Gmin = 2.01429e-08
+vernier = 0.00147861
+vernier = 0.00197147
+vernier = 0.000985737
+Gmin = 2.00871e-08
+vernier = 0.00131432
+Gmin = 2.00295e-08
+vernier = 0.00175242
+vernier = 0.00233656
+vernier = 0.00116828
+Gmin = 1.99645e-08
+vernier = 0.00155771
+Gmin = 1.98947e-08
+vernier = 0.00207694
+vernier = 0.00103847
+vernier = 0.00138463
+Gmin = 1.98483e-08
+vernier = 0.00184617
+vernier = 0.00246156
+Gmin = 1.97607e-08
+vernier = 0.00328208
+Gmin = 1.96194e-08
+vernier = 0.0043761
+vernier = 0.0058348
+Gmin = 1.93901e-08
+vernier = 0.00777973
+vernier = 0.010373
+Gmin = 1.90324e-08
+vernier = 0.0138306
+Gmin = 1.84661e-08
+vernier = 0.0184408
+vernier = 0.0245878
+Gmin = 1.75754e-08
+vernier = 0.0327837
+vernier = 0.0437116
+Gmin = 1.62529e-08
+vernier = 0.0582821
+Gmin = 1.43192e-08
+vernier = 0.0777094
+vernier = 0.103613
+Gmin = 1.16461e-08
+vernier = 0.13815
+vernier = 0.069075
+Gmin = 9.90108e-09
+vernier = 0.0921
+vernier = 0.1228
+vernier = 0.0614
+Gmin = 8.37787e-09
+vernier = 0.0818666
+vernier = 0.109155
+Gmin = 6.89923e-09
+vernier = 0.145541
+Gmin = 5.0435e-09
+vernier = 0.194054
+vernier = 0.258739
+Gmin = 3.03461e-09
+vernier = 0.344985
+vernier = 0.45998
+Gmin = 1.37277e-09
+vernier = 0.613306
+Gmin = 3.90366e-10
+vernier = 0.817741
 vernier = 1
-Gmin = 5.69977e-11
-Gmin = 6.12008e-12
-Gmin = 6.57139e-13
+Gmin = 5.67661e-11
+Gmin = 6.09521e-12
+Gmin = 6.54468e-13
 Gmin = 0
 Gmin stepping succeeded in finding the operating point.
 
 Semiconductor Device Operating Points:
                         --- Diodes ---
-Name:    d:op6:1    d:op6:op1   d:op6:on1    d:op6:4     d:op6:5
-Model:   op6:dpd     op6:do      op6:do      op6:do      op6:do
-Id:      0.00e+00    2.54e-12    2.42e-12    2.69e-12    2.71e-12
-Vd:      0.00e+00    2.54e+00    2.41e+00    2.69e+00    2.71e+00
-Req:     1.00e-09    1.00e-12    1.00e-12    1.00e-12    1.00e-12
+Name:     dq1d        dq1s        dq2d        dq2s       d:op6:1
+Model:   rxswbv      rxswbv      rxswbv      rxswbv      op6:dpd
+Id:     -3.31e-13   -3.31e-13   -3.31e-13   -3.31e-13    0.00e+00
+Vd:     -3.30e-01   -3.30e-01   -3.30e-01   -3.30e-01    0.00e+00
+Req:     1.00e+12    1.00e+12    1.00e+12    1.00e+12    1.00e-09
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:    d:op6:2     d:op6:3    d:op6:oi    d:op5d:4    d:op5d:10
-Model:   op6:dg      op6:dg      op6:lim   op5d:dbiaz  op5d:dbia1
-Id:      1.00e-11    1.00e-11   -1.63e-05    1.75e-04   -1.48e-09
-Vd:      1.00e+01    1.00e+01   -1.63e-08    1.02e+00   -1.48e+00
-Req:     1.00e-12    1.00e-12    1.00e+03    1.00e-02    1.00e-09
+Name:   d:op6:op1   d:op6:on1    d:op6:4     d:op6:5     d:op6:2
+Model:   op6:do      op6:do      op6:do      op6:do      op6:dg
+Id:      2.53e-12    2.43e-12    2.69e-12    2.71e-12    1.00e-11
+Vd:      2.53e+00    2.43e+00    2.69e+00    2.71e+00    1.00e+01
+Req:     1.00e-12    1.00e-12    1.00e-12    1.00e-12    1.00e-12
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5d:11   d:op5d:6    d:op5d:12   d:op5d:13   d:op5d:1
-Model: op5d:dbia1  op5d:dlimn1  op5d:desd   op5d:desd   op5d:desd
-Id:     -1.48e-09    4.35e-11   -2.75e-14   -2.75e-14   -2.75e-14
-Vd:     -1.48e+00    4.35e-01   -2.50e+00   -2.50e+00   -2.50e+00
-Req:     1.00e-09    1.00e-10    1.00e-14    1.00e-14    1.00e-14
+Name:    d:op6:3    d:op6:oi      dop6a       dop6b       dop6c
+Model:   op6:dg      op6:lim    ada4807cl   ada4807cl   ada4807cl
+Id:      1.00e-11   -1.33e-05    0.00e+00    0.00e+00    0.00e+00
+Vd:      1.00e+01   -1.33e-08    7.68e-06   -1.41e-05    8.50e-06
+Req:     1.00e-12    1.00e+03    9.63e+11    9.63e+11    9.63e+11
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5d:2    d:op5d:14   d:op5d:15   d:op5d:16   d:op5d:3
-Model:  op5d:desd  op5d:dlimp1  op5d:din   op5d:dbia2  op5d:dbia2
-Id:     -2.75e-14    1.09e-09    6.37e-16    9.99e-09    9.99e-09
-Vd:     -2.50e+00    4.35e-01    6.37e-08    1.48e+00    1.48e+00
-Req:     1.00e-14    2.50e-09    1.00e-08    1.00e-06    1.00e-06
+Name:     dop6d     d:op5d:4    d:op5d:10   d:op5d:11   d:op5d:6
+Model:  ada4807cl  op5d:dbiaz  op5d:dbia1  op5d:dbia1  op5d:dlimn1
+Id:      0.00e+00    1.75e-04   -1.48e-09   -1.48e-09    4.35e-11
+Vd:     -2.10e-06    1.02e+00   -1.48e+00   -1.48e+00    4.35e-01
+Req:     9.63e+11    1.00e-02    1.00e-09    1.00e-09    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5d:18   d:op5d:19   d:op5d:20   d:op5a:4    d:op5a:10
-Model: op5d:dlimp2 op5d:dlimn2  op5d:dlim  op5a:dbiaz  op5a:dbia1
-Id:      4.35e-11    4.35e-11   -5.22e-11    1.75e-04   -1.48e-09
-Vd:      4.35e-01    4.35e-01   -5.22e-05    1.02e+00   -1.48e+00
-Req:     1.00e-10    1.00e-10    1.00e-06    1.00e-02    1.00e-09
+Name:   d:op5d:12   d:op5d:13   d:op5d:1    d:op5d:2    d:op5d:14
+Model:  op5d:desd   op5d:desd   op5d:desd   op5d:desd  op5d:dlimp1
+Id:     -2.75e-14   -2.75e-14   -2.75e-14   -2.75e-14    1.09e-09
+Vd:     -2.50e+00   -2.50e+00   -2.50e+00   -2.50e+00    4.35e-01
+Req:     1.00e-14    1.00e-14    1.00e-14    1.00e-14    2.50e-09
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5a:11   d:op5a:6    d:op5a:12   d:op5a:13   d:op5a:1
-Model: op5a:dbia1  op5a:dlimn1  op5a:desd   op5a:desd   op5a:desd
-Id:     -1.48e-09    4.35e-11   -2.75e-14   -2.75e-14   -2.75e-14
-Vd:     -1.48e+00    4.35e-01   -2.50e+00   -2.50e+00   -2.50e+00
-Req:     1.00e-09    1.00e-10    1.00e-14    1.00e-14    1.00e-14
+Name:   d:op5d:15   d:op5d:16   d:op5d:3    d:op5d:18   d:op5d:19
+Model:  op5d:din   op5d:dbia2  op5d:dbia2  op5d:dlimp2 op5d:dlimn2
+Id:      6.37e-16    9.99e-09    9.99e-09    4.35e-11    4.35e-11
+Vd:      6.37e-08    1.48e+00    1.48e+00    4.35e-01    4.35e-01
+Req:     1.00e-08    1.00e-06    1.00e-06    1.00e-10    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5a:2    d:op5a:14   d:op5a:15   d:op5a:16   d:op5a:3
-Model:  op5a:desd  op5a:dlimp1  op5a:din   op5a:dbia2  op5a:dbia2
-Id:     -2.75e-14    1.09e-09    6.32e-16    9.99e-09    9.99e-09
-Vd:     -2.50e+00    4.35e-01    6.32e-08    1.48e+00    1.48e+00
-Req:     1.00e-14    2.50e-09    1.00e-08    1.00e-06    1.00e-06
+Name:   d:op5d:20   d:op5a:4    d:op5a:10   d:op5a:11   d:op5a:6
+Model:  op5d:dlim  op5a:dbiaz  op5a:dbia1  op5a:dbia1  op5a:dlimn1
+Id:     -5.22e-11    1.75e-04   -1.48e-09   -1.48e-09    4.35e-11
+Vd:     -5.22e-05    1.02e+00   -1.48e+00   -1.48e+00    4.35e-01
+Req:     1.00e-06    1.00e-02    1.00e-09    1.00e-09    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5a:18   d:op5a:19   d:op5a:20   d:op5b:4    d:op5b:10
-Model: op5a:dlimp2 op5a:dlimn2  op5a:dlim  op5b:dbiaz  op5b:dbia1
-Id:      4.35e-11    4.35e-11   -5.22e-11    1.75e-04   -1.48e-09
-Vd:      4.35e-01    4.35e-01   -5.22e-05    1.02e+00   -1.48e+00
-Req:     1.00e-10    1.00e-10    1.00e-06    1.00e-02    1.00e-09
+Name:   d:op5a:12   d:op5a:13   d:op5a:1    d:op5a:2    d:op5a:14
+Model:  op5a:desd   op5a:desd   op5a:desd   op5a:desd  op5a:dlimp1
+Id:     -2.75e-14   -2.75e-14   -2.75e-14   -2.75e-14    1.09e-09
+Vd:     -2.50e+00   -2.50e+00   -2.50e+00   -2.50e+00    4.35e-01
+Req:     1.00e-14    1.00e-14    1.00e-14    1.00e-14    2.50e-09
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5b:11   d:op5b:6    d:op5b:12   d:op5b:13   d:op5b:1
-Model: op5b:dbia1  op5b:dlimn1  op5b:desd   op5b:desd   op5b:desd
-Id:     -1.48e-09    4.35e-11   -2.75e-14   -2.75e-14   -2.75e-14
-Vd:     -1.48e+00    4.35e-01   -2.50e+00   -2.50e+00   -2.50e+00
-Req:     1.00e-09    1.00e-10    1.00e-14    1.00e-14    1.00e-14
+Name:   d:op5a:15   d:op5a:16   d:op5a:3    d:op5a:18   d:op5a:19
+Model:  op5a:din   op5a:dbia2  op5a:dbia2  op5a:dlimp2 op5a:dlimn2
+Id:      6.32e-16    9.99e-09    9.99e-09    4.35e-11    4.35e-11
+Vd:      6.32e-08    1.48e+00    1.48e+00    4.35e-01    4.35e-01
+Req:     1.00e-08    1.00e-06    1.00e-06    1.00e-10    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5b:2    d:op5b:14   d:op5b:15   d:op5b:16   d:op5b:3
-Model:  op5b:desd  op5b:dlimp1  op5b:din   op5b:dbia2  op5b:dbia2
-Id:     -2.75e-14    1.09e-09    6.37e-16    9.99e-09    9.99e-09
-Vd:     -2.50e+00    4.35e-01    6.37e-08    1.48e+00    1.48e+00
-Req:     1.00e-14    2.50e-09    1.00e-08    1.00e-06    1.00e-06
+Name:   d:op5a:20   d:op5b:4    d:op5b:10   d:op5b:11   d:op5b:6
+Model:  op5a:dlim  op5b:dbiaz  op5b:dbia1  op5b:dbia1  op5b:dlimn1
+Id:     -5.22e-11    1.75e-04   -1.48e-09   -1.48e-09    4.35e-11
+Vd:     -5.22e-05    1.02e+00   -1.48e+00   -1.48e+00    4.35e-01
+Req:     1.00e-06    1.00e-02    1.00e-09    1.00e-09    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5b:18   d:op5b:19   d:op5b:20   d:op5c:4    d:op5c:10
-Model: op5b:dlimp2 op5b:dlimn2  op5b:dlim  op5c:dbiaz  op5c:dbia1
-Id:      4.35e-11    4.35e-11   -5.22e-11    1.75e-04   -1.48e-09
-Vd:      4.35e-01    4.35e-01   -5.22e-05    1.02e+00   -1.48e+00
-Req:     1.00e-10    1.00e-10    1.00e-06    1.00e-02    1.00e-09
+Name:   d:op5b:12   d:op5b:13   d:op5b:1    d:op5b:2    d:op5b:14
+Model:  op5b:desd   op5b:desd   op5b:desd   op5b:desd  op5b:dlimp1
+Id:     -2.75e-14   -2.75e-14   -2.75e-14   -2.75e-14    1.09e-09
+Vd:     -2.50e+00   -2.50e+00   -2.50e+00   -2.50e+00    4.35e-01
+Req:     1.00e-14    1.00e-14    1.00e-14    1.00e-14    2.50e-09
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5c:11   d:op5c:6    d:op5c:12   d:op5c:13   d:op5c:1
-Model: op5c:dbia1  op5c:dlimn1  op5c:desd   op5c:desd   op5c:desd
-Id:     -1.48e-09    4.35e-11   -2.75e-14   -2.75e-14   -2.75e-14
-Vd:     -1.48e+00    4.35e-01   -2.50e+00   -2.50e+00   -2.50e+00
-Req:     1.00e-09    1.00e-10    1.00e-14    1.00e-14    1.00e-14
+Name:   d:op5b:15   d:op5b:16   d:op5b:3    d:op5b:18   d:op5b:19
+Model:  op5b:din   op5b:dbia2  op5b:dbia2  op5b:dlimp2 op5b:dlimn2
+Id:      6.37e-16    9.99e-09    9.99e-09    4.35e-11    4.35e-11
+Vd:      6.37e-08    1.48e+00    1.48e+00    4.35e-01    4.35e-01
+Req:     1.00e-08    1.00e-06    1.00e-06    1.00e-10    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5c:2    d:op5c:14   d:op5c:15   d:op5c:16   d:op5c:3
-Model:  op5c:desd  op5c:dlimp1  op5c:din   op5c:dbia2  op5c:dbia2
-Id:     -2.75e-14    1.09e-09    6.37e-16    9.99e-09    9.99e-09
-Vd:     -2.50e+00    4.35e-01    6.37e-08    1.48e+00    1.48e+00
-Req:     1.00e-14    2.50e-09    1.00e-08    1.00e-06    1.00e-06
+Name:   d:op5b:20   d:op5c:4    d:op5c:10   d:op5c:11   d:op5c:6
+Model:  op5b:dlim  op5c:dbiaz  op5c:dbia1  op5c:dbia1  op5c:dlimn1
+Id:     -5.22e-11    1.75e-04   -1.48e-09   -1.48e-09    4.35e-11
+Vd:     -5.22e-05    1.02e+00   -1.48e+00   -1.48e+00    4.35e-01
+Req:     1.00e-06    1.00e-02    1.00e-09    1.00e-09    1.00e-10
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op5c:18   d:op5c:19   d:op5c:20   d:op7:33    d:op7:34
-Model: op5c:dlimp2 op5c:dlimn2  op5c:dlim    op7:dd      op7:dd
-Id:      4.35e-11    4.35e-11   -5.22e-11   -2.51e-12   -2.51e-12
-Vd:      4.35e-01    4.35e-01   -5.22e-05   -2.50e+00   -2.50e+00
-Req:     1.00e-10    1.00e-10    1.00e-06    1.00e+12    1.00e+12
+Name:   d:op5c:12   d:op5c:13   d:op5c:1    d:op5c:2    d:op5c:14
+Model:  op5c:desd   op5c:desd   op5c:desd   op5c:desd  op5c:dlimp1
+Id:     -2.75e-14   -2.75e-14   -2.75e-14   -2.75e-14    1.09e-09
+Vd:     -2.50e+00   -2.50e+00   -2.50e+00   -2.50e+00    4.35e-01
+Req:     1.00e-14    1.00e-14    1.00e-14    1.00e-14    2.50e-09
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op7:39    d:op7:40    d:op7:41    d:op7:42    d:op7:43
+Name:   d:op5c:15   d:op5c:16   d:op5c:3    d:op5c:18   d:op5c:19
+Model:  op5c:din   op5c:dbia2  op5c:dbia2  op5c:dlimp2 op5c:dlimn2
+Id:      6.37e-16    9.99e-09    9.99e-09    4.35e-11    4.35e-11
+Vd:      6.37e-08    1.48e+00    1.48e+00    4.35e-01    4.35e-01
+Req:     1.00e-08    1.00e-06    1.00e-06    1.00e-10    1.00e-10
+CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
+
+Name:   d:op5c:20   d:op7:33    d:op7:34    d:op7:39    d:op7:40
+Model:  op5c:dlim    op7:dd      op7:dd      op7:dd      op7:dd
+Id:     -5.22e-11   -2.51e-12   -2.51e-12   -2.51e-12   -2.51e-12
+Vd:     -5.22e-05   -2.50e+00   -2.50e+00   -2.50e+00   -2.50e+00
+Req:     1.00e-06    1.00e+12    1.00e+12    1.00e+12    1.00e+12
+CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
+
+Name:   d:op7:41    d:op7:42    d:op7:43    d:op7:44    d:op7:46
 Model:   op7:dd      op7:dd      op7:dd      op7:dd      op7:dd
-Id:     -2.51e-12   -2.51e-12    6.91e-13    6.98e-13    1.21e-06
-Vd:     -2.50e+00   -2.50e+00    1.06e-01    1.06e-01    4.81e-01
-Req:     1.00e+12    1.00e+12    4.16e+10    4.12e+10    2.13e+04
+Id:      6.91e-13    6.91e-13    1.21e-06    1.21e-06    1.00e-03
+Vd:      1.06e-01    1.06e-01    4.81e-01    4.81e-01    6.55e-01
+Req:     4.16e+10    4.16e+10    2.13e+04    2.14e+04    2.59e+01
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
 
-Name:   d:op7:44    d:op7:46    d:op7:47    d:op7:35    d:op7:36
-Model:   op7:dd      op7:dd      op7:dd      op7:din     op7:din
-Id:      1.21e-06    1.00e-03   -7.31e-11    1.00e-04    1.00e-04
-Vd:      4.81e-01    6.55e-01   -7.31e+01    5.96e-01    5.96e-01
-Req:     2.14e+04    2.59e+01    1.00e+12    2.59e+02    2.59e+02
+Name:   d:op7:47    d:op7:35    d:op7:36    d:op7:37    d:op7:38
+Model:   op7:dd      op7:din     op7:din     op7:dvn     op7:dvn
+Id:     -7.31e-11    1.00e-04    1.00e-04    1.00e-04    1.00e-04
+Vd:     -7.31e+01    5.96e-01    5.96e-01    7.15e-01    7.15e-01
+Req:     1.00e+12    2.59e+02    2.59e+02    2.59e+02    2.59e+02
 CAP:     0.00e+00    0.00e+00    0.00e+00    0.00e+00    0.00e+00
-
-Name:   d:op7:37    d:op7:38
-Model:   op7:dvn     op7:dvn
-Id:      1.00e-04    1.00e-04
-Vd:      7.15e-01    7.15e-01
-Req:     2.59e+02    2.59e+02
-CAP:     0.00e+00    0.00e+00
 
                         --- Bipolar Transistors ---
 Name:    q:op7:23    q:op7:24
 Model:    op7:qnl     op7:qpl
-Ib:      -6.85e-13    6.84e-13
+Ib:      -6.85e-13    6.85e-13
 Ic:       6.91e-13   -6.91e-13
 Vbe:      6.21e-03   -6.21e-03
-Vbc:     -6.91e-01    6.90e-01
+Vbc:     -6.91e-01    6.91e-01
 Vce:      6.97e-01   -6.97e-01
 BetaDC:  -1.01e+00   -1.01e+00
 Gm:       4.92e-15    4.92e-15
 Rpi:      1.00e+12    1.00e+12
 Rx:       0.00e+00    0.00e+00
-Ro:       1.03e+26    1.01e+26
+Ro:       1.03e+26    1.03e+26
 Cbe:      0.00e+00    0.00e+00
 Cbc:      0.00e+00    0.00e+00
 Cjs:      0.00e+00    0.00e+00
@@ -220,11 +446,11 @@ Ft:       0.00e+00    0.00e+00
 
                         --- JFET Transistors ---
 Name:      jq3         jq1         jq2         jq4       j:op7:9
-Model:  mmbfj270    mmbfj108    mmbfj108     lsk170b     op7:ji
-Id:      2.37e-03    1.34e-11    4.93e-12    8.04e-04    2.50e-12
+Model:  mmbfj270      rxswj       rxswj      lsk170b     op7:ji
+Id:      2.37e-03    1.37e-11    4.63e-12    8.04e-04    2.50e-12
 Vgs:     3.30e-01   -3.30e-01   -3.30e-01   -3.78e-01   -2.50e+00
-Vds:     3.30e-01    5.36e-11   -1.41e-11    3.82e+00    0.00e+00
-Gm:     -2.74e-03    1.61e-12   -4.24e-13    1.02e-02    0.00e+00
+Vds:     3.30e-01    5.62e-11   -1.66e-11    3.82e+00    0.00e+00
+Gm:     -2.74e-03    1.69e-12   -4.98e-13    1.02e-02    0.00e+00
 Gds:     8.69e-03    1.67e-01    1.67e-01    1.49e-05    0.00e+00
 Cgs:     1.39e-11    4.22e-11    4.22e-11    2.33e-11    0.00e+00
 Cgd:     1.08e-11    4.22e-11    4.22e-11    1.07e-11    0.00e+00
@@ -310,27 +536,26 @@ Operating Bias Point Solution:
 V(+5v_rx)                        5   voltage
 V(+2v5_rx)                     2.5   voltage
 V(-24v_tx)                     -24   voltage
-V(hys)                -5.36086e-11   voltage
-V(hy_b)               -5.36086e-11   voltage
-V(hpz)                -3.30373e-06   voltage
-V(hpz1)               -3.30373e-06   voltage
-V(hy_a)               -3.30373e-06   voltage
-V(amp_b_tx)           -2.14435e-26   voltage
-V(amp_a_tx)           -1.32149e-21   voltage
+V(hy_a)               -3.55202e-06   voltage
+V(hy_b)               -5.62539e-11   voltage
+V(amp_b_tx)           -2.25016e-26   voltage
+V(amp_a_tx)           -1.42081e-21   voltage
 V(rx_off_sw)                     0   voltage
 V(q3s)                   -0.329735   voltage
 V(q2g)                   -0.329735   voltage
 V(q1g)                   -0.329735   voltage
-V(hy_b_rx)            -1.34052e-14   voltage
-V(hy_a_rx)            -3.30374e-06   voltage
+V(hy_b_rx)            -1.40667e-14   voltage
+V(hy_a_rx)            -3.55203e-06   voltage
 V(pre_a)                   4.19563   voltage
-V(q4s)                    0.378053   voltage
+V(q4s)                    0.378052   voltage
 V(op6+)                      2.512   voltage
 V(op6-)                    2.51201   voltage
-V(amp_1)                   2.44421   voltage
-V(c57p2)                   2.50101   voltage
-V(c58p1)                   2.50101   voltage
-V(c59p1)                   2.45011   voltage
+V(amp_1)                   2.45521   voltage
+V(op6ca)                   2.51199   voltage
+V(op6cb)                     2.512   voltage
+V(c57p2)                   2.51201   voltage
+V(c58p1)                   2.51201   voltage
+V(c59p1)                   2.45994   voltage
 V(op5d-)                       2.5   voltage
 V(bp1)                     2.49999   voltage
 V(c63p1)                   2.49999   voltage
@@ -349,15 +574,17 @@ V(pot2_w)                      2.5   voltage
 V(pot2_a)                      2.5   voltage
 V(pot2_b)                      2.5   voltage
 V(adcin)                       2.5   voltage
-I(Epz)                 2.64294e-26   device_current
-I(Cpz)                 2.64294e-26   device_current
-I(C53)                 8.31716e-19   device_current
+V(hys)                -5.62539e-11   voltage
+V(hpz)                -3.55202e-06   voltage
+V(hpz1)               -3.55202e-06   voltage
+I(Epz)                 2.84157e-26   device_current
+I(C53)                 8.31715e-19   device_current
 I(C54)                 1.14487e-20   device_current
 I(C55)                     2.5e-19   device_current
-I(C57)                -3.86236e-25   device_current
-I(C58)                 2.50101e-19   device_current
-I(C60)                -2.54456e-22   device_current
-I(C59)                -2.54386e-22   device_current
+I(C57)                -3.86222e-25   device_current
+I(C58)                 2.51201e-19   device_current
+I(C60)                -2.04287e-22   device_current
+I(C59)                -2.04217e-22   device_current
 I(C64)                -3.14441e-26   device_current
 I(C63)                 1.96644e-25   device_current
 I(C70)                 -1.1388e-25   device_current
@@ -367,35 +594,44 @@ I(C66)                 6.00109e-26   device_current
 I(C65)                -1.40823e-25   device_current
 I(C72)                 3.80623e-29   device_current
 I(C77)                 8.25001e-21   device_current
+I(Cpz)                 2.84157e-26   device_current
+I(Dq1d)               -3.30735e-13   device_current
+I(Dq1s)               -3.30735e-13   device_current
+I(Dq2d)               -3.30731e-13   device_current
+I(Dq2s)               -3.30731e-13   device_current
+I(Dop6a)                         0   device_current
+I(Dop6b)                         0   device_current
+I(Dop6c)                         0   device_current
+I(Dop6d)                         0   device_current
 Id(Jq3)                 0.00236703   device_current
 Ig(Jq3)                5.78591e-12   device_current
 Is(Jq3)                -0.00236703   device_current
-Id(Jq1)                1.34052e-11   device_current
+Id(Jq1)                1.37359e-11   device_current
 Ig(Jq1)               -1.34054e-11   device_current
-Is(Jq1)                1.34205e-16   device_current
-Id(Jq2)                4.93423e-12   device_current
+Is(Jq1)               -3.30595e-13   device_current
+Id(Jq2)                4.62832e-12   device_current
 Ig(Jq2)               -1.34053e-11   device_current
-Is(Jq2)                8.47111e-12   device_current
+Is(Jq2)                  8.777e-12   device_current
 Id(Jq4)                0.000804367   device_current
 Ig(Jq4)               -4.60385e-12   device_current
 Is(Jq4)               -0.000804367   device_current
-I(R28)                 -8.4711e-12   device_current
-I(R29)                -1.37458e-16   device_current
-I(Rtxa)               -1.32149e-30   device_current
-I(Rtxb)               -2.14435e-35   device_current
+I(R28)                -9.10774e-12   device_current
+I(R29)                -1.44241e-16   device_current
+I(Rtxa)               -1.42081e-30   device_current
+I(Rtxb)               -2.25016e-35   device_current
 I(R33)                 -0.00236703   device_current
-I(R31)                 1.34053e-11   device_current
-I(R32)                -1.34054e-11   device_current
-I(R55)                -1.34052e-11   device_current
-I(R54)                -3.30374e-13   device_current
+I(R31)                 1.40668e-11   device_current
+I(R32)                -1.40668e-11   device_current
+I(R55)                -1.40667e-11   device_current
+I(R54)                -3.55203e-13   device_current
 I(R52)                 0.000804367   device_current
 I(R53)                 0.000804367   device_current
-I(R56)                -1.20005e-06   device_current
-I(R57)                  1.2085e-06   device_current
-I(R58)                 -1.2085e-06   device_current
+I(R56)                -1.20006e-06   device_current
+I(R57)                 1.20845e-06   device_current
+I(R58)                -1.20845e-06   device_current
 I(R59)                           0   device_current
-I(R60)                -1.51192e-05   device_current
-I(R61)                -1.51192e-05   device_current
+I(R60)                -1.21383e-05   device_current
+I(R61)                -1.21383e-05   device_current
 I(R62)                -1.14675e-08   device_current
 I(R63)                -7.59596e-09   device_current
 I(R64)                -7.59596e-09   device_current
@@ -413,25 +649,25 @@ I(Rpaw)               -1.45359e-10   device_current
 I(Rpwb)               -1.44958e-10   device_current
 I(R75)                 1.44958e-10   device_current
 I(R76)                           0   device_current
-I(V5rx)                 -0.0100657   device_current
-I(V2v5)               -1.39545e-05   device_current
+I(V5rx)                 -0.0100686   device_current
+I(V2v5)               -1.09736e-05   device_current
 I(Vn24)                 0.00236703   device_current
-I(Vhyd)               -2.64294e-26   device_current
-I(Vpz)                 2.64294e-26   device_current
 I(Vrxoff)             -5.78591e-12   device_current
-Ix(sw3a:A)             1.07217e-35   subckt_current
-Ix(sw3a:B)            -1.88702e-33   subckt_current
-Ix(sw3b:A)             1.07217e-35   subckt_current
-Ix(sw3b:B)            -1.88702e-33   subckt_current
-Ix(sw3c:A)             6.60746e-31   subckt_current
-Ix(sw3c:B)            -1.16291e-28   subckt_current
-Ix(sw3d:A)             6.60746e-31   subckt_current
-Ix(sw3d:B)            -1.16291e-28   subckt_current
+I(Vhyd)               -2.62984e-26   device_current
+I(Vpz)                 2.84157e-26   device_current
+Ix(sw3a:A)             1.12508e-35   subckt_current
+Ix(sw3a:B)            -1.98014e-33   subckt_current
+Ix(sw3b:A)             1.12508e-35   subckt_current
+Ix(sw3b:B)            -1.98014e-33   subckt_current
+Ix(sw3c:A)             7.10403e-31   subckt_current
+Ix(sw3c:B)            -1.25031e-28   subckt_current
+Ix(sw3d:A)             7.10403e-31   subckt_current
+Ix(sw3d:B)            -1.25031e-28   subckt_current
 Ix(op6:1)             -1.19993e-06   subckt_current
 Ix(op6:2)             -1.20837e-06   subckt_current
-Ix(op6:3)              0.000983678   subckt_current
-Ix(op6:4)             -0.000983675   subckt_current
-Ix(op6:5)              1.63277e-05   subckt_current
+Ix(op6:3)              0.000986659   subckt_current
+Ix(op6:4)             -0.000986656   subckt_current
+Ix(op6:5)              1.33468e-05   subckt_current
 Ix(op6:6)                   -3e-09   subckt_current
 Ix(op5d:1)            -1.14675e-08   subckt_current
 Ix(op5d:2)            -1.14675e-08   subckt_current
@@ -454,10 +690,10 @@ Ix(op5c:3)             0.000902432   subckt_current
 Ix(op5c:4)            -0.000902421   subckt_current
 Ix(op5c:5)             1.14675e-08   subckt_current
 Ix(op7:3)             -4.01378e-13   subckt_current
-Ix(op7:4)             -4.01676e-13   subckt_current
+Ix(op7:4)             -4.01674e-13   subckt_current
 Ix(op7:5)                0.0046679   subckt_current
 Ix(op7:2)              -0.00466788   subckt_current
 Ix(op7:1)             -1.44774e-10   subckt_current
 
-Total elapsed time: 0.103 seconds.
+Total elapsed time: 0.389 seconds.
 

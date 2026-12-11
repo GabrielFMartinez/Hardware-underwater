@@ -1,0 +1,180 @@
+LTspice 17.2.4 for MacOS
+Circuit: * RX noise with R57 = 9.1k (before rework fix 7
+Start Time: Tue Nov 17 14:45:12 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op7:61": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:62": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:63": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op7:68": Length shorter than recommended for a level 1 MOSFET.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+vernier = 0.5
+vernier = 0.25
+Gmin = 5.12851e-08
+vernier = 0.333333
+vernier = 0.444444
+Gmin = 2.38053e-08
+vernier = 0.222222
+vernier = 0.111111
+vernier = 0.0555555
+vernier = 0.0277778
+Gmin = 2.57294e-08
+vernier = 0.0138889
+vernier = 0.0185185
+Gmin = 2.4882e-08
+vernier = 0.0246913
+Gmin = 2.35411e-08
+vernier = 0.0329218
+vernier = 0.0438957
+Gmin = 2.1454e-08
+vernier = 0.0585276
+vernier = 0.0780367
+Gmin = 1.85095e-08
+vernier = 0.104049
+Gmin = 1.46864e-08
+vernier = 0.138732
+vernier = 0.184976
+Gmin = 9.9894e-09
+vernier = 0.246634
+vernier = 0.328846
+Gmin = 5.44176e-09
+vernier = 0.438461
+Gmin = 2.12548e-09
+vernier = 0.584614
+vernier = 0.779486
+Gmin = 4.59955e-10
+vernier = 1
+Gmin = 5.40497e-11
+Gmin = 5.80354e-12
+Gmin = 6.2315e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+.step raw=25 swcase=0 r57v=9100
+
+
+
+.step raw=100 swcase=0 r57v=9100
+
+
+
+.step raw=300 swcase=0 r57v=9100
+
+
+
+.step raw=800 swcase=0 r57v=9100
+
+
+
+.step raw=2000 swcase=0 r57v=9100
+
+
+
+.step raw=5000 swcase=0 r57v=9100
+
+
+
+.step raw=9900 swcase=0 r57v=9100
+
+
+
+.step raw=25 swcase=3 r57v=9100
+
+
+
+.step raw=100 swcase=3 r57v=9100
+
+
+
+.step raw=300 swcase=3 r57v=9100
+
+
+
+.step raw=800 swcase=3 r57v=9100
+
+
+
+.step raw=2000 swcase=3 r57v=9100
+
+
+
+.step raw=5000 swcase=3 r57v=9100
+
+
+
+.step raw=9900 swcase=3 r57v=9100
+
+
+
+.step raw=25 swcase=0 r57v=0.001
+
+
+
+.step raw=100 swcase=0 r57v=0.001
+
+
+
+.step raw=300 swcase=0 r57v=0.001
+
+
+
+.step raw=800 swcase=0 r57v=0.001
+
+
+
+.step raw=2000 swcase=0 r57v=0.001
+
+
+
+.step raw=5000 swcase=0 r57v=0.001
+
+
+
+.step raw=9900 swcase=0 r57v=0.001
+
+
+
+.step raw=25 swcase=3 r57v=0.001
+
+
+
+.step raw=100 swcase=3 r57v=0.001
+
+
+
+.step raw=300 swcase=3 r57v=0.001
+
+
+
+.step raw=800 swcase=3 r57v=0.001
+
+
+
+.step raw=2000 swcase=3 r57v=0.001
+
+
+
+.step raw=5000 swcase=3 r57v=0.001
+tnom = 27
+temp = 27
+method = modified trap
+.step raw=9900 swcase=3 r57v=0.001
+Total elapsed time: 7.422 seconds.
+

@@ -1,0 +1,5 @@
+r57,raw,settle_ms_4lsb,settle_ms_1pctFS
+kept,25,0.5913,0.1798
+shorted,25,0.2674,0.2208
+kept,5000,0.1383,0.0928
+shorted,5000,0.1942,0.1493

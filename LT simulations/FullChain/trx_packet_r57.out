@@ -1,0 +1,355 @@
+LTspice 17.2.4 for MacOS
+Circuit: * R57 = 9.1k (before fix 7) vs 1m (fix 7) over one 70 Vpp TX packet (README "RX noise"). The ADA4807 differential input
+Start Time: Tue Nov 17 14:45:39 2026
+solver = Normal
+Maximum thread count: 1
+
+
+
+Instance "m:op3:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op3:66": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:4": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:5": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:19": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:23": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:57": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:67": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:68": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:41": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:42": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:43": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:44": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:45": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:46": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:58": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:59": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:64": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:65": Width narrower than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Length shorter than recommended for a level 1 MOSFET.
+Instance "m:op4:66": Width narrower than recommended for a level 1 MOSFET.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+vernier = 0.5
+Gmin = 1.86414
+vernier = 0.25
+vernier = 0.125
+vernier = 0.0625
+vernier = 0.03125
+Gmin = 1.94331
+vernier = 0.015625
+vernier = 0.0078125
+vernier = 0.00390625
+vernier = 0.00195312
+Gmin = 1.94612
+vernier = 0.000976562
+vernier = 0.000488281
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+.step r57v=0.001 swcase=3
+Heightened Def Con from 5.23437e-13 to 2.12552e-09
+Heightened Def Con from 2.23587e-09 to 2.23636e-09
+Heightened Def Con from 2.23697e-09 to 3.36197e-09
+Heightened Def Con from 3.64715e-09 to 4.77215e-09
+Heightened Def Con from 4.949e-09 to 5.20095e-09
+Heightened Def Con from 5.20584e-09 to 5.45584e-09
+Heightened Def Con from 5.58116e-09 to 6.70616e-09
+Heightened Def Con from 6.73869e-09 to 6.87932e-09
+Heightened Def Con from 6.92011e-09 to 7.17011e-09
+Heightened Def Con from 7.20234e-09 +to 9.20454e-09
+Heightened Def Con from 9.20535e-09 to 9.45535e-09
+Heightened Def Con from 9.81396e-09 to 9.83154e-09
+Heightened Def Con from 9.83156e-09 to 1.02066e-08
+Heightened Def Con from 1.02106e-08 to 1.03356e-08
+Heightened Def Con from 1.03361e-08 to 1.23517e-08
+Heightened Def Con from 1.24252e-08 to 1.54252e-08
+Heightened Def Con from 2.10334e-08 to 2.21584e-08
+Heightened Def Con from 2.22551e-08 to 2.33801e-08
+Heightened Def Con from 2.36384e-08 to 2.37636e-08
+Heightened Def Con from 2.37651e-08 to 2.40151e-08
+Heightened Def Con from 2.40156e-08 to 2.40332e-08
+Heightened Def Con from 2.40332e-08 +to 2.40332e-08
+Heightened Def Con from 2.40332e-08 to 2.41584e-08
+Heightened Def Con from 2.41589e-08 to 2.41611e-08
+Heightened Def Con from 2.41626e-08 to 2.43032e-08
+Heightened Def Con from 2.45094e-08 to 2.75094e-08
+Heightened Def Con from 3.35376e-08 to 3.46626e-08
+Heightened Def Con from 3.4764e-08 to 3.5889e-08
+Heightened Def Con from 3.6776e-08 to 3.69166e-08
+Heightened Def Con from 3.69166e-08 to 3.89166e-08
+Heightened Def Con from 4.17039e-08 to 4.17039e-08
+Heightened Def Con from 4.1704e-08 to 4.2829e-08
+Heightened Def Con from 4.31479e-08 to 4.32885e-08
+Heightened Def Con from 4.33198e-08 to 4.44448e-08
+Heightened Def Con from 4.46493e-08 to 4.66493e-08
+Heightened Def Con from 4.66657e-08 to 4.86657e-08
+Heightened Def Con from 4.88051e-08 to 4.98207e-08
+Heightened Def Con from 4.9852e-08 to 4.98522e-08
+Heightened Def Con from 4.98522e-08 to 5.18522e-08
+Heightened Def Con from 5.18541e-08 +to 5.18697e-08
+Heightened Def Con from 5.18697e-08 +to 5.18697e-08
+Heightened Def Con from 5.18697e-08 to 5.21197e-08
+Heightened Def Con from 5.21334e-08 to 5.21334e-08
+Heightened Def Con from 5.21337e-08 to 5.23837e-08
+Heightened Def Con from 5.26405e-08 to 5.26562e-08
+Heightened Def Con from 5.26773e-08 to 5.26793e-08
+Heightened Def Con from 5.26833e-08 to 5.46833e-08
+Heightened Def Con from 5.46845e-08 +to 5.46845e-08
+Heightened Def Con from 5.46845e-08 to 5.58095e-08
+Heightened Def Con from 5.72324e-08 to 5.72343e-08
+Heightened Def Con from 5.72343e-08 to 5.72656e-08
+Heightened Def Con from 5.74985e-08 to 5.85141e-08
+Heightened Def Con from 5.85182e-08 to 5.96432e-08
+Heightened Def Con from 6.37858e-08 to 6.37861e-08
+Heightened Def Con from 6.37904e-08 to 6.39154e-08
+Heightened Def Con from 6.39154e-08 to 6.49311e-08
+Heightened Def Con from 6.49701e-08 to 6.60951e-08
+Heightened Def Con from 6.63451e-08 to 6.74701e-08
+Heightened Def Con from 6.74701e-08 to 6.94701e-08
+Heightened Def Con from 6.94929e-08 to 6.94931e-08
+Heightened Def Con from 6.94934e-08 to 7.0509e-08
+Heightened Def Con from 7.05174e-08 +to 7.0533e-08
+Heightened Def Con from 7.05331e-08 to 7.05643e-08
+Heightened Def Con from 7.05644e-08 to 7.05819e-08
+Heightened Def Con from 7.0582e-08 to 7.05859e-08
+Heightened Def Con from 7.0591e-08 to 7.06223e-08
+Heightened Def Con from 7.0841e-08 to 7.1091e-08
+Heightened Def Con from 7.1091e-08 to 7.2216e-08
+Heightened Def Con from 7.3197e-08 to 7.42126e-08
+Heightened Def Con from 7.42175e-08 to 7.62175e-08
+Heightened Def Con from 7.99369e-08 to 8.09525e-08
+Heightened Def Con from 8.09611e-08 to 8.29611e-08
+Heightened Def Con from 8.67403e-08 to 8.67715e-08
+Heightened Def Con from 8.68711e-08 to 8.68714e-08
+Heightened Def Con from 8.68721e-08 to 8.6876e-08
+Heightened Def Con from 8.68799e-08 to 8.88799e-08
+Heightened Def Con from 9.29973e-08 to 9.31379e-08
+Heightened Def Con from 9.31516e-08 to 9.51516e-08
+Heightened Def Con from 9.52921e-08 to 9.62923e-08
+Heightened Def Con from 9.62923e-08 to 9.65423e-08
+Heightened Def Con from 9.67923e-08 to 9.67945e-08
+Heightened Def Con from 9.67951e-08 to 9.68263e-08
+Heightened Def Con from 9.6832e-08 to 9.7834e-08
+Heightened Def Con from 9.78342e-08 to 9.89592e-08
+Heightened Def Con from 9.89909e-08 to 1.00116e-07
+Heightened Def Con from 1.0012e-07 to 1.0037e-07
+Heightened Def Con from 1.01155e-07 to 1.01405e-07
+Heightened Def Con from 1.01409e-07 to 1.02534e-07
+Heightened Def Con from 1.02848e-07 to 1.02848e-07
+Heightened Def Con from 1.02848e-07 to 1.03098e-07
+Heightened Def Con from 1.03322e-07 to 1.05322e-07
+Heightened Def Con from 1.06471e-07 +to 1.07598e-07
+Heightened Def Con from 1.07848e-07 to 1.07849e-07
+Heightened Def Con from 1.08139e-07 to 1.10139e-07
+Heightened Def Con from 1.1929e-07 to 1.20415e-07
+Heightened Def Con from 1.20728e-07 to 1.22728e-07
+Heightened Def Con from 1.22728e-07 to 1.22759e-07
+Heightened Def Con from 1.22983e-07 to 1.23233e-07
+Heightened Def Con from 1.23989e-07 to 1.25989e-07
+Heightened Def Con from 1.27064e-07 to 1.27064e-07
+Heightened Def Con from 1.27064e-07 to 1.27066e-07
+Heightened Def Con from 1.27067e-07 to 1.28067e-07
+Heightened Def Con from 1.28067e-07 to 1.31067e-07
+Heightened Def Con from 1.31818e-07 to 1.33818e-07
+Heightened Def Con from 1.3382e-07 to 1.3682e-07
+Heightened Def Con from 1.36876e-07 to 1.37892e-07
+Heightened Def Con from 1.38693e-07 to 1.38834e-07
+Heightened Def Con from 1.38835e-07 +to 1.40085e-07
+Heightened Def Con from 1.40089e-07 to 1.42105e-07
+Heightened Def Con from 1.42109e-07 to 1.44111e-07
+Heightened Def Con from 1.44112e-07 to 1.44112e-07
+Heightened Def Con from 1.44112e-07 to 1.46237e-07
+Heightened Def Con from 1.46285e-07 to 1.46317e-07
+Heightened Def Con from 1.46358e-07 to 1.47483e-07
+Heightened Def Con from 1.48066e-07 to 1.48083e-07
+Heightened Def Con from 1.48085e-07 to 1.48335e-07
+Heightened Def Con from 1.49568e-07 to 1.49818e-07
+Heightened Def Con from 1.49818e-07 to 1.50068e-07
+Heightened Def Con from 1.50132e-07 to 1.52257e-07
+Heightened Def Con from 1.52258e-07 to 1.52383e-07
+Heightened Def Con from 1.52383e-07 to 1.53385e-07
+Heightened Def Con from 1.53386e-07 to 1.53513e-07
+Heightened Def Con from 1.53513e-07 +to 1.56513e-07
+Heightened Def Con from 1.62085e-07 to 1.64101e-07
+Heightened Def Con from 1.64579e-07 to 1.65704e-07
+Heightened Def Con from 1.67442e-07 to 1.67442e-07
+Heightened Def Con from 1.67445e-07 to 1.69445e-07
+Heightened Def Con from 1.70427e-07 to 1.72427e-07
+Heightened Def Con from 1.72622e-07 to 1.73747e-07
+
+
+
+.step r57v=9100 swcase=3
+
+
+
+.step r57v=0.001 swcase=5
+tnom = 27
+temp = 27
+method = modified trap
+.step r57v=9100 swcase=5
+
+
+Measurement: op6p_min
+  step	MIN(v(op6+))	FROM	TO
+     1	-0.927277	0.003	0.012
+     2	-1.04191	0.003	0.012
+     3	-0.928163	0.003	0.012
+     4	-1.04318	0.003	0.012
+
+Measurement: op6p_max
+  step	MAX(v(op6+))	FROM	TO
+     1	3.21597	0.003	0.012
+     2	3.21969	0.003	0.012
+     3	3.21598	0.003	0.012
+     4	3.21969	0.003	0.012
+
+Measurement: op6d_max
+  step	MAX(abs(v(op6+)-v(op6-)))	FROM	TO
+     1	1.49651	0.003	0.012
+     2	1.34312	0.003	0.012
+     3	1.49653	0.003	0.012
+     4	1.34316	0.003	0.012
+
+Measurement: icl_pk
+  step	MAX(max(abs(i(dop6a)),abs(i(dop6c))))	FROM	TO
+     1	0.00233307	0.003	0.012
+     2	0.000182305	0.003	0.012
+     3	0.00233379	0.003	0.012
+     4	0.000182417	0.003	0.012
+
+Measurement: icl_rms
+  step	RMS(i(dop6a)+i(dop6c))	FROM	TO
+     1	6.98451e-17	0.0035	0.0055
+     2	5.7356e-17	0.0035	0.0055
+     3	6.4793e-17	0.0035	0.0055
+     4	6.04337e-17	0.0035	0.0055
+
+Measurement: iop6in_pk
+  step	MAX(abs(i(c54)+i(r56)))	FROM	TO
+     1	0.00237727	0.003	0.012
+     2	0.000223575	0.003	0.012
+     3	0.00237804	0.003	0.012
+     4	0.000223328	0.003	0.012
+
+Measurement: amp1_min
+  step	MIN(v(amp_1))	FROM	TO
+     1	0.022572	0.003	0.012
+     2	0.0231328	0.003	0.012
+     3	0.0226354	0.003	0.012
+     4	0.0231556	0.003	0.012
+
+Measurement: amp1_max
+  step	MAX(v(amp_1))	FROM	TO
+     1	4.99427	0.003	0.012
+     2	4.98947	0.003	0.012
+     3	4.9963	0.003	0.012
+     4	4.99119	0.003	0.012
+
+Measurement: amp1_idle
+  step	AVG(v(amp_1))	FROM	TO
+     1	2.4613	0.0029	0.0031
+     2	2.47352	0.0029	0.0031
+     3	2.4613	0.0029	0.0031
+     4	2.47352	0.0029	0.0031
+
+Measurement: amp1_65
+  step	AVG(v(amp_1))	FROM	TO
+     1	2.26072	0.0064	0.0066
+     2	2.36997	0.0064	0.0066
+     3	2.20781	0.0064	0.0066
+     4	2.35182	0.0064	0.0066
+
+Measurement: amp1_8
+  step	AVG(v(amp_1))	FROM	TO
+     1	2.45727	0.0079	0.0081
+     2	2.4468	0.0079	0.0081
+     3	2.45728	0.0079	0.0081
+     4	2.44681	0.0079	0.0081
+
+Measurement: amp1_end
+  step	AVG(v(amp_1))	FROM	TO
+     1	2.45726	0.0115	0.01199
+     2	2.44679	0.0115	0.01199
+     3	2.45726	0.0115	0.01199
+     4	2.44679	0.0115	0.01199
+
+Measurement: c58_idle
+  step	AVG(v(c58p1))	FROM	TO
+     1	2.51146	0.0029	0.0031
+     2	2.50056	0.0029	0.0031
+     3	2.51146	0.0029	0.0031
+     4	2.50056	0.0029	0.0031
+
+Measurement: c58_61
+  step	AVG(v(c58p1))	FROM	TO
+     1	2.52856	0.00605	0.0061
+     2	2.51808	0.00605	0.0061
+     3	2.5285	0.00605	0.0061
+     4	2.51802	0.00605	0.0061
+
+Measurement: c58_end
+  step	AVG(v(c58p1))	FROM	TO
+     1	2.5116	0.0115	0.01199
+     2	2.50111	0.0115	0.01199
+     3	2.51159	0.0115	0.01199
+     4	2.50111	0.0115	0.01199
+
+Measurement: op6p_idle
+  step	AVG(v(op6+))	FROM	TO
+     1	2.51151	0.0029	0.0031
+     2	2.51148	0.0029	0.0031
+     3	2.51151	0.0029	0.0031
+     4	2.51148	0.0029	0.0031
+
+Measurement: op6p_61
+  step	AVG(v(op6+))	FROM	TO
+     1	2.52731	0.00605	0.0061
+     2	2.52731	0.00605	0.0061
+     3	2.52725	0.00605	0.0061
+     4	2.52725	0.00605	0.0061
+
+Measurement: bp1_min
+  step	MIN(v(bp1))	FROM	TO
+     1	0.178917	0.003	0.012
+     2	0.14217	0.003	0.012
+     3	0.135609	0.003	0.012
+     4	0.0910735	0.003	0.012
+
+Measurement: bp1_max
+  step	MAX(v(bp1))	FROM	TO
+     1	4.15248	0.003	0.012
+     2	4.15667	0.003	0.012
+     3	4.15233	0.003	0.012
+     4	4.15649	0.003	0.012
+
+Total elapsed time: 150.048 seconds.
+

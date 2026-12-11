@@ -1,0 +1,15 @@
+* RX noise with R57 = 9.1k (before rework fix 7; R57 sits in series with OP6- and adds its own noise and the ADA4807
+* current noise) and 1m (fix 7, as rx_noise.cir). Otherwise as rx_noise.cir (README "RX noise"): output noise at ADCIN and input-referred noise (to the hydrophone EMF).
+* LTspice gives the electronics (LSK170B, R53, OP6 onwards, the 390k/10M bias resistors, the switch Rd/Rs).
+* Added by hand in ofdm/rx_noise_analyze.m: the hydrophone R(f) (behavioural E source, noiseless here) and the
+* switch channels (SPICE JFET channel noise is ~0 at VDS = 0); rx_noise_check.cir verifies the hand addition.
+* Steps: Raw (POT2 A-W) 25 = max ... 5k = mid ... 9.9k; swcase 0 = J108, 3 = 2SK209-BL (fitted); R57v; Cpz 8 nF.
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25
+.step param Raw list 25 100 300 800 2k 5k 9.9k
+.step param swcase list 0 3
+.step param R57v list 9.1k 1m
+.noise V(ADCIN) VHYD dec 100 1k 2Meg
+.options plotwinsize=0
+.end

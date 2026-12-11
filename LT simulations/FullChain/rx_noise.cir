@@ -1,0 +1,15 @@
+* RX noise (README "RX noise"): output noise at ADCIN and input-referred noise (to the hydrophone EMF).
+* LTspice gives the electronics (LSK170B, R53, OP6 onwards, the 390k/10M bias resistors, the switch Rd/Rs).
+* Added by hand in ofdm/rx_noise_analyze.m: the hydrophone R(f) (behavioural E source, noiseless here) and the
+* switch channels (SPICE JFET channel noise is ~0 at VDS = 0); rx_noise_check.cir verifies the hand addition.
+* Current board: R57 = 1m (rework fix 7). rx_noise_f16.cir: R57 = 9.1k (before fix 7) for comparison.
+* Steps: Raw (POT2 A-W) 25 = max ... 5k = mid ... 9.9k; Cpz 6.4/8/9.6 nF; swcase 0 = J108, 3 = 2SK209-BL (fitted).
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25
+.step param Raw list 25 100 300 800 2k 5k 9.9k
+.step param Cpz list 6.4n 8n 9.6n
+.step param swcase list 0 3
+.noise V(ADCIN) VHYD dec 100 1k 2Meg
+.options plotwinsize=0
+.end

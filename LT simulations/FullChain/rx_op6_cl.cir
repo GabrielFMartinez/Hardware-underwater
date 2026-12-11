@@ -1,0 +1,28 @@
+* OP6 stage alone, closed-loop response PRE_A -> AMP_1; see rx_op6_loop.cir, R57 = 9.1k (as built) vs 1m (shorted).
+* Loop gain by voltage injection at the op-amp output (VINJ between the output pin and AMP_1; output Z << load):
+*   T = -V(OUTI)/V(AMP_1). Source = PRE_A (LSK170 drain, Thevenin ~R53 1k at 4.19 V). Load = the first band-pass input.
+* CST: stray capacitance at the OP6- pin (PCB + pin, on top of the macromodel's Cdiff 1p).
+.lib "/Users/gabrielmartinez/Library/Application Support/LTspice/lib/sub/ADA4807.lib"
+.param r57=9.1k cst=1p ac_inj=0 ac_src=1 vstep=0
+V5RX +5V_RX 0 5
+V2V5 +2V5_RX 0 2.5
+VS PRE_S 0 PWL(0 4.19 20u 4.19 20.01u {4.19+vstep}) AC {ac_src}
+RS PRE_S PRE_A 1k
+C54 PRE_A OP6+ 6.8n
+R56 +2V5_RX OP6+ 10k
+XOP6 OP6+ OP6- +5V_RX 0 OUTI +5V_RX ADA4807
+VINJ AMP_1 OUTI AC {ac_inj}
+R57 OP6- C57P2 {r57}
+CST OP6- 0 {cst}
+R58 AMP_1 C57P2 47k
+C57 AMP_1 C57P2 6.8p
+R59 C57P2 C58P1 820
+C58 C58P1 0 100n
+R60 AMP_1 C59P1 390
+R61 C59P1 +2V5_RX 3.3k
+C60 C59P1 +2V5_RX 5.1n
+C59 C59P1 +2V5_RX 5.1n
+.step param r57 list 9.1k 1m
+.step param cst list 1p 5p
+.ac dec 100 10 1G
+.end

@@ -1,0 +1,12 @@
+* RX AC response with R57 = 9.1k (before fix 7) vs 1m (fix 7, the default), POT2 max and mid, 8 nF (README "RX noise").
+.include rx_common.inc
+.include rx_hyd_ac.inc
+.param Cpz=8n Raw=25
+.step param R57v list 9.1k 1m
+.step param Raw list 25 5k
+.ac dec 200 100 10Meg
+.meas AC adc_85k FIND V(ADCIN) AT 85k
+.meas AC amp1_85k FIND V(AMP_1) AT 85k
+.meas AC amp1_pk MAX mag(V(AMP_1))
+.meas AC amp1_pkf WHEN mag(V(AMP_1))=amp1_pk
+.end

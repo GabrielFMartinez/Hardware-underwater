@@ -1,6 +1,6 @@
 LTspice 17.2.4 for MacOS
 Circuit: * Same as trx_packet.cir but SW3 stays on 0.5 ms after TX (6.0 ms) and Q1/Q2 turn on at 6.1 ms. One full TX packet, TX side + RX switch + LSK170 + OP6 + first band-pass, including the RX switch edges (README "TX/RX isolation, detail").
-Start Time: Tue Nov 17 11:53:32 2026
+Start Time: Tue Nov 17 14:45:39 2026
 solver = Normal
 Maximum thread count: 1
 
@@ -63,123 +63,147 @@ vernier = 0.25
 vernier = 0.125
 vernier = 0.0625
 vernier = 0.03125
-Gmin = 1.89914
+Gmin = 1.94331
 vernier = 0.015625
 vernier = 0.0078125
 vernier = 0.00390625
 vernier = 0.00195312
-Gmin = 1.89451
+Gmin = 1.94612
 vernier = 0.000976562
 vernier = 0.000488281
 Gmin = 0
 Gmin stepping succeeded in finding the operating point.
 
 .step swcase=3
-Heightened Def Con from 6.23047e-13 to 6.48242e-12
-Heightened Def Con from 1.1369e-11 to 2.01332e-09
-Heightened Def Con from 2.01489e-09 to 3.13989e-09
-Heightened Def Con from 3.60962e-09 to 3.87525e-09
-Heightened Def Con from 4.37146e-09 to 4.37149e-09
-Heightened Def Con from 4.37219e-09 to 4.51281e-09
-Heightened Def Con from 4.54022e-09 to 4.54047e-09
-Heightened Def Con from 4.54065e-09 to 4.68128e-09
-Heightened Def Con from 4.68128e-09 to 4.80823e-09
-Heightened Def Con from 4.81304e-09 to 4.81695e-09
-Heightened Def Con from 4.86651e-09 to 4.99346e-09
-Heightened Def Con from 4.99745e-09 to 7.01307e-09
-Heightened Def Con from 7.10252e-09 to 7.10643e-09
-Heightened Def Con from 7.16118e-09 to 8.16142e-09
-Heightened Def Con from 8.1622e-09 to 8.30283e-09
-Heightened Def Con from 8.3075e-09 to 1.13075e-08
-Heightened Def Con from 1.59276e-08 to 1.70526e-08
-Heightened Def Con from 1.70565e-08 to 1.81815e-08
-Heightened Def Con from 1.91571e-08 to 1.92977e-08
-Heightened Def Con from 1.93409e-08 to 1.94815e-08
-Heightened Def Con from 1.95094e-08 to 2.1525e-08
-Heightened Def Con from 2.157e-08 to 2.182e-08
-Heightened Def Con from 2.20243e-08 to 2.21513e-08
-Heightened Def Con from 2.21598e-08 to 2.51598e-08
-Heightened Def Con from 2.72012e-08 to 2.83262e-08
-Heightened Def Con from 2.85245e-08 to 2.95401e-08
-Heightened Def Con from 2.95723e-08 to 2.98223e-08
-Heightened Def Con from 3.00958e-08 to 3.03458e-08
-Heightened Def Con from 3.10993e-08 to 3.10995e-08
-Heightened Def Con from 3.10996e-08 to 3.40996e-08
-Heightened Def Con from 3.66005e-08 to 3.66318e-08
-Heightened Def Con from 3.66579e-08 to 3.67985e-08
-Heightened Def Con from 3.68308e-08 to 3.70808e-08
-Heightened Def Con from 4.14571e-08 to 4.17071e-08
-Heightened Def Con from 4.1719e-08 to 4.1969e-08
-Heightened Def Con from 4.19692e-08 to 4.19692e-08
-Heightened Def Con from 4.19701e-08 to 4.1986e-08
-Heightened Def Con from 4.19869e-08 to 4.20182e-08
-Heightened Def Con from 4.20582e-08 to 4.40582e-08
-Heightened Def Con from 4.42829e-08 to 4.54079e-08
-Heightened Def Con from 4.54121e-08 to 4.55528e-08
-Heightened Def Con from 4.55568e-08 to 4.65724e-08
-Heightened Def Con from 4.67006e-08 to 4.67008e-08
-Heightened Def Con from 4.67026e-08 to 4.67029e-08
-Heightened Def Con from 4.67043e-08 to 4.77046e-08
-Heightened Def Con from 4.77085e-08 to 4.78491e-08
-Heightened Def Con from 5.23352e-08 to 5.43352e-08
-Heightened Def Con from 5.7956e-08 to 5.89716e-08
-Heightened Def Con from 5.89765e-08 to 6.09765e-08
-Heightened Def Con from 6.63272e-08 to 6.65772e-08
-Heightened Def Con from 6.68942e-08 +to 6.68942e-08
-Heightened Def Con from 6.68945e-08 to 6.78964e-08
-Heightened Def Con from 6.78969e-08 to 6.98969e-08
-Heightened Def Con from 7.34813e-08 to 7.54813e-08
-Heightened Def Con from 7.85687e-08 to 7.96937e-08
-Heightened Def Con from 7.99398e-08 to 8.09555e-08
-Heightened Def Con from 8.09555e-08 +to 8.12075e-08
-Heightened Def Con from 8.1898e-08 to 8.3898e-08
-Heightened Def Con from 8.39314e-08 to 8.40584e-08
-Heightened Def Con from 8.40633e-08 to 8.51883e-08
-Heightened Def Con from 8.52224e-08 to 8.72224e-08
-Heightened Def Con from 8.85905e-08 to 8.87155e-08
-Heightened Def Con from 8.87159e-08 to 8.88566e-08
-Heightened Def Con from 8.93707e-08 to 9.04957e-08
-Heightened Def Con from 9.05544e-08 +++++++++++to 9.05546e-08
-Heightened Def Con from 9.05546e-08 to 9.25546e-08
-Heightened Def Con from 9.27048e-08 to 9.27049e-08
-Heightened Def Con from 9.27049e-08 to 9.28455e-08
-Heightened Def Con from 9.28777e-08 to 9.40027e-08
-Heightened Def Con from 9.45296e-08 to 9.65296e-08
-Heightened Def Con from 9.84115e-08 to 9.85384e-08
-Heightened Def Con from 9.85427e-08 to 9.85603e-08
-Heightened Def Con from 9.85643e-08 to 9.85819e-08
-Heightened Def Con from 9.86132e-08 to 9.86133e-08
-Heightened Def Con from 9.86151e-08 to 1.00615e-07
-Heightened Def Con from 1.19471e-07 to 1.20486e-07
-Heightened Def Con from 1.20517e-07 to 1.21533e-07
-Heightened Def Con from 1.21566e-07 to 1.22691e-07
-Heightened Def Con from 1.23073e-07 to 1.23077e-07
-Heightened Def Con from 1.23096e-07 +to 1.23096e-07
-Heightened Def Con from 1.23096e-07 to 1.25096e-07
-Heightened Def Con from 1.29985e-07 to 1.30126e-07
-Heightened Def Con from 1.30151e-07 +to 1.30151e-07
-Heightened Def Con from 1.30151e-07 to 1.31276e-07
-Heightened Def Con from 1.31527e-07 to 1.33542e-07
-Heightened Def Con from 1.3355e-07 to 1.33554e-07
-Heightened Def Con from 1.33555e-07 +to 1.33557e-07
-Heightened Def Con from 1.33558e-07 to 1.33933e-07
-Heightened Def Con from 1.36206e-07 to 1.38331e-07
-Heightened Def Con from 1.38331e-07 to 1.40333e-07
-Heightened Def Con from 1.40345e-07 to 1.40345e-07
-Heightened Def Con from 1.40345e-07 to 1.40595e-07
-Heightened Def Con from 1.43414e-07 to 1.43555e-07
-Heightened Def Con from 1.449e-07 to 1.4504e-07
-Heightened Def Con from 1.45107e-07 to 1.45234e-07
-Heightened Def Con from 1.45234e-07 to 1.45361e-07
-Heightened Def Con from 1.45376e-07 to 1.47501e-07
-Heightened Def Con from 1.63297e-07 to 1.63438e-07
-Heightened Def Con from 1.63578e-07 to 1.6361e-07
-Heightened Def Con from 1.64305e-07 to 1.64555e-07
-Heightened Def Con from 1.64816e-07 to 1.65066e-07
-Heightened Def Con from 1.65597e-07 to 1.67597e-07
-Heightened Def Con from 1.78734e-07 to 1.78984e-07
-Heightened Def Con from 1.79018e-07 to 1.80034e-07
-Heightened Def Con from 1.80101e-07 to 1.82101e-07
+Heightened Def Con from 5.23437e-13 to 2.12552e-09
+Heightened Def Con from 2.23587e-09 to 2.23636e-09
+Heightened Def Con from 2.23697e-09 to 3.36197e-09
+Heightened Def Con from 3.64715e-09 to 4.77215e-09
+Heightened Def Con from 4.949e-09 to 5.20095e-09
+Heightened Def Con from 5.20584e-09 to 5.45584e-09
+Heightened Def Con from 5.58116e-09 to 6.70616e-09
+Heightened Def Con from 6.73869e-09 to 6.87932e-09
+Heightened Def Con from 6.92011e-09 to 7.17011e-09
+Heightened Def Con from 7.20234e-09 +to 9.20454e-09
+Heightened Def Con from 9.20535e-09 to 9.45535e-09
+Heightened Def Con from 9.81396e-09 to 9.83154e-09
+Heightened Def Con from 9.83156e-09 to 1.02066e-08
+Heightened Def Con from 1.02106e-08 to 1.03356e-08
+Heightened Def Con from 1.03361e-08 to 1.23517e-08
+Heightened Def Con from 1.24252e-08 to 1.54252e-08
+Heightened Def Con from 2.10334e-08 to 2.21584e-08
+Heightened Def Con from 2.22551e-08 to 2.33801e-08
+Heightened Def Con from 2.36384e-08 to 2.37636e-08
+Heightened Def Con from 2.37651e-08 to 2.40151e-08
+Heightened Def Con from 2.40156e-08 to 2.40332e-08
+Heightened Def Con from 2.40332e-08 +to 2.40332e-08
+Heightened Def Con from 2.40332e-08 to 2.41584e-08
+Heightened Def Con from 2.41589e-08 to 2.41611e-08
+Heightened Def Con from 2.41626e-08 to 2.43032e-08
+Heightened Def Con from 2.45094e-08 to 2.75094e-08
+Heightened Def Con from 3.35376e-08 to 3.46626e-08
+Heightened Def Con from 3.4764e-08 to 3.5889e-08
+Heightened Def Con from 3.6776e-08 to 3.69166e-08
+Heightened Def Con from 3.69166e-08 to 3.89166e-08
+Heightened Def Con from 4.17039e-08 to 4.17039e-08
+Heightened Def Con from 4.1704e-08 to 4.2829e-08
+Heightened Def Con from 4.31479e-08 to 4.32885e-08
+Heightened Def Con from 4.33198e-08 to 4.44448e-08
+Heightened Def Con from 4.46493e-08 to 4.66493e-08
+Heightened Def Con from 4.66657e-08 to 4.86657e-08
+Heightened Def Con from 4.88051e-08 to 4.98207e-08
+Heightened Def Con from 4.9852e-08 to 4.98522e-08
+Heightened Def Con from 4.98522e-08 to 5.18522e-08
+Heightened Def Con from 5.18541e-08 +to 5.18697e-08
+Heightened Def Con from 5.18697e-08 +to 5.18697e-08
+Heightened Def Con from 5.18697e-08 to 5.21197e-08
+Heightened Def Con from 5.21334e-08 to 5.21334e-08
+Heightened Def Con from 5.21337e-08 to 5.23837e-08
+Heightened Def Con from 5.26405e-08 to 5.26562e-08
+Heightened Def Con from 5.26773e-08 to 5.26793e-08
+Heightened Def Con from 5.26833e-08 to 5.46833e-08
+Heightened Def Con from 5.46845e-08 +to 5.46845e-08
+Heightened Def Con from 5.46845e-08 to 5.58095e-08
+Heightened Def Con from 5.72324e-08 to 5.72343e-08
+Heightened Def Con from 5.72343e-08 to 5.72656e-08
+Heightened Def Con from 5.74985e-08 to 5.85141e-08
+Heightened Def Con from 5.85182e-08 to 5.96432e-08
+Heightened Def Con from 6.37858e-08 to 6.37861e-08
+Heightened Def Con from 6.37904e-08 to 6.39154e-08
+Heightened Def Con from 6.39154e-08 to 6.49311e-08
+Heightened Def Con from 6.49701e-08 to 6.60951e-08
+Heightened Def Con from 6.63451e-08 to 6.74701e-08
+Heightened Def Con from 6.74701e-08 to 6.94701e-08
+Heightened Def Con from 6.94929e-08 to 6.94931e-08
+Heightened Def Con from 6.94934e-08 to 7.0509e-08
+Heightened Def Con from 7.05174e-08 +to 7.0533e-08
+Heightened Def Con from 7.05331e-08 to 7.05643e-08
+Heightened Def Con from 7.05644e-08 to 7.05819e-08
+Heightened Def Con from 7.0582e-08 to 7.05859e-08
+Heightened Def Con from 7.0591e-08 to 7.06223e-08
+Heightened Def Con from 7.0841e-08 to 7.1091e-08
+Heightened Def Con from 7.1091e-08 to 7.2216e-08
+Heightened Def Con from 7.3197e-08 to 7.42126e-08
+Heightened Def Con from 7.42175e-08 to 7.62175e-08
+Heightened Def Con from 7.99369e-08 to 8.09525e-08
+Heightened Def Con from 8.09611e-08 to 8.29611e-08
+Heightened Def Con from 8.67403e-08 to 8.67715e-08
+Heightened Def Con from 8.68711e-08 to 8.68714e-08
+Heightened Def Con from 8.68721e-08 to 8.6876e-08
+Heightened Def Con from 8.68799e-08 to 8.88799e-08
+Heightened Def Con from 9.29973e-08 to 9.31379e-08
+Heightened Def Con from 9.31516e-08 to 9.51516e-08
+Heightened Def Con from 9.52921e-08 to 9.62923e-08
+Heightened Def Con from 9.62923e-08 to 9.65423e-08
+Heightened Def Con from 9.67923e-08 to 9.67945e-08
+Heightened Def Con from 9.67951e-08 to 9.68263e-08
+Heightened Def Con from 9.6832e-08 to 9.7834e-08
+Heightened Def Con from 9.78342e-08 to 9.89592e-08
+Heightened Def Con from 9.89909e-08 to 1.00116e-07
+Heightened Def Con from 1.0012e-07 to 1.0037e-07
+Heightened Def Con from 1.01155e-07 to 1.01405e-07
+Heightened Def Con from 1.01409e-07 to 1.02534e-07
+Heightened Def Con from 1.02848e-07 to 1.02848e-07
+Heightened Def Con from 1.02848e-07 to 1.03098e-07
+Heightened Def Con from 1.03322e-07 to 1.05322e-07
+Heightened Def Con from 1.06471e-07 +to 1.07598e-07
+Heightened Def Con from 1.07848e-07 to 1.07849e-07
+Heightened Def Con from 1.08139e-07 to 1.10139e-07
+Heightened Def Con from 1.1929e-07 to 1.20415e-07
+Heightened Def Con from 1.20728e-07 to 1.22728e-07
+Heightened Def Con from 1.22728e-07 to 1.22759e-07
+Heightened Def Con from 1.22983e-07 to 1.23233e-07
+Heightened Def Con from 1.23989e-07 to 1.25989e-07
+Heightened Def Con from 1.27064e-07 to 1.27064e-07
+Heightened Def Con from 1.27064e-07 to 1.27066e-07
+Heightened Def Con from 1.27067e-07 to 1.28067e-07
+Heightened Def Con from 1.28067e-07 to 1.31067e-07
+Heightened Def Con from 1.31818e-07 to 1.33818e-07
+Heightened Def Con from 1.3382e-07 to 1.3682e-07
+Heightened Def Con from 1.36876e-07 to 1.37892e-07
+Heightened Def Con from 1.38693e-07 to 1.38834e-07
+Heightened Def Con from 1.38835e-07 +to 1.40085e-07
+Heightened Def Con from 1.40089e-07 to 1.42105e-07
+Heightened Def Con from 1.42109e-07 to 1.44111e-07
+Heightened Def Con from 1.44112e-07 to 1.44112e-07
+Heightened Def Con from 1.44112e-07 to 1.46237e-07
+Heightened Def Con from 1.46285e-07 to 1.46317e-07
+Heightened Def Con from 1.46358e-07 to 1.47483e-07
+Heightened Def Con from 1.48066e-07 to 1.48083e-07
+Heightened Def Con from 1.48085e-07 to 1.48335e-07
+Heightened Def Con from 1.49568e-07 to 1.49818e-07
+Heightened Def Con from 1.49818e-07 to 1.50068e-07
+Heightened Def Con from 1.50132e-07 to 1.52257e-07
+Heightened Def Con from 1.52258e-07 to 1.52383e-07
+Heightened Def Con from 1.52383e-07 to 1.53385e-07
+Heightened Def Con from 1.53386e-07 to 1.53513e-07
+Heightened Def Con from 1.53513e-07 +to 1.56513e-07
+Heightened Def Con from 1.62085e-07 to 1.64101e-07
+Heightened Def Con from 1.64579e-07 to 1.65704e-07
+Heightened Def Con from 1.67442e-07 to 1.67442e-07
+Heightened Def Con from 1.67445e-07 to 1.69445e-07
+Heightened Def Con from 1.70427e-07 to 1.72427e-07
+Heightened Def Con from 1.72622e-07 to 1.73747e-07
 tnom = 27
 temp = 27
 method = modified trap
@@ -193,53 +217,53 @@ Measurement: hy_pp
 
 Measurement: rxin_pp
   step	PP(v(hy_a_rx))	FROM	TO
-     1	0.186825	0.0045	0.0055
-     2	0.18828	0.0045	0.0055
+     1	0.186859	0.0045	0.0055
+     2	0.188365	0.0045	0.0055
 
 Measurement: rxin_off
   step	MIN(v(hy_a_rx))	FROM	TO
-     1	-2.3722	0.00315	0.0035
-     2	-2.42717	0.00315	0.0035
+     1	-2.37419	0.00315	0.0035
+     2	-2.43117	0.00315	0.0035
 
 Measurement: rxin_on
   step	MAX(v(hy_a_rx))	FROM	TO
-     1	0.650542	0.00605	0.0069
-     2	0.674993	0.00605	0.0069
+     1	0.679961	0.00605	0.0069
+     2	0.689611	0.00605	0.0069
 
 Measurement: rxin_lo
   step	MIN(v(hy_a_rx))	FROM	TO
-     1	-2.3722	0.003	0.012
-     2	-2.42717	0.003	0.012
+     1	-2.37419	0.003	0.012
+     2	-2.43117	0.003	0.012
 
 Measurement: rxin_hi
   step	MAX(v(hy_a_rx))	FROM	TO
-     1	0.650542	0.003	0.012
-     2	0.674993	0.003	0.012
+     1	0.679961	0.003	0.012
+     2	0.689611	0.003	0.012
 
 Measurement: vgs4_max
   step	MAX(v(hy_a_rx)-v(q4s))	FROM	TO
-     1	0.245307	0.003	0.012
-     2	0.269597	0.003	0.012
+     1	0.274565	0.003	0.012
+     2	0.283978	0.003	0.012
 
 Measurement: vgs4_min
   step	MIN(v(hy_a_rx)-v(q4s))	FROM	TO
-     1	-2.75176	0.003	0.012
-     2	-2.80673	0.003	0.012
+     1	-2.75375	0.003	0.012
+     2	-2.81073	0.003	0.012
 
 Measurement: vgd4_min
   step	MIN(v(hy_a_rx)-v(pre_a))	FROM	TO
-     1	-7.28742	0.003	0.012
-     2	-7.34238	0.003	0.012
+     1	-7.28621	0.003	0.012
+     2	-7.34319	0.003	0.012
 
 Measurement: ig4_pk
   step	MAX(abs(ig(jq4)))	FROM	TO
-     1	0.000613731	0.003	0.012
-     2	0.000619705	0.003	0.012
+     1	0.00068423	0.003	0.012
+     2	0.00066309	0.003	0.012
 
 Measurement: pre_min
   step	MIN(v(pre_a))	FROM	TO
-     1	0.568988	0.003	0.012
-     2	0.564681	0.003	0.012
+     1	0.64316	0.003	0.012
+     2	0.641972	0.003	0.012
 
 Measurement: pre_max
   step	MAX(v(pre_a))	FROM	TO
@@ -248,48 +272,48 @@ Measurement: pre_max
 
 Measurement: op6p_min
   step	MIN(v(op6+))	FROM	TO
-     1	-1.04946	0.003	0.012
-     2	-1.05032	0.003	0.012
+     1	-0.927277	0.003	0.012
+     2	-0.924102	0.003	0.012
 
 Measurement: op6p_max
   step	MAX(v(op6+))	FROM	TO
-     1	3.21969	0.003	0.012
-     2	3.21968	0.003	0.012
+     1	3.21597	0.003	0.012
+     2	3.21595	0.003	0.012
 
 Measurement: iop6in_pk
   step	MAX(abs(i(c54)+i(r56)))	FROM	TO
-     1	0.000101017	0.003	0.012
-     2	0.000101502	0.003	0.012
+     1	0.00237727	0.003	0.012
+     2	0.00237376	0.003	0.012
 
 Measurement: op6d_max
   step	MAX(abs(v(op6+)-v(op6-)))	FROM	TO
-     1	2.75508	0.003	0.012
-     2	2.75624	0.003	0.012
+     1	1.49651	0.003	0.012
+     2	1.49639	0.003	0.012
 
 Measurement: amp1_min
   step	MIN(v(amp_1))	FROM	TO
-     1	0.0231434	0.003	0.012
-     2	0.023115	0.003	0.012
+     1	0.022572	0.003	0.012
+     2	0.0225891	0.003	0.012
 
 Measurement: amp1_max
   step	MAX(v(amp_1))	FROM	TO
-     1	4.98948	0.003	0.012
-     2	4.98944	0.003	0.012
+     1	4.99427	0.003	0.012
+     2	4.99227	0.003	0.012
 
 Measurement: bp1_min
   step	MIN(v(bp1))	FROM	TO
-     1	0.138218	0.003	0.012
-     2	0.164727	0.003	0.012
+     1	0.178917	0.003	0.012
+     2	0.199506	0.003	0.012
 
 Measurement: bp1_max
   step	MAX(v(bp1))	FROM	TO
-     1	4.15668	0.003	0.012
-     2	4.15631	0.003	0.012
+     1	4.15248	0.003	0.012
+     2	4.15264	0.003	0.012
 
 Measurement: pre_idle
   step	AVG(v(pre_a))	FROM	TO
-     1	4.19217	0.0029	0.0031
-     2	4.19217	0.0029	0.0031
+     1	4.19216	0.0029	0.0031
+     2	4.19216	0.0029	0.0031
 
 Measurement: pre_end
   step	AVG(v(pre_a))	FROM	TO
@@ -298,18 +322,18 @@ Measurement: pre_end
 
 Measurement: amp1_idle
   step	AVG(v(amp_1))	FROM	TO
-     1	2.49592	0.0029	0.0031
-     2	2.49589	0.0029	0.0031
+     1	2.4613	0.0029	0.0031
+     2	2.46129	0.0029	0.0031
 
 Measurement: amp1_end
   step	AVG(v(amp_1))	FROM	TO
-     1	2.44679	0.0115	0.012
-     2	2.44677	0.0115	0.012
+     1	2.45726	0.0115	0.012
+     2	2.45725	0.0115	0.012
 
 Measurement: iq_pk
   step	MAX(max(abs(id(jq1)),abs(id(jq2))))	FROM	TO
-     1	1.46447e-06	0.00325	0.00605
-     2	1.4285e-06	0.00325	0.00605
+     1	1.46423e-06	0.00325	0.00605
+     2	7.42815e-06	0.00325	0.00605
 
-Total elapsed time: 40.821 seconds.
+Total elapsed time: 73.994 seconds.
 

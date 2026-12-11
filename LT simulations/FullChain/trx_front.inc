@@ -96,7 +96,16 @@ C54 PRE_A OP6+ 6.8n
 R56 +2V5_RX OP6+ 10k
 C55 +2V5_RX 0 100n
 XOP6 OP6+ OP6- +5V_RX 0 AMP_1 +5V_RX ADA4807
-R57 OP6- C57P2 9.1k
+* ADA4807 differential input clamps (part of the device model, not KiCad parts; the macromodel lacks them).
+* Datasheet: they start to conduct above about 1.2 V differential (keep < 10 mA): two diodes in series each way.
+DOP6A OP6+ OP6CA ADA4807CL
+DOP6B OP6CA OP6- ADA4807CL
+DOP6C OP6- OP6CB ADA4807CL
+DOP6D OP6CB OP6+ ADA4807CL
+.model ADA4807CL D(Is=1f N=1 Rs=5)
+* R57 = 0 ohm in KiCad (rework fix 7, 2026-11-17); LTspice needs R > 0, so 1 mohm. R57v can be stepped (9.1k = before fix 7).
+.param R57v=1m
+R57 OP6- C57P2 {R57v}
 R58 AMP_1 C57P2 47k
 C57 AMP_1 C57P2 6.8p
 R59 C57P2 C58P1 820

@@ -1,0 +1,14 @@
+* Step 2 of 2 for trx_packet_r57.cir (R57 9.1k vs 1m, OP6 differential clamps modelled), 2SK209-BL typ:
+* RX chain BP1 -> ADCIN, POT2 max throughout (worst case for recovery). sel = 0 R57 kept, 1 shorted.
+.include rx_back.inc
+VRAW RAWCTL 0 {Raw}
+.param Raw=25 sel=0
+VWK WK 0 PWL file=pwl/r57kept_bp1_sw3.txt
+VWS WS 0 PWL file=pwl/r57short_bp1_sw3.txt
+BBP1 BP1 0 V=if(sel==1, V(WS), V(WK))
+.step param sel list 0 1
+.step param Raw list 25 5k
+.save V(ADCIN) V(BP1)
+.tran 0 12m 0 50n
+.options plotwinsize=0
+.end
