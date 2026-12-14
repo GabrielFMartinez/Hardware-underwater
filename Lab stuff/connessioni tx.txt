@@ -1,0 +1,16 @@
+Progetto SmartEye - Sub-Sensors Unit
+Dipartimento di Energia
+Politecnico di Milano
+14/12/2026, ore 2.38 pm
+
+Operatori: Gabriel Martinez, Mattia Cera, Riccardo Bufano, Alessandro Cacciola, Simone Amoruso
+
+PCB TX FILTRI
+
+legenda colori jumper
+
+- bianco input-output
+- arancione 3.3 V
+- giallo 3 V
+- verde 1.5 V
+- nero GND
